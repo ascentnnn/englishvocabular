@@ -5,6 +5,8 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   // Свой домен (Cloudflare сам создаёт DNS-запись и сертификат)
+  // Запасной адрес: english-vocab.englishvocabular.workers.dev
+  "workers_dev": true,
   "routes": [
     { "pattern": "englishvocabular.icu", "custom_domain": true },
     { "pattern": "www.englishvocabular.icu", "custom_domain": true }
