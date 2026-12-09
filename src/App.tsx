@@ -90,7 +90,7 @@ const NAV = [
 function sectionColor(path: string) {
   const n = NAV.find((x) => path.startsWith(x.to))
   if (!n) return 'var(--c-words)'
-  return n.cls === 'films' ? 'var(--c-words)' : n.color
+  return n.color
 }
 
 function Shell({ children }: { children: ReactNode }) {

@@ -5,7 +5,7 @@ import { downloadJson, downloadZip, restoreFrom } from '../lib/backup'
 import { copyText, Icon, Modal, useAsync, useToast } from '../components/ui'
 import { useMe } from '../App'
 
-type U = { id: number; login: string; name: string; is_admin: number; created_at: number; last_login: number | null; has_view: number; words: number; sets: number; rules: number; films: number }
+type U = { id: number; login: string; name: string; is_admin: number; approved: number; created_at: number; last_login: number | null; has_view: number; words: number; sets: number; rules: number; films: number }
 
 function genPassword() {
   const w = ['cat', 'sun', 'tea', 'book', 'star', 'moon', 'lake', 'tree', 'fox', 'owl']
@@ -18,6 +18,15 @@ export function AdminPage() {
   const users = useAsync(() => api<{ users: U[] }>('/admin/users'), [])
   const backups = useAsync(() => api<{ backups: any[]; configured: boolean }>('/admin/backups'), [])
   const [shown, setShown] = useState<Record<number, string>>({})
+  const approve = async (u: U) => {
+    try {
+      await api(`/admin/users/${u.id}/approve`, { method: 'POST', body: {} })
+      toast(`Доступ открыт: ${u.login}`)
+      users.reload()
+    } catch (e: any) {
+      toast(e.message, true)
+    }
+  }
   const [creating, setCreating] = useState(false)
   const [editing, setEditing] = useState<U | null>(null)
   const [progress, setProgress] = useState('')
@@ -113,6 +122,7 @@ export function AdminPage() {
                 <tr key={u.id}>
                   <td>
                     <b>{u.login}</b> {u.is_admin ? <span className="chip">админ</span> : null}
+                    {!u.approved && <span className="chip warn">ждёт подтверждения</span>}
                   </td>
                   <td>{u.name}</td>
                   <td>
@@ -133,6 +143,11 @@ export function AdminPage() {
                   </td>
                   <td className="muted small">{u.last_login ? fmtDate(u.last_login) : 'ещё не входил'}</td>
                   <td style={{ whiteSpace: 'nowrap' }}>
+                    {!u.approved && (
+                      <button className="btn sm primary" onClick={() => approve(u)}>
+                        Открыть доступ
+                      </button>
+                    )}
                     <button className="btn ghost icon" onClick={() => setEditing(u)} aria-label="Изменить">
                       <Icon name="edit" />
                     </button>

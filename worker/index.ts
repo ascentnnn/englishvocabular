@@ -36,17 +36,19 @@ app.onError((err, c) => {
 })
 
 // ---------------- auth ----------------
-async function createSession(c: C, userId: number) {
+// remember = «Запомнить меня»: 60 дней. Иначе вход живёт до закрытия браузера (максимум 12 часов).
+async function createSession(c: C, userId: number, remember = true) {
   const token = randomHex(32)
+  const ttl = remember ? SESSION_DAYS * 864e5 : 12 * 3600e3
   await c.env.DB.prepare('INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?,?,?)')
-    .bind(await sha256(token), userId, now() + SESSION_DAYS * 864e5)
+    .bind(await sha256(token), userId, now() + ttl)
     .run()
   setCookie(c, SESSION_COOKIE, token, {
     httpOnly: true,
     secure: new URL(c.req.url).protocol === 'https:',
     sameSite: 'Lax',
     path: '/',
-    maxAge: SESSION_DAYS * 86400,
+    ...(remember ? { maxAge: SESSION_DAYS * 86400 } : {}),
   })
 }
 
@@ -79,14 +81,32 @@ app.post('/setup', async (c) => {
 })
 
 app.post('/auth/login', async (c) => {
-  const { login, password } = await c.req.json<{ login: string; password: string }>()
+  const { login, password, remember } = await c.req.json<{ login: string; password: string; remember?: boolean }>()
   const u = await c.env.DB.prepare('SELECT * FROM users WHERE login = ?').bind((login || '').trim()).first<any>()
   if (!u || !safeEqual(await hashPassword(password || '', u.pass_salt), u.pass_hash)) return bad(c, 'Неверный логин или пароль', 401)
+  if (u.approved === 0) return bad(c, 'Заявка ещё не подтверждена. Попросите администратора открыть доступ.', 403)
   // если включили показ паролей позже — сохраняем зашифрованную копию при входе
   const extra = !u.pass_enc && c.env.PASSWORD_VIEW_KEY ? await encryptPassword(password, c.env.PASSWORD_VIEW_KEY) : u.pass_enc
   await c.env.DB.prepare('UPDATE users SET last_login = ?, pass_enc = ? WHERE id = ?').bind(now(), extra, u.id).run()
-  await createSession(c as C, u.id)
+  await createSession(c as C, u.id, remember !== false)
   return c.json({ ok: true })
+})
+
+// Регистрация: аккаунт создаётся сразу, но войти можно после подтверждения администратором
+app.post('/auth/register', async (c) => {
+  const { login, password, name } = await c.req.json<{ login: string; password: string; name?: string }>()
+  const l = (login || '').trim()
+  if (!validLogin(l)) return bad(c, 'Логин: от 2 до 40 символов, буквы, цифры, точка или дефис')
+  if (!password || password.length < 4) return bad(c, 'Пароль должен быть не короче 4 символов')
+  const exists = await c.env.DB.prepare('SELECT id FROM users WHERE login = ?').bind(l).first()
+  if (exists) return bad(c, 'Такой логин уже занят. Придумайте другой.', 409)
+  const pending = await c.env.DB.prepare('SELECT COUNT(*) AS n FROM users WHERE approved = 0').first<{ n: number }>()
+  if ((pending?.n || 0) >= 20) return bad(c, 'Слишком много заявок ждут подтверждения. Попробуйте позже.', 409)
+  const p = await makeUserRow(c.env, password)
+  await c.env.DB.prepare('INSERT INTO users (login, name, pass_hash, pass_salt, pass_enc, is_admin, approved, created_at) VALUES (?,?,?,?,?,0,0,?)')
+    .bind(l, (name || '').trim().slice(0, 60) || l, p.hash, p.salt, p.enc, now())
+    .run()
+  return c.json({ ok: true, pending: true })
 })
 
 app.post('/auth/logout', async (c) => {
@@ -117,7 +137,7 @@ app.use('*', async (c, next) => {
   const t = getCookie(c, SESSION_COOKIE)
   if (!t) return bad(c as C, 'Нужно войти', 401)
   const u = await c.env.DB.prepare(
-    'SELECT u.id, u.login, u.name, u.is_admin FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ?',
+    'SELECT u.id, u.login, u.name, u.is_admin FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ? AND u.approved = 1',
   )
     .bind(await sha256(t), now())
     .first<User>()
@@ -147,14 +167,19 @@ admin.use('*', async (c, next) => {
 
 admin.get('/users', async (c) => {
   const r = await c.env.DB.prepare(
-    `SELECT u.id, u.login, u.name, u.is_admin, u.created_at, u.last_login, (u.pass_enc IS NOT NULL) AS has_view,
+    `SELECT u.id, u.login, u.name, u.is_admin, u.approved, u.created_at, u.last_login, (u.pass_enc IS NOT NULL) AS has_view,
       (SELECT COUNT(*) FROM words w WHERE w.user_id = u.id) AS words,
       (SELECT COUNT(*) FROM sets s WHERE s.user_id = u.id) AS sets,
       (SELECT COUNT(*) FROM rules r WHERE r.user_id = u.id) AS rules,
       (SELECT COUNT(*) FROM films f WHERE f.user_id = u.id) AS films
-     FROM users u ORDER BY u.id`,
+     FROM users u ORDER BY u.approved, u.id`,
   ).all()
   return c.json({ users: r.results })
+})
+
+admin.post('/users/:id/approve', async (c) => {
+  await c.env.DB.prepare('UPDATE users SET approved = 1 WHERE id = ?').bind(Number(c.req.param('id'))).run()
+  return c.json({ ok: true })
 })
 
 admin.post('/users', async (c) => {

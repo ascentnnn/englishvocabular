@@ -3,57 +3,117 @@ import { api } from '../lib/api'
 
 function Art() {
   return (
-    <div className="auth-art" aria-hidden="true">
-      <div className="frame ru">мне жаль Х</div>
-      <div className="frame">I feel bad for X</div>
-      <div className="frame dim">I look forward to X</div>
+    <figure className="auth-art">
+      <div className="print">
+        <img src="/img/westminster.jpg" alt="Башня Биг-Бен за осенними деревьями" width={500} height={334} />
+        <figcaption>Вестминстер, осень</figcaption>
+      </div>
+    </figure>
+  )
+}
+
+function Brand({ lead }: { lead: string }) {
+  return (
+    <div>
+      <span className="brand">
+        <i aria-hidden="true" /> Словарик
+      </span>
+      <p className="lead">{lead}</p>
     </div>
   )
 }
 
 export function LoginPage({ onDone }: { onDone: () => void }) {
+  const [mode, setMode] = useState<'login' | 'register'>('login')
   const [login, setLogin] = useState('')
+  const [name, setName] = useState('')
   const [password, setPassword] = useState('')
+  const [password2, setPassword2] = useState('')
+  const [remember, setRemember] = useState(true)
   const [err, setErr] = useState('')
+  const [sent, setSent] = useState(false)
   const [busy, setBusy] = useState(false)
+
+  const switchTo = (m: 'login' | 'register') => (setMode(m), setErr(''), setSent(false))
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setBusy(true)
     setErr('')
+    if (mode === 'register' && password !== password2) return setErr('Пароли не совпадают. Введите одинаковый пароль в оба поля.')
+    setBusy(true)
     try {
-      await api('/auth/login', { body: { login, password } })
-      onDone()
+      if (mode === 'login') {
+        await api('/auth/login', { body: { login, password, remember } })
+        onDone()
+      } else {
+        await api('/auth/register', { body: { login, password, name } })
+        setSent(true)
+        setPassword('')
+        setPassword2('')
+        setMode('login')
+      }
     } catch (e: any) {
       setErr(e.message)
     } finally {
       setBusy(false)
     }
   }
+
   return (
     <div className="auth">
       <Art />
       <div className="auth-form">
-      <form className="auth-card stack" onSubmit={submit}>
-        <div>
-          <span className="brand">
-            <i /> Словарик
-          </span>
-          <p className="lead">Английский всей семьёй: слова, карточки, правила и фильмы.</p>
-        </div>
-        <label className="field">
-          Логин
-          <input className="input" autoFocus autoComplete="username" value={login} onChange={(e) => setLogin(e.target.value)} />
-        </label>
-        <label className="field">
-          Пароль
-          <input className="input" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-        </label>
-        {err && <div className="err">{err}</div>}
-        <button className="btn accent" style={{ minHeight: 48 }} disabled={busy || !login || !password}>
-          {busy ? 'Вхожу…' : 'Войти'}
-        </button>
-        <p className="muted small">Забыли пароль? Напишите тому, кто завёл вам аккаунт: он подскажет или сбросит пароль.</p>
-      </form>
+        <form className="auth-card stack" onSubmit={submit}>
+          <Brand lead="Английский всей семьёй: слова, карточки, правила и фильмы." />
+          <div className="auth-tabs">
+            <button type="button" aria-pressed={mode === 'login'} className={mode === 'login' ? 'on' : ''} onClick={() => switchTo('login')}>
+              Вход
+            </button>
+            <button type="button" aria-pressed={mode === 'register'} className={mode === 'register' ? 'on' : ''} onClick={() => switchTo('register')}>
+              Регистрация
+            </button>
+          </div>
+          {sent && <div className="auth-ok" role="status">Заявка отправлена. Как только администратор откроет доступ, войдите со своим логином и паролем.</div>}
+          {mode === 'register' && (
+            <label className="field">
+              Как вас зовут
+              <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Например, Маша" autoComplete="name" />
+            </label>
+          )}
+          <label className="field">
+            Логин
+            <input className="input" autoFocus autoComplete="username" value={login} onChange={(e) => setLogin(e.target.value)} />
+          </label>
+          <label className="field">
+            Пароль
+            <input className="input" type="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} value={password} onChange={(e) => setPassword(e.target.value)} />
+          </label>
+          {mode === 'register' && (
+            <label className="field">
+              Пароль ещё раз
+              <input className="input" type="password" autoComplete="new-password" value={password2} onChange={(e) => setPassword2(e.target.value)} />
+            </label>
+          )}
+          {mode === 'login' && (
+            <label className="check" title="60 дней не придётся вводить пароль. Не ставьте на чужом компьютере.">
+              <input type="checkbox" className="cbx" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
+              Запомнить меня
+            </label>
+          )}
+          {err && (
+            <div className="err" role="alert">
+              {err}
+            </div>
+          )}
+          <button className="btn primary" style={{ minHeight: 48 }} disabled={busy || !login || !password || (mode === 'register' && !password2)}>
+            {mode === 'login' ? (busy ? 'Вхожу…' : 'Войти') : busy ? 'Отправляю…' : 'Отправить заявку'}
+          </button>
+          <p className="muted small">
+            {mode === 'login'
+              ? 'Забыли пароль? Напишите администратору сайта: он подскажет или сбросит пароль.'
+              : 'После заявки администратор откроет доступ, обычно в тот же день.'}
+          </p>
+        </form>
       </div>
     </div>
   )
@@ -78,30 +138,25 @@ export function SetupPage({ onDone }: { onDone: () => void }) {
     <div className="auth">
       <Art />
       <div className="auth-form">
-      <form className="auth-card stack" onSubmit={submit}>
-        <div>
-          <span className="brand">
-            <i /> Словарик
-          </span>
-          <p className="lead">Первый запуск. Создайте аккаунт администратора: с него вы будете добавлять родных и делать резервные копии.</p>
-        </div>
-        <label className="field">
-          Как вас зовут
-          <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Например, Папа" />
-        </label>
-        <label className="field">
-          Логин
-          <input className="input" autoComplete="username" value={login} onChange={(e) => setLogin(e.target.value)} />
-        </label>
-        <label className="field">
-          Пароль
-          <input className="input" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-        </label>
-        {err && <div className="err">{err}</div>}
-        <button className="btn accent" style={{ minHeight: 48 }} disabled={!login || !password}>
-          Создать и войти
-        </button>
-      </form>
+        <form className="auth-card stack" onSubmit={submit}>
+          <Brand lead="Первый запуск. Создайте аккаунт администратора: с него вы будете открывать доступ родным и делать резервные копии." />
+          <label className="field">
+            Как вас зовут
+            <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Например, Папа" />
+          </label>
+          <label className="field">
+            Логин
+            <input className="input" autoComplete="username" value={login} onChange={(e) => setLogin(e.target.value)} />
+          </label>
+          <label className="field">
+            Пароль
+            <input className="input" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          </label>
+          {err && <div className="err">{err}</div>}
+          <button className="btn primary" style={{ minHeight: 48 }} disabled={!login || !password}>
+            Создать и войти
+          </button>
+        </form>
       </div>
     </div>
   )

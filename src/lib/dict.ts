@@ -131,6 +131,19 @@ async function doLookup(key: string): Promise<Lookup> {
   } catch {
     /* нет сети — оставим пустым */
   }
+  // Фраза, которой нет в словаре: собираем транскрипцию из отдельных слов
+  if (!out.transcription_uk && !out.transcription_us && /\s/.test(key)) {
+    const parts = key.split(/\s+/).filter((p) => /^[a-z'-]+$/.test(p)).slice(0, 6)
+    if (parts.length > 1) {
+      const subs = await Promise.all(parts.map((p) => (STOP.has(p) && !['a', 'the', 'to', 'of', 'an', 'one'].includes(p) ? Promise.resolve(null) : lookup(p).catch(() => null))))
+      const strip = (t: string) => t.replace(/^[\/\[]|[\/\]]$/g, '')
+      const uk = subs.map((l, i) => (l && (l.transcription_uk || l.transcription_us) ? strip(l.transcription_uk || l.transcription_us) : parts[i]))
+      if (subs.some((l) => l && (l.transcription_uk || l.transcription_us))) {
+        out.transcription_uk = '/' + uk.join(' ') + '/'
+        out.found = true
+      }
+    }
+  }
   if (!out.pos && key.includes(' ')) out.pos = /^(to )?\w+ (up|down|out|off|on|in|over|away|back|through|for|with|into)\b/.test(key) ? 'phrasal verb' : 'phrase'
   const l = await lv
   out.level = l.level
@@ -139,44 +152,151 @@ async function doLookup(key: string): Promise<Lookup> {
   return out
 }
 
+// Перевод: сначала словарь Google (несколько значений по частям речи — точнее для
+// отдельных слов и фраз), если недоступен — MyMemory.
 const trMem = new Map<string, Promise<string>>()
+const TR_KEY = 'tr-cache-v2'
+function trCacheGet(k: string): string | undefined {
+  try { return JSON.parse(localStorage.getItem(TR_KEY) || '{}')[k] } catch { return undefined }
+}
+function trCachePut(k: string, v: string) {
+  try {
+    const all = JSON.parse(localStorage.getItem(TR_KEY) || '{}')
+    all[k] = v
+    const keys = Object.keys(all)
+    if (keys.length > 1500) for (const x of keys.slice(0, keys.length - 1500)) delete all[x]
+    localStorage.setItem(TR_KEY, JSON.stringify(all))
+  } catch { /* не страшно */ }
+}
+
+async function googleTranslate(text: string, from: string, to: string): Promise<string> {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&dt=bd&q=${encodeURIComponent(text)}`
+  const r = await fetch(url)
+  if (!r.ok) throw new Error('google ' + r.status)
+  const d: any = await r.json()
+  const main: string = (d?.[0] || []).map((x: any) => x?.[0] || '').join('').trim()
+  const dict: any[] = Array.isArray(d?.[1]) ? d[1] : []
+  const isShort = text.trim().split(/\s+/).length <= 3
+  if (isShort && dict.length) {
+    // Берём самые частые значения: до 3 из первой части речи и по 1 из остальных
+    const out: string[] = []
+    dict.forEach((grp: any, i: number) => {
+      const words: string[] = (grp?.[1] || []).slice(0, i === 0 ? 3 : 1)
+      for (const w of words) if (w && !out.includes(w)) out.push(w)
+    })
+    if (main && !out.includes(main.toLowerCase()) && !out.includes(main)) out.unshift(main)
+    return out.slice(0, 4).join(', ')
+  }
+  return main
+}
+
+async function myMemory(text: string, from: string, to: string): Promise<string> {
+  const d: any = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`).then((r) => r.json())
+  const t: string = d?.responseData?.translatedText || ''
+  if (!t || /MYMEMORY WARNING|INVALID/i.test(t)) return ''
+  return t
+}
+
 export function translate(text: string, from = 'en', to = 'ru'): Promise<string> {
-  const k = `${from}|${to}|${text.toLowerCase().trim()}`
+  const q = text.trim()
+  const k = `${from}|${to}|${q.toLowerCase()}`
   if (!trMem.has(k)) {
-    trMem.set(
-      k,
-      fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.trim())}&langpair=${from}|${to}`)
-        .then((r) => r.json())
-        .then((d: any) => {
-          const t: string = d?.responseData?.translatedText || ''
-          if (!t || /MYMEMORY WARNING|INVALID/i.test(t)) return ''
-          return t.toLowerCase() === text.toLowerCase() ? '' : t
-        })
-        .catch(() => ''),
-    )
+    const cached = trCacheGet(k)
+    if (cached) trMem.set(k, Promise.resolve(cached))
+    else
+      trMem.set(
+        k,
+        (async () => {
+          let t = ''
+          try { t = await googleTranslate(q, from, to) } catch { /* попробуем запасной */ }
+          if (!t) { try { t = await myMemory(q, from, to) } catch { t = '' } }
+          if (t.toLowerCase() === q.toLowerCase()) t = ''
+          if (t) trCachePut(k, t)
+          else trMem.delete(k)
+          return t
+        })(),
+      )
   }
   return trMem.get(k)!
 }
 
+// ---------- Звук ----------
+// Одна точка воспроизведения: новый звук всегда останавливает предыдущий
+// (и запись, и синтез речи), повторные клики не накладываются друг на друга.
 let currentAudio: HTMLAudioElement | null = null
+let playToken = 0
+let voices: SpeechSynthesisVoice[] = []
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return
+  voices = speechSynthesis.getVoices()
+}
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  loadVoices()
+  speechSynthesis.addEventListener?.('voiceschanged', loadVoices)
+}
+
+function stopAll() {
+  if (currentAudio) {
+    currentAudio.onerror = null
+    currentAudio.pause()
+    currentAudio.src = ''
+    currentAudio = null
+  }
+  if ('speechSynthesis' in window) speechSynthesis.cancel()
+}
+
+function playUrl(url: string, onFail: () => void, token: number) {
+  const a = new Audio(url)
+  currentAudio = a
+  let failed = false
+  const fail = () => {
+    if (failed || token !== playToken) return
+    failed = true
+    onFail()
+  }
+  a.onerror = fail
+  a.play().catch((e) => { if (e?.name !== 'AbortError') fail() })
+}
+
 export function speak(text: string, url?: string, accent: 'uk' | 'us' = 'uk') {
-  if (currentAudio) currentAudio.pause()
-  if (url) {
-    currentAudio = new Audio(url)
-    currentAudio.play().catch(() => tts(text, accent))
+  const t = (text || '').trim()
+  if (!t) return
+  stopAll()
+  const token = ++playToken
+  const fallback = () => tts(t, accent)
+  if (url) return playUrl(url, fallback, token)
+  // Нет своей записи: для отдельного английского слова ищем запись в словаре
+  if (isEnglish(t) && !/\s/.test(t)) {
+    lookup(t)
+      .then((l) => {
+        if (token !== playToken) return
+        const u = accent === 'us' ? l.audio_us || l.audio_uk : l.audio_uk || l.audio_us
+        if (u) playUrl(u, fallback, token)
+        else fallback()
+      })
+      .catch(() => token === playToken && fallback())
     return
   }
-  tts(text, accent)
+  fallback()
 }
+
 function tts(text: string, accent: 'uk' | 'us') {
   if (!('speechSynthesis' in window)) return
   speechSynthesis.cancel()
+  if (!voices.length) loadVoices()
+  const lang = accent === 'uk' ? 'en-GB' : 'en-US'
   const u = new SpeechSynthesisUtterance(text)
-  u.lang = accent === 'uk' ? 'en-GB' : 'en-US'
-  const v = speechSynthesis.getVoices().find((v) => v.lang === u.lang) || speechSynthesis.getVoices().find((v) => v.lang.startsWith('en'))
+  u.lang = lang
+  const norm = (l: string) => l.replace('_', '-').toLowerCase()
+  const exact = voices.filter((v) => norm(v.lang) === lang.toLowerCase())
+  const v =
+    exact.find((v) => /google|natural|online/i.test(v.name)) ||
+    exact[0] ||
+    voices.find((v) => norm(v.lang).startsWith('en'))
   if (v) u.voice = v
-  u.rate = 0.9
-  speechSynthesis.speak(u)
+  u.rate = 0.92
+  // Chrome иногда «залипает» после cancel(): небольшая пауза помогает
+  setTimeout(() => speechSynthesis.speak(u), 60)
 }
 
 export function oxfordUrl(w: string) {

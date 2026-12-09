@@ -121,7 +121,7 @@ export function HomePage() {
                   {x.film ? (
                     <span className="doc-badge film">PPT</span>
                   ) : (
-                    <span className="doc-badge" style={{ background: 'var(--c-rules)' }}>
+                    <span className="doc-badge" style={{ ['--sec' as any]: 'var(--c-rules)', ['--sec-soft' as any]: 'color-mix(in srgb, var(--c-rules) 10%, var(--paper))' }}>
                       <Icon name="rule" />
                     </span>
                   )}

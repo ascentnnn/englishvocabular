@@ -560,16 +560,24 @@ export function WordEditor({ word, onClose, onSaved }: { word: Word; onClose: ()
   const toast = useToast()
   const set = (k: keyof Word) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setW({ ...w, [k]: k === 'status' ? Number(e.target.value) : e.target.value })
   const autofill = async () => {
+    if (!w.word.trim()) return toast('Сначала впишите английское слово', true)
     setBusy(true)
-    const l = await lookup(w.word)
-    const t = w.translation || (await translate(w.word))
-    const f = fromLookup(l)
-    setW((cur) => ({
-      ...cur,
-      translation: t,
-      ...Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v || (cur as any)[k]])),
-    }))
-    setBusy(false)
+    try {
+      const [l, t] = await Promise.all([lookup(w.word), translate(w.word)])
+      const f = fromLookup(l)
+      const filled: string[] = []
+      const next: any = { ...w }
+      for (const [k, v] of Object.entries(f)) if (v && !next[k]) { next[k] = v; filled.push(k) }
+      if (t && !next.translation) { next.translation = t; filled.push('translation') }
+      setW(next)
+      if (filled.length) toast('Заполнено: ' + plural(filled.length, 'поле', 'поля', 'полей'))
+      else if (!l.found && !t) toast('Ничего не нашлось. Проверьте написание или интернет.', true)
+      else toast('Все поля уже заполнены. Очистите поле, чтобы заполнить его заново.')
+    } catch {
+      toast('Не удалось связаться со словарём. Проверьте интернет.', true)
+    } finally {
+      setBusy(false)
+    }
   }
   const save = async () => {
     try {

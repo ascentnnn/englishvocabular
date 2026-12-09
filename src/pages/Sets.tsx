@@ -414,7 +414,11 @@ function shuffle<T>(a: T[]): T[] {
   return r
 }
 
-const speakIfEn = (t: string) => isEnglish(t) && speak(t)
+const speakIfEn = (t: string): boolean => {
+  if (!isEnglish(t)) return false
+  speak(t)
+  return true
+}
 
 export function SetStudyPage() {
   const { id, mode = 'flash' } = useParams()
@@ -630,7 +634,7 @@ function Flash({ cards, save }: { cards: SC[]; save: Save }) {
         )}
       </div>
       <div className="flash-ctrl" style={{ marginTop: 10 }}>
-        <button className="btn sm ghost" onClick={() => speakIfEn(flip ? c.definition : c.term) || speak(c.term)}>
+        <button className="btn sm ghost" onClick={() => { if (!speakIfEn(flip ? c.definition : c.term)) speak(c.term) }}>
           <Icon name="sound" /> Озвучить
         </button>
         <button className="btn sm ghost" onClick={() => (setOrder(shuffle(order)), setI(0), setFlip(false))}>
@@ -1009,21 +1013,9 @@ function Match({ cards }: { cards: SC[] }) {
   const [gone, setGone] = useState<Set<string>>(new Set())
   const [sel, setSel] = useState<Tile | null>(null)
   const [bad, setBad] = useState<string[]>([])
-  const [start, setStart] = useState(Date.now())
-  const [now, setNow] = useState(Date.now())
-  const [penalty, setPenalty] = useState(0)
+  const [mistakes, setMistakes] = useState(0)
   const finished = gone.size === tiles.length
-  const best = Number(localStorage.getItem('match-best') || 0)
-
-  useEffect(() => {
-    if (finished) {
-      const t = (now - start) / 1000 + penalty
-      if (!best || t < best) localStorage.setItem('match-best', String(t))
-      return
-    }
-    const iv = setInterval(() => setNow(Date.now()), 100)
-    return () => clearInterval(iv)
-  }, [finished]) // eslint-disable-line
+  const pairs = tiles.length / 2
 
   const click = (t: Tile) => {
     if (gone.has(t.key)) return
@@ -1034,30 +1026,28 @@ function Match({ cards }: { cards: SC[] }) {
       setSel(null)
     } else {
       setBad([sel.key, t.key])
-      setPenalty((p) => p + 1)
+      setMistakes((m) => m + 1)
       setSel(null)
       setTimeout(() => setBad([]), 400)
     }
   }
-  const restart = () => (setTiles(make()), setGone(new Set()), setSel(null), setStart(Date.now()), setNow(Date.now()), setPenalty(0))
-  const time = ((finished ? now : Date.now()) - start) / 1000 + penalty
+  const restart = () => (setTiles(make()), setGone(new Set()), setSel(null), setMistakes(0))
 
   return (
     <div>
       <div className="row" style={{ marginBottom: 12 }}>
-        <span className="en" style={{ fontSize: 26, fontWeight: 700 }}>{time.toFixed(1)} с</span>
-        {penalty > 0 && <span className="muted small">штраф +{penalty} с</span>}
+        <span className="muted">Найдено пар: {gone.size / 2} из {pairs}</span>
         <span className="spacer" />
-        {best > 0 && <span className="muted small">Рекорд: {best.toFixed(1)} с</span>}
         <button className="btn sm" onClick={restart}>
-          Заново
+          Другие слова
         </button>
       </div>
       {finished ? (
         <div className="panel pad" style={{ textAlign: 'center' }}>
-          <h2 className="en">Готово за {time.toFixed(1)} секунды</h2>
+          <h2>Все пары найдены</h2>
+          <p className="muted">{mistakes === 0 ? 'Без единой ошибки.' : `Ошибок: ${mistakes}.`}</p>
           <button className="btn primary" onClick={restart}>
-            Сыграть ещё
+            Ещё раз
           </button>
         </div>
       ) : (
@@ -1069,7 +1059,7 @@ function Match({ cards }: { cards: SC[] }) {
           ))}
         </div>
       )}
-      <p className="muted small">Соедините термин с его определением как можно быстрее. За ошибку добавляется секунда.</p>
+      <p className="muted small">Нажмите на слово, затем на его перевод. Спешить не нужно.</p>
     </div>
   )
 }
