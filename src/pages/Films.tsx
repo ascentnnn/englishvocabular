@@ -48,6 +48,9 @@ export function FilmsPage() {
   const fileInp = useRef<HTMLInputElement>(null)
   const dirInp = useRef<HTMLInputElement>(null)
   const [linkOpen, setLinkOpen] = useState(false)
+  const [picked, setPicked] = useState<Set<number>>(new Set())
+  const [moveOpen, setMoveOpen] = useState(false)
+  const [confirmDel, setConfirmDel] = useState<number[] | null>(null)
 
   const fl = folders.data?.folders || []
   const all = films.data?.films || []
@@ -61,6 +64,7 @@ export function FilmsPage() {
     return all
       .filter((r) => (sel === null ? true : sel === 0 ? !r.folder_id : ids!.has(r.folder_id || -1)))
       .filter((r) => !q || r.title.toLowerCase().includes(q.toLowerCase()))
+      .sort((a, b) => (b.pinned || 0) - (a.pinned || 0))
   }, [all, fl, sel, q])
 
   const upload = async (items: UploadItem[]) => {
@@ -118,13 +122,50 @@ export function FilmsPage() {
 
   const exportZip = async () => {
     try {
-      await exportFilmsZip(list, fl, setProgress, sel && sel > 0 ? folderPathName(fl, sel) : 'Фильмы')
+      await exportFilmsZip(list, fl, setProgress, sel && sel > 0 ? folderPathName(fl, sel) : 'Файлы')
       toast('Архив скачан')
     } catch (e: any) {
       setProgress('')
       toast(e.message, true)
     }
   }
+
+  const toggle = (id: number) => setPicked((p) => { const n = new Set(p); n.has(id) ? n.delete(id) : n.add(id); return n })
+  const pickedList = all.filter((f) => picked.has(f.id))
+  const setPin = async (ids: number[], pinned: boolean) => {
+    films.setData({ films: all.map((f) => (ids.includes(f.id) ? { ...f, pinned: pinned ? 1 : 0 } : f)) })
+    try {
+      for (const id of ids) await api('/films/' + id, { method: 'PATCH', body: { pinned } })
+      toast(pinned ? (ids.length > 1 ? 'Закреплены сверху' : 'Закреплено сверху') : 'Откреплено')
+    } catch (e: any) {
+      toast(e.message, true)
+    }
+    films.reload()
+  }
+  const removeMany = async (ids: number[]) => {
+    setConfirmDel(null)
+    let n = 0
+    for (const id of ids) {
+      setProgress(`Удаляю ${++n} из ${ids.length}…`)
+      await api('/films/' + id, { method: 'DELETE' }).catch((e) => toast(e.message, true))
+    }
+    setProgress('')
+    setPicked(new Set())
+    films.reload()
+    toast(`Удалено: ${plural(ids.length, 'файл', 'файла', 'файлов')}`)
+  }
+  const moveMany = async (folder: number | null) => {
+    setMoveOpen(false)
+    for (const f of pickedList) await api('/films/' + f.id, { method: 'PATCH', body: { folder_id: folder } })
+    setPicked(new Set())
+    films.reload()
+    toast('Перемещено')
+  }
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && !document.querySelector('.modal-bg') && setPicked(new Set())
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [])
 
   const move = async (id: number, folder: number | null) => {
     await api('/films/' + id, { method: 'PATCH', body: { folder_id: folder } })
@@ -135,7 +176,7 @@ export function FilmsPage() {
   return (
     <div className="page">
       <div className="page-head">
-        <h1>Фильмы</h1>
+        <h1>Файлы</h1>
         <span className="muted">{sel && sel > 0 ? folderPathName(fl, sel) : ''}</span>
         <span className="grow" />
         <button className="btn" onClick={() => exportZip()} disabled={!!progress || !list.length}>
@@ -204,27 +245,119 @@ export function FilmsPage() {
             {films.loading ? (
               <div className="empty">Загрузка…</div>
             ) : list.length === 0 ? (
-              <Empty title={all.length ? 'В этой папке пусто' : 'Материалов пока нет'} text="Загрузите папку по фильму: презентации можно будет листать и учить парами, PDF и документы открываются прямо на сайте, аудио проигрывается. Ссылки на Google Docs добавляются кнопкой «Ссылка»." />
+              <Empty title={all.length ? 'В этой папке пусто' : 'Материалов пока нет'} text="Загрузите файлы или целую папку: презентации можно будет листать и учить парами, PDF и документы открываются прямо на сайте, аудио проигрывается. Ссылки на Google Docs добавляются кнопкой «Ссылка»." />
             ) : (
-              <div className="doc-list">
+              <div className="doc-list files">
+                <div className="files-head">
+                  <label className="files-all">
+                    <input
+                      type="checkbox"
+                      className="cbx"
+                      checked={list.length > 0 && list.every((f) => picked.has(f.id))}
+                      onChange={(e) => setPicked(e.target.checked ? new Set(list.map((f) => f.id)) : new Set())}
+                      aria-label="Выбрать все"
+                    />
+                    {picked.size ? `Выбрано ${picked.size}` : 'Выбрать все'}
+                  </label>
+                </div>
                 {list.map((f) => (
-                  <Link key={f.id} to={'/films/' + f.id} className="doc-item" draggable onDragStart={(e) => e.dataTransfer.setData('text/item', String(f.id))}>
-                    <span className={'doc-badge film k-' + viewKind(f)}>{KIND_LABEL[viewKind(f)]}</span>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <h4>{f.title}</h4>
-                      <div className="row small muted" style={{ gap: 10 }}>
-                        <span>{f.kind === 'ppt' ? plural(f.slide_count, 'слайд', 'слайда', 'слайдов') : f.kind === 'link' ? new URL(f.url).hostname.replace(/^www\./, '') : f.size ? fmtSize(f.size) : f.file_name}</span>
-                        {f.folder_id && sel === null && <span>{folderPathName(fl, f.folder_id)}</span>}
-                        <span>{fmtDate(f.created_at)}</span>
+                  <div key={f.id} className={'doc-item file-row' + (picked.has(f.id) ? ' picked' : '') + (f.pinned ? ' pinned' : '')} draggable onDragStart={(e) => e.dataTransfer.setData('text/item', String(f.id))}>
+                    <input type="checkbox" className="cbx" checked={picked.has(f.id)} onChange={() => toggle(f.id)} aria-label={'Выбрать ' + f.title} />
+                    <Link to={'/films/' + f.id} className="file-link">
+                      <span className={'doc-badge film k-' + viewKind(f)}>{KIND_LABEL[viewKind(f)]}</span>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <h4>{f.title}</h4>
+                        <div className="row small muted" style={{ gap: 10 }}>
+                          <span>{f.kind === 'ppt' ? plural(f.slide_count, 'слайд', 'слайда', 'слайдов') : f.kind === 'link' ? new URL(f.url).hostname.replace(/^www\./, '') : f.size ? fmtSize(f.size) : f.file_name}</span>
+                          {f.folder_id && sel === null && <span>{folderPathName(fl, f.folder_id)}</span>}
+                          <span>{fmtDate(f.created_at)}</span>
+                        </div>
                       </div>
+                    </Link>
+                    <div className="file-acts">
+                      <button className={'icon-btn' + (f.pinned ? ' on' : '')} onClick={() => setPin([f.id], !f.pinned)} aria-pressed={!!f.pinned} aria-label={f.pinned ? 'Открепить' : 'Закрепить сверху'} title={f.pinned ? 'Открепить' : 'Закрепить сверху'}>
+                        <Icon name="pin" />
+                      </button>
+                      {f.file_id && (
+                        <a className="icon-btn" href={'/api/files/' + f.file_id} aria-label="Скачать" title="Скачать">
+                          <Icon name="download" />
+                        </a>
+                      )}
+                      <button className="icon-btn danger" onClick={() => setConfirmDel([f.id])} aria-label="Удалить" title="Удалить">
+                        <Icon name="trash" />
+                      </button>
                     </div>
-                  </Link>
+                  </div>
                 ))}
               </div>
             )}
           </div>
         </div>
       </div>
+      {picked.size > 0 && (
+        <div className="dock" role="toolbar" aria-label="Действия с выбранными файлами">
+          <div className="dock-count">
+            <b>{picked.size}</b> выбрано
+          </div>
+          <button className="dock-btn main" onClick={() => exportFilmsZip(pickedList, fl, setProgress, 'Файлы').then(() => toast('Архив скачан')).catch((e) => (setProgress(''), toast(e.message, true)))}>
+            <Icon name="download" />
+            <span>Скачать ZIP</span>
+          </button>
+          <button className="dock-btn" onClick={() => setPin(pickedList.map((f) => f.id), !pickedList.every((f) => f.pinned))}>
+            <Icon name="pin" />
+            <span>{pickedList.every((f) => f.pinned) ? 'Открепить' : 'Закрепить'}</span>
+          </button>
+          <button className="dock-btn" onClick={() => setMoveOpen(true)}>
+            <Icon name="move" />
+            <span>В папку</span>
+          </button>
+          <button className="dock-btn danger" onClick={() => setConfirmDel(pickedList.map((f) => f.id))}>
+            <Icon name="trash" />
+            <span>Удалить</span>
+          </button>
+          <button className="dock-x" onClick={() => setPicked(new Set())} aria-label="Снять выделение" title="Снять выделение (Esc)">
+            <Icon name="x" />
+          </button>
+        </div>
+      )}
+      {moveOpen && (
+        <Modal title={`Переместить ${plural(picked.size, 'файл', 'файла', 'файлов')}`} onClose={() => setMoveOpen(false)}>
+          <div className="pick-sets">
+            <button className="pick-set" onClick={() => moveMany(null)}>
+              <span className="pick-ico"><Icon name="grid" /></span>
+              <span><b>Без папки</b></span>
+              <Icon name="right" />
+            </button>
+            {fl.map((d) => (
+              <button key={d.id} className="pick-set" onClick={() => moveMany(d.id)}>
+                <span className="pick-ico"><Icon name="folder" /></span>
+                <span><b>{folderPathName(fl, d.id)}</b></span>
+                <Icon name="right" />
+              </button>
+            ))}
+          </div>
+        </Modal>
+      )}
+      {confirmDel && (
+        <Modal
+          title={confirmDel.length > 1 ? `Удалить ${plural(confirmDel.length, 'файл', 'файла', 'файлов')}?` : 'Удалить файл?'}
+          onClose={() => setConfirmDel(null)}
+          footer={
+            <>
+              <button className="btn" onClick={() => setConfirmDel(null)}>
+                Оставить
+              </button>
+              <button className="btn primary danger-fill" onClick={() => removeMany(confirmDel)}>
+                <Icon name="trash" /> Удалить
+              </button>
+            </>
+          }
+        >
+          <p style={{ margin: 0 }}>
+            {confirmDel.length > 1 ? 'Файлы пропадут из раздела.' : `«${all.find((f) => f.id === confirmDel[0])?.title}» пропадёт из раздела.`} Вернуть их можно только из резервной копии.
+          </p>
+        </Modal>
+      )}
     </div>
   )
 }

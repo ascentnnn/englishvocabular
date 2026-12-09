@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as RKeyboardEvent } from 'react'
+import { PdfExport } from '../components/PdfExport'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { api, LEVELS, POS_RU, STATUS, plural, type Word } from '../lib/api'
 import { cambridgeUrl, isEnglish, lookup, oxfordUrl, speak, prefAudio, translate, type Lookup } from '../lib/dict'
@@ -209,6 +210,7 @@ export function DictionaryPage() {
     }
   }
 
+  const [pdfOpen, setPdfOpen] = useState(false)
   const toCards = () => {
     sessionStorage.setItem('draft-cards', JSON.stringify(selected.map((w) => ({ term: w.word, definition: w.translation || w.definition, word_id: w.id }))))
     nav('/cards/new')
@@ -307,19 +309,21 @@ export function DictionaryPage() {
           onClear={() => setSel(new Set())}
           onCards={toCards}
           onCopy={copySel}
-          addToSet={<AddToSet words={selected} />}
+          onPdf={() => setPdfOpen(true)}
+          addToSet={<AddToSet words={selected} onNew={toCards} />}
           onStatus={(v) => bulk('status', v)}
           onTag={(t) => bulk('addTag', t)}
           onStar={() => bulk('starred', 1)}
           onDelete={() => bulk('delete')}
         />
       )}
+      {pdfOpen && <PdfExport words={selected} onClose={() => setPdfOpen(false)} />}
 
       <div className="panel" style={{ overflowX: 'auto' }}>
         {!loaded ? (
           <div className="empty">Загрузка…</div>
         ) : words.length === 0 ? (
-          <Empty title="Здесь будут ваши слова" text="Впишите английское слово в жёлтое поле выше и нажмите Enter: транскрипция, звук, перевод и уровень подтянутся сами." />
+          <Empty title="Здесь будут ваши слова" text="Впишите английское слово в поле выше и нажмите Enter: транскрипция, звук, перевод и уровень подтянутся сами." />
         ) : list.length === 0 ? (
           <Empty title="Ничего не подходит" text="Измените фильтр или сбросьте его." />
         ) : (
@@ -757,20 +761,28 @@ function ImportModal({ initial, onClose, onDone }: { initial: string; onClose: (
   )
 }
 
-function AddToSet({ words }: { words: Word[] }) {
+function AddToSet({ words, onNew }: { words: Word[]; onNew: () => void }) {
   const [open, setOpen] = useState(false)
-  const [sets, setSets] = useState<{ id: number; title: string }[]>([])
+  const [sets, setSets] = useState<{ id: number; title: string; count: number }[] | null>(null)
+  const [busy, setBusy] = useState<number | null>(null)
   const toast = useToast()
   useEffect(() => {
     if (open) api<{ sets: any[] }>('/sets').then((r) => setSets(r.sets))
   }, [open])
   const add = async (id: number) => {
-    const r = await api<{ set: any; cards: any[] }>('/sets/' + id)
-    const have = new Set(r.cards.map((c) => c.term.toLowerCase()))
-    const extra = words.filter((w) => !have.has(w.word.toLowerCase())).map((w) => ({ term: w.word, definition: w.translation || w.definition, word_id: w.id }))
-    await api('/sets/' + id, { method: 'PUT', body: { title: r.set.title, description: r.set.description, cards: [...r.cards, ...extra] } })
-    toast(`Добавлено в «${r.set.title}»: ${plural(extra.length, 'карточка', 'карточки', 'карточек')}`)
-    setOpen(false)
+    setBusy(id)
+    try {
+      const r = await api<{ set: any; cards: any[] }>('/sets/' + id)
+      const have = new Set(r.cards.map((c) => c.term.toLowerCase()))
+      const extra = words.filter((w) => !have.has(w.word.toLowerCase())).map((w) => ({ term: w.word, definition: w.translation || w.definition, word_id: w.id }))
+      await api('/sets/' + id, { method: 'PUT', body: { title: r.set.title, description: r.set.description, cards: [...r.cards, ...extra] } })
+      toast(extra.length ? `Добавлено в «${r.set.title}»: ${plural(extra.length, 'карточка', 'карточки', 'карточек')}` : `Эти слова уже есть в «${r.set.title}»`)
+      setOpen(false)
+    } catch (e: any) {
+      toast(e.message, true)
+    } finally {
+      setBusy(null)
+    }
   }
   return (
     <>
@@ -779,18 +791,25 @@ function AddToSet({ words }: { words: Word[] }) {
         <span>В набор</span>
       </button>
       {open && (
-        <Modal title="Добавить в набор карточек" onClose={() => setOpen(false)}>
-          {sets.length === 0 ? (
-            <p className="muted">Наборов пока нет. Нажмите «Сделать карточки», чтобы создать первый.</p>
-          ) : (
-            <div className="doc-list">
-              {sets.map((s) => (
-                <button key={s.id} className="doc-item" style={{ border: 'none', background: 'none', textAlign: 'left', cursor: 'pointer' }} onClick={() => add(s.id)}>
-                  <h4>{s.title}</h4>
+        <Modal title={`Добавить ${plural(words.length, 'слово', 'слова', 'слов')} в набор`} onClose={() => setOpen(false)}>
+          <p className="muted" style={{ marginTop: 0 }}>Выберите набор карточек. Слова, которые там уже есть, не задвоятся.</p>
+          <div className="pick-sets">
+            <button className="pick-set new" onClick={() => (setOpen(false), onNew())}>
+              <span className="pick-ico"><Icon name="plus" /></span>
+              <span><b>Новый набор</b><small>Создать из выбранных слов</small></span>
+            </button>
+            {sets === null ? (
+              <div className="muted small" style={{ padding: 12 }}>Загружаю наборы…</div>
+            ) : (
+              sets.map((s) => (
+                <button key={s.id} className="pick-set" onClick={() => add(s.id)} disabled={busy !== null}>
+                  <span className="pick-ico"><Icon name="cards" /></span>
+                  <span><b>{s.title}</b><small>{busy === s.id ? 'Добавляю…' : plural(s.count, 'карточка', 'карточки', 'карточек')}</small></span>
+                  <Icon name="right" />
                 </button>
-              ))}
-            </div>
-          )}
+              ))
+            )}
+          </div>
         </Modal>
       )}
     </>
@@ -803,6 +822,7 @@ function SelectionDock(p: {
   onClear: () => void
   onCards: () => void
   onCopy: () => void
+  onPdf: () => void
   addToSet: React.ReactNode
   onStatus: (v: number) => void
   onTag: (t: string) => void
@@ -814,7 +834,7 @@ function SelectionDock(p: {
   const [tag, setTag] = useState('')
   const close = () => setMore(false)
   useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === 'Escape' && (more ? setMore(false) : p.onClear())
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && !document.querySelector('.modal-bg') && (more ? setMore(false) : p.onClear())
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
   }, [more]) // eslint-disable-line
@@ -829,9 +849,13 @@ function SelectionDock(p: {
           <span>Учить карточками</span>
         </button>
         <span className="dock-set">{p.addToSet}</span>
-        <button className="dock-btn" onClick={p.onCopy}>
+        <button className="dock-btn copy" onClick={p.onCopy}>
           <Icon name="copy" />
           <span>Копировать</span>
+        </button>
+        <button className="dock-btn" onClick={p.onPdf}>
+          <Icon name="file" />
+          <span>PDF</span>
         </button>
         <div className="dock-more">
           <button className="dock-btn" onClick={() => setMore(!more)} aria-expanded={more} aria-haspopup="menu">
@@ -847,6 +871,9 @@ function SelectionDock(p: {
                 </button>
               ))}
               <hr />
+              <button role="menuitem" className="only-m" onClick={() => (p.onCopy(), close())}>
+                <Icon name="copy" /> Копировать
+              </button>
               <button role="menuitem" onClick={() => (setTagOpen(true), close())}>
                 <Icon name="tag" /> Добавить тег
               </button>

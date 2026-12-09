@@ -5,13 +5,6 @@ import { PasswordInput } from '../components/ui'
 function Art() {
   return (
     <section className="auth-art" aria-hidden="true">
-      <div className="auth-words">
-        <span>remember</span>
-        <span>look forward to</span>
-        <span>hang up on</span>
-        <span>abandon</span>
-        <span>all-nighter</span>
-      </div>
       <div className="hero-text">
         Английский всей семьёй.
         <span>Слова, карточки и фильмы в одном месте.</span>

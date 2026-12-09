@@ -51,7 +51,7 @@ export function embedUrl(url: string): string | null {
 const safe = (s: string) => s.replace(/[\\/:*?"<>|]+/g, '_').trim() || 'без названия'
 
 /** ZIP со всеми материалами (с папками). Ссылки — ярлыки .url, у презентаций — ещё и текст слайдов. */
-export async function exportFilmsZip(items: FilmMeta[], folders: Folder[], onProgress: (s: string) => void, name = 'Фильмы') {
+export async function exportFilmsZip(items: FilmMeta[], folders: Folder[], onProgress: (s: string) => void, name = 'Файлы') {
   const entries: Record<string, Uint8Array> = {}
   const used = new Set<string>()
   const put = (path: string, data: Uint8Array) => {

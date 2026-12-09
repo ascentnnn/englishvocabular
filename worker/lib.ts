@@ -136,7 +136,7 @@ export const BACKUP_TABLES: Record<string, string[]> = {
   cards: ['id', 'set_id', 'user_id', 'term', 'definition', 'word_id', 'position', 'starred', 'progress'],
   folders: ['id', 'user_id', 'kind', 'parent_id', 'name', 'position', 'created_at'],
   rules: ['id', 'user_id', 'folder_id', 'title', 'content_html', 'tags', 'search', 'created_at', 'updated_at'],
-  films: ['id', 'user_id', 'folder_id', 'title', 'file_id', 'file_name', 'slides', 'pair_offset', 'kind', 'url', 'search', 'created_at', 'updated_at'],
+  films: ['id', 'user_id', 'folder_id', 'title', 'file_id', 'file_name', 'slides', 'pair_offset', 'kind', 'url', 'pinned', 'search', 'created_at', 'updated_at'],
   files: ['id', 'user_id', 'name', 'mime', 'size', 'storage', 'chunks', 'gh_backed', 'created_at'],
   settings: ['key', 'value'],
 }

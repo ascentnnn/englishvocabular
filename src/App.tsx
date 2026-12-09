@@ -84,7 +84,7 @@ const NAV = [
   { to: '/words', label: 'Словарь', icon: 'book', color: 'var(--c-words)', cls: '' },
   { to: '/cards', label: 'Карточки', icon: 'cards', color: 'var(--c-cards)', cls: '' },
   { to: '/rules', label: 'Правила', icon: 'rule', color: 'var(--c-rules)', cls: '' },
-  { to: '/films', label: 'Фильмы', icon: 'film', color: 'var(--c-films)', cls: 'films' },
+  { to: '/films', label: 'Файлы', icon: 'file', color: 'var(--c-films)', cls: 'films' },
 ]
 
 function sectionColor(path: string) {

@@ -41,7 +41,7 @@ export function HomePage() {
           {greeting()}, {name}.
           <span>Что учим сегодня?</span>
         </h1>
-        <p className="hello-sub">Слова, карточки, правила и фильмы вашей семьи в одном месте.</p>
+        <p className="hello-sub">Слова, карточки, правила и файлы вашей семьи в одном месте.</p>
       </section>
 
       <div className="tiles">
@@ -68,10 +68,10 @@ export function HomePage() {
         </Link>
         <Link to="/films" className="tile films" style={{ ['--tc' as any]: 'var(--c-films)' }}>
           <span className="t-name">
-            <Icon name="film" /> Фильмы
+            <Icon name="file" /> Файлы
           </span>
           <span className="t-num">{films.films.length}</span>
-          <span className="t-sub">{films.films.length ? 'презентаций со слайдами' : 'Загрузите папку с презентациями'}</span>
+          <span className="t-sub">{films.films.length ? 'файлов и ссылок' : 'Загрузите первые файлы'}</span>
         </Link>
       </div>
 

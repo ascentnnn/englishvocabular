@@ -52,7 +52,7 @@ export type Folder = { id: number; kind: string; parent_id: number | null; name:
 export type RuleMeta = { id: number; folder_id: number | null; title: string; tags: string; preview: string; updated_at: number; created_at: number }
 export type Rule = RuleMeta & { content_html: string }
 export type FilmKind = 'ppt' | 'file' | 'link'
-export type FilmMeta = { id: number; folder_id: number | null; title: string; file_id: string | null; file_name: string; slide_count: number; pair_offset: number; size: number | null; mime?: string | null; kind: FilmKind; url: string; created_at: number }
+export type FilmMeta = { id: number; folder_id: number | null; title: string; file_id: string | null; file_name: string; slide_count: number; pair_offset: number; size: number | null; mime?: string | null; kind: FilmKind; url: string; pinned?: number; created_at: number }
 export type Film = FilmMeta & { slides: string[] }
 
 export const STATUS = ['Новое', 'Учу', 'Выучено']

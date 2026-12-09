@@ -601,8 +601,8 @@ app.delete('/rules/:id', async (c) => {
 // ---------------- films (презентации) ----------------
 app.get('/films', async (c) => {
   const r = await c.env.DB.prepare(
-    `SELECT f.id, f.folder_id, f.title, f.file_id, f.file_name, f.pair_offset, f.kind, f.url, f.created_at, f.updated_at, json_array_length(f.slides) AS slide_count, fi.size, fi.mime
-     FROM films f LEFT JOIN files fi ON fi.id = f.file_id WHERE f.user_id = ? ORDER BY f.title COLLATE NOCASE`,
+    `SELECT f.id, f.folder_id, f.title, f.file_id, f.file_name, f.pair_offset, f.kind, f.url, f.pinned, f.created_at, f.updated_at, json_array_length(f.slides) AS slide_count, fi.size, fi.mime
+     FROM films f LEFT JOIN files fi ON fi.id = f.file_id WHERE f.user_id = ? ORDER BY f.pinned DESC, f.title COLLATE NOCASE`,
   )
     .bind(c.get('user').id)
     .all()
@@ -659,8 +659,9 @@ app.patch('/films/:id', async (c) => {
   const slides = Array.isArray(b.slides) ? b.slides.map((s: any) => String(s ?? '')) : JSON.parse(f.slides)
   const folder = b.folder_id !== undefined ? (b.folder_id ? Number(b.folder_id) : null) : f.folder_id
   const off = b.pair_offset !== undefined ? Number(b.pair_offset) : f.pair_offset
-  await c.env.DB.prepare('UPDATE films SET title=?, slides=?, folder_id=?, pair_offset=?, search=?, updated_at=? WHERE id=?')
-    .bind(title, JSON.stringify(slides), folder, off, norm(title, ...slides), now(), id)
+  const pinned = b.pinned !== undefined ? (b.pinned ? 1 : 0) : f.pinned || 0
+  await c.env.DB.prepare('UPDATE films SET title=?, slides=?, folder_id=?, pair_offset=?, pinned=?, search=?, updated_at=? WHERE id=?')
+    .bind(title, JSON.stringify(slides), folder, off, pinned, norm(title, f.file_name || '', ...slides), now(), id)
     .run()
   return c.json({ ok: true })
 })
@@ -711,6 +712,26 @@ async function sendFile(c: C, id: string, checkOwner = true) {
 }
 
 app.get('/files/:id', (c) => sendFile(c as C, c.req.param('id')))
+
+// Озвучка естественным голосом (Google, британский или американский вариант).
+// Идёт через наш сервер, чтобы браузер не зависел от системных «роботных» голосов; ответы кэшируются.
+app.get('/tts', async (c) => {
+  const q = (c.req.query('q') || '').trim().slice(0, 200)
+  const lang = c.req.query('lang') === 'us' ? 'en-US' : 'en-GB'
+  if (!q) return c.text('empty', 400)
+  const src = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=${lang}&q=${encodeURIComponent(q)}`
+  const cache = (caches as any).default as Cache
+  const ck = new Request(src)
+  let res = await cache.match(ck)
+  if (!res) {
+    const r = await fetch(src, { headers: { 'user-agent': 'Mozilla/5.0' } })
+    const ct = r.headers.get('content-type') || ''
+    if (!r.ok || !ct.startsWith('audio/')) return c.text('tts unavailable', 502)
+    res = new Response(await r.arrayBuffer(), { headers: { 'content-type': 'audio/mpeg', 'cache-control': 'public, max-age=2592000' } })
+    c.executionCtx.waitUntil(cache.put(ck, res.clone()))
+  }
+  return new Response(res.body, { headers: { 'content-type': 'audio/mpeg', 'cache-control': 'private, max-age=86400' } })
+})
 
 // ---------------- поиск ----------------
 app.get('/search', async (c) => {

@@ -246,8 +246,9 @@ function stopAll() {
   if ('speechSynthesis' in window) speechSynthesis.cancel()
 }
 
-function playUrl(url: string, onFail: () => void, token: number) {
+function playUrl(url: string, onFail: () => void, token: number, onEnd?: () => void) {
   const a = new Audio(url)
+  if (onEnd) a.onended = () => token === playToken && onEnd()
   currentAudio = a
   let failed = false
   const fail = () => {
@@ -265,21 +266,43 @@ export function speak(text: string, url?: string, accentArg?: 'uk' | 'us') {
   if (!t) return
   stopAll()
   const token = ++playToken
-  const fallback = () => tts(t, accent)
-  if (url) return playUrl(url, fallback, token)
-  // Нет своей записи: для отдельного английского слова ищем запись в словаре
+  // Порядок: живая запись из словаря в нужном варианте → естественный голос Google
+  // в нужном варианте → системный голос браузера (только если сети нет).
+  const browser = () => tts(t, accent)
+  const natural = () => playChunks(chunks(t), accent, browser, token)
+  if (url && urlAccent(url) !== (accent === 'uk' ? 'us' : 'uk')) return playUrl(url, natural, token)
   if (isEnglish(t) && !/\s/.test(t)) {
-    lookup(t)
-      .then((l) => {
-        if (token !== playToken) return
-        const u = accent === 'us' ? l.audio_us || l.audio_uk : l.audio_uk || l.audio_us
-        if (u) playUrl(u, fallback, token)
-        else fallback()
-      })
-      .catch(() => token === playToken && fallback())
-    return
+    const cached = lsGet()[t.toLowerCase()]
+    const u = cached && (accent === 'us' ? cached.audio_us : cached.audio_uk)
+    if (u) return playUrl(u, natural, token)
   }
-  fallback()
+  natural()
+}
+
+function chunks(t: string): string[] {
+  const out: string[] = []
+  let cur = ''
+  for (const part of t.split(/(?<=[.!?;,:])\s+|\n+/)) {
+    if ((cur + ' ' + part).trim().length > 190 && cur) (out.push(cur.trim()), (cur = ''))
+    cur += ' ' + part
+    while (cur.trim().length > 190) (out.push(cur.trim().slice(0, 190)), (cur = cur.trim().slice(190)))
+  }
+  if (cur.trim()) out.push(cur.trim())
+  return out
+}
+function playChunks(list: string[], accent: 'uk' | 'us', onFail: () => void, token: number) {
+  if (!list.length || token !== playToken) return
+  playUrl(ttsUrl(list[0], accent), onFail, token, () => playChunks(list.slice(1), accent, () => {}, token))
+}
+
+/** Вариант записи по имени файла словаря (…-uk.mp3 / …-us.mp3). */
+function urlAccent(url: string): 'uk' | 'us' | '' {
+  if (/-(uk|au)\b/.test(url)) return 'uk'
+  if (/-us\b/.test(url)) return 'us'
+  return ''
+}
+export function ttsUrl(text: string, accent: 'uk' | 'us') {
+  return `/api/tts?lang=${accent}&q=${encodeURIComponent(text.slice(0, 200))}`
 }
 
 function tts(text: string, accent: 'uk' | 'us') {

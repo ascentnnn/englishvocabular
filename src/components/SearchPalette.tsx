@@ -41,8 +41,8 @@ export function SearchPalette({ onClose, onGo }: { onClose: () => void; onGo: (p
     for (const s of r.sets) out.push({ group: 'Наборы карточек', title: s.title, sub: s.description, path: '/cards/' + s.id })
     for (const k of r.cards) out.push({ group: 'Карточки', title: k.term, sub: `${k.definition} — набор «${k.set_title}»`, path: '/cards/' + k.set_id })
     for (const x of r.rules) out.push({ group: 'Правила', title: x.title, sub: x.snippet, path: '/rules/' + x.id })
-    for (const f of r.films) out.push({ group: 'Фильмы и презентации', title: f.title, sub: f.snippet, path: '/films/' + f.id + '?q=' + encodeURIComponent(q.trim()) })
-    for (const f of r.folders) out.push({ group: 'Папки', title: f.name, sub: f.kind === 'films' ? 'Папка в «Фильмах»' : 'Папка в «Правилах»', path: (f.kind === 'films' ? '/films' : '/rules') + '?folder=' + f.id })
+    for (const f of r.films) out.push({ group: 'Файлы', title: f.title, sub: f.snippet, path: '/films/' + f.id + '?q=' + encodeURIComponent(q.trim()) })
+    for (const f of r.folders) out.push({ group: 'Папки', title: f.name, sub: f.kind === 'films' ? 'Папка в «Файлах»' : 'Папка в «Правилах»', path: (f.kind === 'films' ? '/films' : '/rules') + '?folder=' + f.id })
     return out
   }, [r, q])
 
