@@ -96,7 +96,7 @@ export function RulesPage() {
               <div className="doc-list">
                 {list.map((r) => (
                   <Link key={r.id} to={'/rules/' + r.id} className="doc-item" draggable onDragStart={(e) => e.dataTransfer.setData('text/item', String(r.id))}>
-                    <Icon name="rule" className="muted" />
+                    <span className="doc-badge"><Icon name="rule" /></span>
                     <div style={{ minWidth: 0, flex: 1 }}>
                       <h4>{r.title}</h4>
                       <p>{r.preview.replace(r.title.toLowerCase(), '').replace(/^[\s•]+/, '')}</p>

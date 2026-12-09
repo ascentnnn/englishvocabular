@@ -1,6 +1,16 @@
 import { useState } from 'react'
 import { api } from '../lib/api'
 
+function Art() {
+  return (
+    <div className="auth-art" aria-hidden="true">
+      <div className="frame ru">мне жаль Х</div>
+      <div className="frame">I feel bad for X</div>
+      <div className="frame dim">I look forward to X</div>
+    </div>
+  )
+}
+
 export function LoginPage({ onDone }: { onDone: () => void }) {
   const [login, setLogin] = useState('')
   const [password, setPassword] = useState('')
@@ -21,12 +31,14 @@ export function LoginPage({ onDone }: { onDone: () => void }) {
   }
   return (
     <div className="auth">
+      <Art />
+      <div className="auth-form">
       <form className="auth-card stack" onSubmit={submit}>
         <div>
           <span className="brand">
-            <span className="hl">Словарик</span>
+            <i /> Словарик
           </span>
-          <p className="lead">Семейный английский: слова, карточки, правила и фильмы.</p>
+          <p className="lead">Английский всей семьёй: слова, карточки, правила и фильмы.</p>
         </div>
         <label className="field">
           Логин
@@ -37,11 +49,12 @@ export function LoginPage({ onDone }: { onDone: () => void }) {
           <input className="input" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
         </label>
         {err && <div className="err">{err}</div>}
-        <button className="btn primary" disabled={busy || !login || !password}>
+        <button className="btn accent" style={{ minHeight: 48 }} disabled={busy || !login || !password}>
           {busy ? 'Вхожу…' : 'Войти'}
         </button>
-        <p className="muted small">Забыли пароль? Попросите администратора семьи: он сбросит его или подскажет.</p>
+        <p className="muted small">Забыли пароль? Напишите тому, кто завёл вам аккаунт: он подскажет или сбросит пароль.</p>
       </form>
+      </div>
     </div>
   )
 }
@@ -63,10 +76,12 @@ export function SetupPage({ onDone }: { onDone: () => void }) {
   }
   return (
     <div className="auth">
+      <Art />
+      <div className="auth-form">
       <form className="auth-card stack" onSubmit={submit}>
         <div>
           <span className="brand">
-            <span className="hl">Словарик</span>
+            <i /> Словарик
           </span>
           <p className="lead">Первый запуск. Создайте аккаунт администратора: с него вы будете добавлять родных и делать резервные копии.</p>
         </div>
@@ -83,10 +98,11 @@ export function SetupPage({ onDone }: { onDone: () => void }) {
           <input className="input" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
         </label>
         {err && <div className="err">{err}</div>}
-        <button className="btn primary" disabled={!login || !password}>
+        <button className="btn accent" style={{ minHeight: 48 }} disabled={!login || !password}>
           Создать и войти
         </button>
       </form>
+      </div>
     </div>
   )
 }

@@ -185,7 +185,7 @@ export function FilmsPage() {
               <div className="doc-list">
                 {list.map((f) => (
                   <Link key={f.id} to={'/films/' + f.id} className="doc-item" draggable onDragStart={(e) => e.dataTransfer.setData('text/item', String(f.id))}>
-                    <Icon name="film" className="muted" />
+                    <span className="doc-badge film">PPT</span>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <h4>{f.title}</h4>
                       <div className="row small muted" style={{ gap: 10 }}>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent as RKeyboardEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { api, LEVELS, POS_RU, STATUS, plural, type Word } from '../lib/api'
 import { cambridgeUrl, isEnglish, lookup, oxfordUrl, speak, translate, type Lookup } from '../lib/dict'
@@ -24,6 +24,17 @@ export async function saveWordsChunked(items: any[]): Promise<Word[]> {
     out.push(...r.words)
   }
   return out
+}
+
+function sortProps(keys: string[]) {
+  return {
+    tabIndex: 0,
+    role: 'columnheader',
+    onKeyDown: (e: RKeyboardEvent<HTMLElement>) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); (e.currentTarget as HTMLElement).click(); }
+    },
+    'data-keys': keys.join(','),
+  };
 }
 
 export function emptyWord(): Omit<Word, 'id' | 'created_at' | 'updated_at'> {
@@ -75,6 +86,7 @@ export function DictionaryPage() {
   const [fPos, setFPos] = useState('')
   const [fTag, setFTag] = useState('')
   const [fStar, setFStar] = useState(false)
+  const [moreFilters, setMoreFilters] = useState(false)
   const [sel, setSel] = useState<Set<number>>(new Set())
   const lastClicked = useRef<number | null>(null)
   const [editing, setEditing] = useState<Word | null>(null)
@@ -224,32 +236,39 @@ export function DictionaryPage() {
     <div className="page">
       <div className="page-head">
         <h1>Словарь</h1>
-        <span className="muted">{plural(words.length, 'слово', 'слова', 'слов')}</span>
+        {words.length > 0 && <span className="count">{plural(words.length, 'слово', 'слова', 'слов')}</span>}
         <span className="grow" />
         <button className="btn" onClick={() => setImportText('')}>
           <Icon name="upload" /> Вставить списком
         </button>
       </div>
 
-      <div className="panel">
-        <QuickAdd onAdded={(w) => setWords((l) => [w, ...l])} onPasteList={(t) => setImportText(t)} />
+      <QuickAdd onAdded={(w) => setWords((l) => [w, ...l])} onPasteList={(t) => setImportText(t)} />
+
+      <div className="filters">
+        <div className="tabs" role="tablist" aria-label="Статус">
+          {[['', 'Все', words.length], ...STATUS.map((st, i) => [String(i), st, words.filter((w) => w.status === i).length])].map(([v, l, n]) => (
+            <button key={String(v)} role="tab" aria-selected={fStatus === v} className={fStatus === v ? 'on' : ''} onClick={() => setFStatus(String(v))}>
+              {l}
+              <b>{n}</b>
+            </button>
+          ))}
+        </div>
+        <span className="spacer" />
+        <input className="input sm" style={{ minWidth: 180 }} placeholder="Найти в словаре…" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Найти в словаре" />
+        <select className="select sm" value={sort} onChange={(e) => setSort(e.target.value as SortKey)} aria-label="Сортировка">
+          {SORTS.map(([k, l]) => (
+            <option key={k} value={k}>
+              {l}
+            </option>
+          ))}
+        </select>
+        <button className={'btn sm' + (moreFilters || fLevel || fPos || fTag || fStar ? ' accent' : '')} onClick={() => setMoreFilters(!moreFilters)} aria-expanded={moreFilters}>
+          <Icon name="tag" /> Фильтры
+        </button>
+      </div>
+      {moreFilters && (
         <div className="toolbar">
-          <input className="input sm" placeholder="Фильтр по словарю…" value={filter} onChange={(e) => setFilter(e.target.value)} />
-          <select className="select sm" value={sort} onChange={(e) => setSort(e.target.value as SortKey)} aria-label="Сортировка">
-            {SORTS.map(([k, l]) => (
-              <option key={k} value={k}>
-                {l}
-              </option>
-            ))}
-          </select>
-          <select className="select sm" value={fStatus} onChange={(e) => setFStatus(e.target.value)} aria-label="Статус">
-            <option value="">Любой статус</option>
-            {STATUS.map((s, i) => (
-              <option key={i} value={i}>
-                {s}
-              </option>
-            ))}
-          </select>
           <select className="select sm" value={fLevel} onChange={(e) => setFLevel(e.target.value)} aria-label="Уровень">
             <option value="">Любой уровень</option>
             {LEVELS.map((l) => (
@@ -257,34 +276,30 @@ export function DictionaryPage() {
             ))}
             <option value="-">Без уровня</option>
           </select>
-          {allPos.length > 0 && (
-            <select className="select sm" value={fPos} onChange={(e) => setFPos(e.target.value)} aria-label="Часть речи">
-              <option value="">Все части речи</option>
-              {allPos.map((p) => (
-                <option key={p} value={p}>
-                  {POS_RU[p] || p}
-                </option>
-              ))}
-            </select>
-          )}
-          {allTags.length > 0 && (
-            <select className="select sm" value={fTag} onChange={(e) => setFTag(e.target.value)} aria-label="Тег">
-              <option value="">Все теги</option>
-              {allTags.map((t) => (
-                <option key={t}>{t}</option>
-              ))}
-            </select>
-          )}
-          <button className={'btn sm' + (fStar ? ' marker' : '')} onClick={() => setFStar(!fStar)}>
-            <Icon name="star" /> Избранное
-          </button>
+          <select className="select sm" value={fPos} onChange={(e) => setFPos(e.target.value)} aria-label="Часть речи">
+            <option value="">Все части речи</option>
+            {allPos.map((p) => (
+              <option key={p} value={p}>
+                {POS_RU[p] || p}
+              </option>
+            ))}
+          </select>
+          <select className="select sm" value={fTag} onChange={(e) => setFTag(e.target.value)} aria-label="Тег">
+            <option value="">Все теги</option>
+            {allTags.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+          <label className="row small" style={{ fontWeight: 600 }}>
+            <input type="checkbox" className="cbx" checked={fStar} onChange={(e) => setFStar(e.target.checked)} /> Только избранное
+          </label>
           {hasFilters && (
             <button className="btn sm ghost" onClick={() => (setFilter(''), setFStatus(''), setFLevel(''), setFPos(''), setFTag(''), setFStar(false))}>
-              Сбросить
+              Сбросить всё
             </button>
           )}
         </div>
-      </div>
+      )}
 
       {selected.length > 0 && (
         <div className="selbar">
@@ -298,10 +313,10 @@ export function DictionaryPage() {
             <Icon name="cards" /> Сделать карточки
           </button>
           <AddToSet words={selected} />
-          <select className="select sm" value="" onChange={(e) => e.target.value !== '' && bulk('status', Number(e.target.value))} style={{ background: 'rgba(255,255,255,.1)', color: '#fff', border: 'none' }}>
+          <select className="select sm" value="" onChange={(e) => e.target.value !== '' && bulk('status', Number(e.target.value))} aria-label="Сменить статус">
             <option value="">Статус…</option>
             {STATUS.map((s, i) => (
-              <option key={i} value={i} style={{ color: '#000' }}>
+              <option key={i} value={i}>
                 {s}
               </option>
             ))}
@@ -328,33 +343,33 @@ export function DictionaryPage() {
         </div>
       )}
 
-      <div className="panel" style={{ marginTop: selected.length ? 0 : 14, overflowX: 'auto' }}>
+      <div className="panel" style={{ overflowX: 'auto' }}>
         {!loaded ? (
           <div className="empty">Загрузка…</div>
         ) : words.length === 0 ? (
-          <Empty title="Словарь пока пуст" text="Впишите английское слово в поле выше и нажмите Enter: транскрипция, звук, перевод и определение подтянутся сами." />
+          <Empty title="Здесь будут ваши слова" text="Впишите английское слово в жёлтое поле выше и нажмите Enter: транскрипция, звук, перевод и уровень подтянутся сами." />
         ) : list.length === 0 ? (
           <Empty title="Ничего не подходит" text="Измените фильтр или сбросьте его." />
         ) : (
-          <table className="words">
+          <div className="table-scroll"><table className="words">
             <thead>
               <tr>
                 <th className="cb">
                   <input type="checkbox" className="cbx" checked={allOn} onChange={toggleAll} aria-label="Выбрать все" />
                 </th>
                 <th style={{ width: 28 }} />
-                <th className="sortable" onClick={() => setSort(sort === 'az' ? 'za' : 'az')}>
+                <th className="sortable" {...sortProps(['az','za'])} onClick={() => setSort(sort === 'az' ? 'za' : 'az')}>
                   Слово {sort === 'az' ? '↓' : sort === 'za' ? '↑' : ''}
                 </th>
                 <th>Перевод</th>
-                <th className="hide-m sortable" onClick={() => setSort('pos')}>
+                <th className="hide-m sortable" {...sortProps(['pos'])} onClick={() => setSort('pos')}>
                   Часть речи
                 </th>
-                <th className="sortable" onClick={() => setSort('level')}>
+                <th className="sortable" {...sortProps(['level'])} onClick={() => setSort('level')}>
                   Уровень
                 </th>
                 <th className="hide-m">Определение</th>
-                <th className="sortable hide-m" onClick={() => setSort('status')}>
+                <th className="sortable hide-m" {...sortProps(['status'])} onClick={() => setSort('status')}>
                   Статус
                 </th>
                 <th />
@@ -386,14 +401,14 @@ export function DictionaryPage() {
                           .map((t) => t.trim())
                           .filter(Boolean)
                           .map((t) => (
-                            <button key={t} className="chip" style={{ cursor: 'pointer', fontFamily: 'var(--ui)' }} onClick={() => setFTag(t)}>
+                            <button key={t} className="tagchip" onClick={() => (setFTag(t), setMoreFilters(true))}>
                               #{t}
                             </button>
                           ))}
                       </div>
                     )}
                   </td>
-                  <td>{w.translation}</td>
+                  <td className="tr">{w.translation}</td>
                   <td className="hide-m muted small">{POS_RU[w.pos] || w.pos}</td>
                   <td>{w.level && <span className={`chip lv lv-${w.level}`}>{w.level}</span>}</td>
                   <td className="hide-m">
@@ -415,7 +430,7 @@ export function DictionaryPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </div>
       {list.length > 0 && <p className="muted small">Подсказка: Shift+клик выделяет диапазон, Ctrl+A — все показанные слова, Ctrl+C — скопировать выбранные.</p>}
@@ -500,7 +515,7 @@ function QuickAdd({ onAdded, onPasteList }: { onAdded: (w: Word) => void; onPast
         <input
           ref={ref}
           className="input en"
-          placeholder="Новое слово или фраза по-английски"
+          placeholder="Новое слово или фраза по-английски" aria-label="Английское слово"
           value={word}
           onChange={(e) => setWord(e.target.value)}
           onPaste={(e) => {
@@ -512,13 +527,12 @@ function QuickAdd({ onAdded, onPasteList }: { onAdded: (w: Word) => void; onPast
           }}
           autoFocus
         />
-        <input className="input" placeholder={trSuggest ? `Перевод: ${trSuggest}` : 'Перевод (подставится сам)'} value={tr} onChange={(e) => setTr(e.target.value)} />
+        <input className="input" placeholder={trSuggest ? `Перевод: ${trSuggest}` : 'Перевод подставится сам'} aria-label="Перевод" value={tr} onChange={(e) => setTr(e.target.value)} />
         <button className="btn primary" disabled={!word.trim() || busy}>
-          <Icon name="plus" /> {busy ? 'Добавляю…' : 'Добавить'}
+          <Icon name="plus" /> {busy ? 'Добавляю…' : 'Добавить слово'}
         </button>
-      </form>
       {(info || dup) && word.trim() && (
-        <div style={{ padding: '0 14px 12px', display: 'flex', gap: 12, alignItems: 'baseline', flexWrap: 'wrap', fontSize: 14 }}>
+        <div className="qa-info">
           {dup && <span className="chip st1">Уже есть в словаре</span>}
           {info && (
             <>
@@ -529,12 +543,13 @@ function QuickAdd({ onAdded, onPasteList }: { onAdded: (w: Word) => void; onPast
               {info.transcription_us && <span className="ipa">US {info.transcription_us}</span>}
               {info.pos && <span className="muted">{POS_RU[info.pos] || info.pos}</span>}
               {info.level && <span className={`chip lv lv-${info.level}`}>{info.level}</span>}
-              {info.definition && <span className="muted" style={{ flex: '1 1 300px' }}>{info.definition}</span>}
-              {!info.found && <span className="muted">Определение не найдено, но слово можно добавить.</span>}
+              {info.definition && <span style={{ flex: '1 1 300px' }}>{info.definition}</span>}
+              {!info.found && <span>Определение не нашлось, но слово можно добавить.</span>}
             </>
           )}
         </div>
       )}
+      </form>
     </div>
   )
 }

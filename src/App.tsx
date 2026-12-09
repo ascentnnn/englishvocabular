@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
-import { BrowserRouter, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
+import { BrowserRouter, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { api, type User } from './lib/api'
 import { Icon, ToastProvider } from './components/ui'
 import { WordsProvider } from './components/hover'
@@ -11,6 +11,7 @@ import { RulesPage, RuleEditPage } from './pages/Rules'
 import { FilmsPage, FilmViewPage } from './pages/Films'
 import { AdminPage } from './pages/Admin'
 import { ProfilePage } from './pages/Profile'
+import { HomePage } from './pages/Home'
 
 type Me = { user: User; passwordView: boolean; storage: string }
 const MeCtx = createContext<{ me: Me; refresh: () => void } | null>(null)
@@ -58,7 +59,7 @@ function Gate() {
       <WordsProvider>
         <Shell>
           <Routes>
-            <Route path="/" element={<Navigate to="/words" replace />} />
+            <Route path="/" element={<HomePage />} />
             <Route path="/words" element={<DictionaryPage />} />
             <Route path="/cards" element={<SetsPage />} />
             <Route path="/cards/new" element={<SetEditPage />} />
@@ -71,7 +72,7 @@ function Gate() {
             <Route path="/films/:id" element={<FilmViewPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             {me!.user.is_admin ? <Route path="/admin" element={<AdminPage />} /> : null}
-            <Route path="*" element={<Navigate to="/words" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Shell>
       </WordsProvider>
@@ -80,16 +81,25 @@ function Gate() {
 }
 
 const NAV = [
-  { to: '/words', label: 'Словарь', icon: 'book' },
-  { to: '/cards', label: 'Карточки', icon: 'cards' },
-  { to: '/rules', label: 'Правила', icon: 'rule' },
-  { to: '/films', label: 'Фильмы', icon: 'film' },
+  { to: '/words', label: 'Словарь', icon: 'book', color: 'var(--c-words)', cls: '' },
+  { to: '/cards', label: 'Карточки', icon: 'cards', color: 'var(--c-cards)', cls: '' },
+  { to: '/rules', label: 'Правила', icon: 'rule', color: 'var(--c-rules)', cls: '' },
+  { to: '/films', label: 'Фильмы', icon: 'film', color: 'var(--c-films)', cls: 'films' },
 ]
+
+function sectionColor(path: string) {
+  const n = NAV.find((x) => path.startsWith(x.to))
+  if (!n) return 'var(--c-words)'
+  return n.cls === 'films' ? 'var(--c-words)' : n.color
+}
 
 function Shell({ children }: { children: ReactNode }) {
   const { me } = useMe()
   const [search, setSearch] = useState(false)
+  const [menu, setMenu] = useState(false)
   const nav = useNavigate()
+  const loc = useLocation()
+  useEffect(() => setMenu(false), [loc.pathname])
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'л')) {
@@ -108,53 +118,59 @@ function Shell({ children }: { children: ReactNode }) {
     await api('/auth/logout', { body: {} })
     location.href = '/'
   }
+  const name = me.user.name || me.user.login
   return (
-    <div className="shell">
-      <aside className="side">
-        <NavLink to="/words" className="brand">
-          <span>Словарик</span>
-        </NavLink>
-        <nav className="nav">
-          {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to}>
-              <Icon name={n.icon} /> {n.label}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="side-foot nav">
-          {me.user.is_admin ? (
-            <NavLink to="/admin">
-              <Icon name="shield" /> Админка
-            </NavLink>
-          ) : null}
-          <NavLink to="/profile">
-            <Icon name="user" /> Профиль и копии
+    <div className="shell" style={{ ['--sec' as any]: sectionColor(loc.pathname) }}>
+      <header className="topbar">
+        <div className="topbar-in">
+          <NavLink to="/" className="brand" aria-label="Словарик, на главную">
+            <i /> Словарик
           </NavLink>
-          <a href="#" onClick={(e) => (e.preventDefault(), logout())}>
-            <Icon name="logout" /> Выйти
-          </a>
-          <div className="who">Вы вошли как {me.user.name || me.user.login}</div>
-        </div>
-      </aside>
-      <div className="main">
-        <header className="topbar">
-          <button className="searchbox" onClick={() => setSearch(true)}>
-            <Icon name="search" className="" /> Искать слова, правила, карточки, слайды… <kbd>Ctrl K</kbd>
+          <nav className="nav" aria-label="Разделы">
+            {NAV.map((n) => (
+              <NavLink key={n.to} to={n.to} className={n.cls} style={{ ['--navc' as any]: n.color }} title={n.label}>
+                <Icon name={n.icon} /> <span>{n.label}</span>
+              </NavLink>
+            ))}
+          </nav>
+          <button className="searchbox" onClick={() => setSearch(true)} aria-label="Поиск по всем разделам">
+            <Icon name="search" /> <span>Искать везде…</span> <kbd>Ctrl K</kbd>
           </button>
-        </header>
-        {children}
-      </div>
-      <nav className="mobile-nav">
+          <div className="usermenu">
+            <button className="avatar" onClick={() => setMenu(!menu)} aria-label="Меню профиля" aria-expanded={menu}>
+              {name.slice(0, 1).toUpperCase()}
+            </button>
+            {menu && (
+              <div className="menu" role="menu">
+                <div className="who">{name}</div>
+                <NavLink to="/profile">
+                  <Icon name="download" /> Профиль и мои копии
+                </NavLink>
+                {me.user.is_admin ? (
+                  <NavLink to="/admin">
+                    <Icon name="shield" /> Админка
+                  </NavLink>
+                ) : null}
+                <button onClick={logout}>
+                  <Icon name="logout" /> Выйти
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+      <main className="main">{children}</main>
+      <nav className="mobile-nav" aria-label="Разделы">
+        <NavLink to="/" end>
+          <Icon name="home" />
+          Главная
+        </NavLink>
         {NAV.map((n) => (
-          <NavLink key={n.to} to={n.to}>
+          <NavLink key={n.to} to={n.to} className={n.cls} style={{ ['--navc' as any]: n.color }}>
             <Icon name={n.icon} />
             {n.label}
           </NavLink>
         ))}
-        <NavLink to={me.user.is_admin ? '/admin' : '/profile'}>
-          <Icon name={me.user.is_admin ? 'shield' : 'user'} />
-          {me.user.is_admin ? 'Админка' : 'Профиль'}
-        </NavLink>
       </nav>
       {search && <SearchPalette onClose={() => setSearch(false)} onGo={(p) => (setSearch(false), nav(p))} />}
     </div>
