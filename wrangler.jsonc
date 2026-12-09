@@ -4,6 +4,11 @@
   "name": "english-vocab",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
+  // Свой домен (Cloudflare сам создаёт DNS-запись и сертификат)
+  "routes": [
+    { "pattern": "englishvocabular.icu", "custom_domain": true },
+    { "pattern": "www.englishvocabular.icu", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application",
@@ -14,14 +19,14 @@
     {
       "binding": "DB",
       "database_name": "vocab-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "a64adf58-9f15-49f6-90ed-160d62b01175",
       "migrations_dir": "migrations"
     },
     {
       // Отдельная база только для ежедневных резервных копий
       "binding": "BACKUP_DB",
       "database_name": "vocab-backups",
-      "database_id": "00000000-0000-0000-0000-000000000001",
+      "database_id": "e87d4a45-a642-4f54-81e1-300694735a15",
       "migrations_dir": "migrations-backup"
     }
   ],
