@@ -7,10 +7,43 @@ import { HoverText, useWords } from '../components/hover'
 import { Empty, Icon, Modal, useAsync, useToast } from '../components/ui'
 import { speak, lookup, isEnglish } from '../lib/dict'
 import { emptyWord, fromLookup, saveWordsChunked } from './Dictionary'
+import { DocPreview, canPreviewDoc } from '../components/DocPreview'
 import { PPT_RE, JUNK_RE, viewKind, KIND_LABEL, embedUrl, exportFilmsZip } from '../lib/materials'
 
 
 type UploadItem = { file: File; dirs: string[] }
+
+/** Загружает файл частями по 512 КБ (по 3 одновременно) и возвращает id файла на сервере. */
+async function uploadInParts(file: File, onPct: (p: number) => void): Promise<string> {
+  const s = await api<{ id: string; chunk: number; chunks: number }>('/uploads', { body: { name: file.name, mime: file.type || mimeByName(file.name), size: file.size } })
+  let done = 0
+  let next = 0
+  const worker = async () => {
+    while (next < s.chunks) {
+      const idx = next++
+      const part = file.slice(idx * s.chunk, (idx + 1) * s.chunk)
+      for (let attempt = 0; ; attempt++) {
+        try {
+          await api(`/uploads/${s.id}/${idx}`, { method: 'PUT', raw: part })
+          break
+        } catch (e) {
+          if (attempt >= 2) throw e
+          await new Promise((r) => setTimeout(r, 800 * (attempt + 1)))
+        }
+      }
+      onPct(Math.round((++done / s.chunks) * 100))
+    }
+  }
+  await Promise.all([worker(), worker(), worker()])
+  await api(`/uploads/${s.id}/done`, { body: {} })
+  return s.id
+}
+
+function mimeByName(n: string) {
+  const ext = (n.split('.').pop() || '').toLowerCase()
+  const m: Record<string, string> = { pdf: 'application/pdf', mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', ogg: 'audio/ogg', oga: 'audio/ogg', opus: 'audio/ogg', flac: 'audio/flac', mp4: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', txt: 'text/plain', srt: 'text/plain', vtt: 'text/plain', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xls: 'application/vnd.ms-excel', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', ppt: 'application/vnd.ms-powerpoint', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' }
+  return m[ext] || 'application/octet-stream'
+}
 
 async function entriesFromDrop(dt: DataTransfer): Promise<UploadItem[]> {
   const out: UploadItem[] = []
@@ -51,6 +84,7 @@ export function FilmsPage() {
   const [picked, setPicked] = useState<Set<number>>(new Set())
   const [moveOpen, setMoveOpen] = useState(false)
   const [confirmDel, setConfirmDel] = useState<number[] | null>(null)
+  const [preview, setPreview] = useState<FilmMeta | null>(null)
 
   const fl = folders.data?.folders || []
   const all = films.data?.films || []
@@ -93,7 +127,10 @@ export function FilmsPage() {
       const { file, dirs } = ppts[i]
       setProgress(`Загружаю ${i + 1} из ${ppts.length}: ${file.name}`)
       try {
-        if (file.size > 90 * 1024 * 1024) continue
+        if (file.size > 90 * 1024 * 1024) {
+          failed.push(`${file.name}: больше 90 МБ`)
+          continue
+        }
         const isPpt = PPT_RE.test(file.name)
         let slides: string[] = []
         if (isPpt) {
@@ -104,9 +141,9 @@ export function FilmsPage() {
           }
         }
         const folder_id = await folderFor(dirs)
+        const file_id = await uploadInParts(file, (pct) => setProgress(`Загружаю ${i + 1} из ${ppts.length}: ${file.name}, ${pct}%`))
         const form = new FormData()
-        form.append('file', file)
-        form.append('meta', JSON.stringify({ title: file.name.replace(/\.[^.]+$/, ''), folder_id, slides, pair_offset: 2, kind: isPpt ? 'ppt' : 'file' }))
+        form.append('meta', JSON.stringify({ title: file.name.replace(/\.[^.]+$/, ''), folder_id, slides, pair_offset: 2, kind: isPpt ? 'ppt' : 'file', file_id }))
         await api('/films', { form })
         ok++
       } catch (e: any) {
@@ -116,8 +153,8 @@ export function FilmsPage() {
     setProgress('')
     folders.reload()
     films.reload()
-    toast(`Загружено ${plural(ok, 'файл', 'файла', 'файлов')}` + (failed.length ? `, не удалось: ${failed.length}` : ''), failed.length > 0)
-    if (failed.length) console.warn(failed)
+    if (failed.length) toast(`Загружено ${plural(ok, 'файл', 'файла', 'файлов')}. Не загрузились: ${failed.join('; ')}`, true)
+    else toast(`Загружено ${plural(ok, 'файл', 'файла', 'файлов')}`)
   }
 
   const exportZip = async () => {
@@ -275,6 +312,11 @@ export function FilmsPage() {
                       </div>
                     </Link>
                     <div className="file-acts">
+                      {f.kind !== 'ppt' && (
+                        <button className="icon-btn" onClick={() => setPreview(f)} aria-label="Предпросмотр" title="Предпросмотр">
+                          <Icon name="eye" />
+                        </button>
+                      )}
                       <button className={'icon-btn' + (f.pinned ? ' on' : '')} onClick={() => setPin([f.id], !f.pinned)} aria-pressed={!!f.pinned} aria-label={f.pinned ? 'Открепить' : 'Закрепить сверху'} title={f.pinned ? 'Открепить' : 'Закрепить сверху'}>
                         <Icon name="pin" />
                       </button>
@@ -319,6 +361,21 @@ export function FilmsPage() {
             <Icon name="x" />
           </button>
         </div>
+      )}
+      {preview && (
+        <Modal title={preview.title} onClose={() => setPreview(null)} wide>
+          <MaterialViewer film={preview as any} />
+          <div className="row" style={{ marginTop: 14 }}>
+            <Link className="btn" to={'/films/' + preview.id}>
+              Открыть на всю страницу
+            </Link>
+            {preview.file_id && (
+              <a className="btn ghost" href={'/api/files/' + preview.file_id}>
+                <Icon name="download" /> Скачать
+              </a>
+            )}
+          </div>
+        </Modal>
       )}
       {moveOpen && (
         <Modal title={`Переместить ${plural(picked.size, 'файл', 'файла', 'файлов')}`} onClose={() => setMoveOpen(false)}>
@@ -792,7 +849,8 @@ export function MaterialViewer({ film }: { film: Film }) {
       {k === 'video' && <video className="viewer-media" controls preload="metadata" src={src} playsInline />}
       {k === 'image' && <img className="viewer-media" src={src} alt={film.title} />}
       {k === 'text' && <pre className="viewer-text">{text ?? 'Загрузка…'}</pre>}
-      {(k === 'doc' || k === 'other') && <Empty title="Этот файл открывается на устройстве" text="Скачайте его кнопкой «Скачать» вверху: Word, Excel и другие документы откроются в своих программах." />}
+      {k === 'doc' && canPreviewDoc(film.file_name) && <DocPreview src={'/api/files/' + film.file_id} name={film.file_name} />}
+      {((k === 'doc' && !canPreviewDoc(film.file_name)) || k === 'other') && <Empty title="Этот файл открывается на устройстве" text="Скачайте его кнопкой «Скачать» вверху: Word, Excel и другие документы откроются в своих программах." />}
     </div>
   )
 }

@@ -84,7 +84,7 @@ app.post('/auth/login', async (c) => {
   const { login, password, remember } = await c.req.json<{ login: string; password: string; remember?: boolean }>()
   const u = await c.env.DB.prepare('SELECT * FROM users WHERE login = ?').bind((login || '').trim()).first<any>()
   if (!u || !safeEqual(await hashPassword(password || '', u.pass_salt), u.pass_hash)) return bad(c, 'Неверный логин или пароль', 401)
-  if (u.approved === 0) return bad(c, 'Заявка ещё не подтверждена. Попросите администратора открыть доступ.', 403)
+  if (u.approved === 0) return bad(c, 'Этот аккаунт заблокирован администратором.', 403)
   // если включили показ паролей позже — сохраняем зашифрованную копию при входе
   const extra = !u.pass_enc && c.env.PASSWORD_VIEW_KEY ? await encryptPassword(password, c.env.PASSWORD_VIEW_KEY) : u.pass_enc
   await c.env.DB.prepare('UPDATE users SET last_login = ?, pass_enc = ? WHERE id = ?').bind(now(), extra, u.id).run()
@@ -92,7 +92,7 @@ app.post('/auth/login', async (c) => {
   return c.json({ ok: true })
 })
 
-// Регистрация: аккаунт создаётся сразу, но войти можно после подтверждения администратором
+// Регистрация открытая: аккаунт создаётся и сразу входит. Администратор может заблокировать (approved = 0).
 app.post('/auth/register', async (c) => {
   const { login, password, name } = await c.req.json<{ login: string; password: string; name?: string }>()
   const l = (login || '').trim()
@@ -100,13 +100,13 @@ app.post('/auth/register', async (c) => {
   if (!password || password.length < 4) return bad(c, 'Пароль должен быть не короче 4 символов')
   const exists = await c.env.DB.prepare('SELECT id FROM users WHERE login = ?').bind(l).first()
   if (exists) return bad(c, 'Такой логин уже занят. Придумайте другой.', 409)
-  const pending = await c.env.DB.prepare('SELECT COUNT(*) AS n FROM users WHERE approved = 0').first<{ n: number }>()
-  if ((pending?.n || 0) >= 20) return bad(c, 'Слишком много заявок ждут подтверждения. Попробуйте позже.', 409)
   const p = await makeUserRow(c.env, password)
-  await c.env.DB.prepare('INSERT INTO users (login, name, pass_hash, pass_salt, pass_enc, is_admin, approved, created_at) VALUES (?,?,?,?,?,0,0,?)')
-    .bind(l, (name || '').trim().slice(0, 60) || l, p.hash, p.salt, p.enc, now())
-    .run()
-  return c.json({ ok: true, pending: true })
+  const t = now()
+  const u = await c.env.DB.prepare('INSERT INTO users (login, name, pass_hash, pass_salt, pass_enc, is_admin, approved, created_at, last_login) VALUES (?,?,?,?,?,0,1,?,?) RETURNING id')
+    .bind(l, (name || '').trim().slice(0, 60) || l, p.hash, p.salt, p.enc, t, t)
+    .first<{ id: number }>()
+  await createSession(c as C, u!.id, true)
+  return c.json({ ok: true })
 })
 
 app.post('/auth/logout', async (c) => {
@@ -172,11 +172,21 @@ admin.get('/users', async (c) => {
       (SELECT COUNT(*) FROM sets s WHERE s.user_id = u.id) AS sets,
       (SELECT COUNT(*) FROM rules r WHERE r.user_id = u.id) AS rules,
       (SELECT COUNT(*) FROM films f WHERE f.user_id = u.id) AS films
-     FROM users u ORDER BY u.approved, u.id`,
+     FROM users u ORDER BY u.approved DESC, u.id`,
   ).all()
   return c.json({ users: r.results })
 })
 
+admin.post('/users/:id/ban', async (c) => {
+  const id = Number(c.req.param('id'))
+  const { banned } = await c.req.json<{ banned: boolean }>()
+  if (id === c.get('user').id) return bad(c as C, 'Нельзя заблокировать самого себя')
+  const target = await c.env.DB.prepare('SELECT is_admin FROM users WHERE id = ?').bind(id).first<{ is_admin: number }>()
+  if (!target) return bad(c as C, 'Пользователь не найден', 404)
+  await c.env.DB.prepare('UPDATE users SET approved = ? WHERE id = ?').bind(banned ? 0 : 1, id).run()
+  if (banned) await c.env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(id).run()
+  return c.json({ ok: true })
+})
 admin.post('/users/:id/approve', async (c) => {
   await c.env.DB.prepare('UPDATE users SET approved = 1 WHERE id = ?').bind(Number(c.req.param('id'))).run()
   return c.json({ ok: true })
@@ -616,7 +626,45 @@ app.get('/films/:id', async (c) => {
   return c.json({ film: r })
 })
 
-// multipart: file + meta (JSON: title, folder_id, slides)
+// Загрузка файла частями по 512 КБ: маленькие запросы укладываются в лимиты бесплатного тарифа
+// (CPU воркера и размер запроса к D1), а браузер может показать прогресс.
+const UP_CHUNK = 512 * 1024
+const MAX_FILE = 90 * 1024 * 1024
+app.post('/uploads', async (c) => {
+  const { name, mime, size } = await c.req.json<{ name: string; mime?: string; size: number }>()
+  const n = Number(size)
+  if (!name || !Number.isFinite(n) || n < 0) return bad(c as C, 'Нет имени или размера файла')
+  if (n > MAX_FILE) return bad(c as C, `Файл «${name}» больше 90 МБ`)
+  const id = crypto.randomUUID()
+  const chunks = Math.max(1, Math.ceil(n / UP_CHUNK))
+  await c.env.DB.prepare("INSERT INTO files (id, user_id, name, mime, size, storage, chunks, created_at) VALUES (?,?,?,?,?,'pending',?,?)")
+    .bind(id, c.get('user').id, String(name).slice(0, 250), String(mime || 'application/octet-stream').slice(0, 120), n, chunks, now())
+    .run()
+  return c.json({ id, chunk: UP_CHUNK, chunks })
+})
+app.put('/uploads/:id/:idx', async (c) => {
+  const id = c.req.param('id')
+  const idx = Number(c.req.param('idx'))
+  const f = await c.env.DB.prepare('SELECT user_id, storage, chunks FROM files WHERE id = ?').bind(id).first<{ user_id: number; storage: string; chunks: number }>()
+  if (!f || f.user_id !== c.get('user').id) return bad(c as C, 'Загрузка не найдена', 404)
+  if (f.storage !== 'pending') return bad(c as C, 'Файл уже загружен', 409)
+  if (!Number.isInteger(idx) || idx < 0 || idx >= f.chunks) return bad(c as C, 'Неверный номер части')
+  const buf = await c.req.arrayBuffer()
+  if (buf.byteLength > UP_CHUNK) return bad(c as C, 'Слишком большая часть')
+  await c.env.DB.prepare('INSERT OR REPLACE INTO file_chunks (file_id, idx, data) VALUES (?,?,?)').bind(id, idx, buf).run()
+  return c.json({ ok: true })
+})
+app.post('/uploads/:id/done', async (c) => {
+  const id = c.req.param('id')
+  const f = await c.env.DB.prepare('SELECT user_id, storage, chunks FROM files WHERE id = ?').bind(id).first<{ user_id: number; storage: string; chunks: number }>()
+  if (!f || f.user_id !== c.get('user').id) return bad(c as C, 'Загрузка не найдена', 404)
+  const got = await c.env.DB.prepare('SELECT COUNT(*) AS n FROM file_chunks WHERE file_id = ?').bind(id).first<{ n: number }>()
+  if ((got?.n || 0) !== f.chunks) return bad(c as C, `Дошли не все части файла (${got?.n || 0} из ${f.chunks}). Попробуйте ещё раз.`)
+  await c.env.DB.prepare("UPDATE files SET storage = 'd1' WHERE id = ?").bind(id).run()
+  return c.json({ ok: true })
+})
+
+// multipart: file + meta (JSON: title, folder_id, slides) — или meta.file_id уже загруженного частями файла
 app.post('/films', async (c) => {
   const form = await c.req.formData()
   const meta = JSON.parse(String(form.get('meta') || '{}'))
@@ -624,7 +672,13 @@ app.post('/films', async (c) => {
   const uid = c.get('user').id
   const t = now()
   let fileId: string | null = null
-  if (file && typeof file !== 'string') {
+  let fileName = file && typeof file !== 'string' ? file.name : ''
+  if (meta.file_id) {
+    const f = await c.env.DB.prepare('SELECT id, name, storage FROM files WHERE id = ? AND user_id = ?').bind(String(meta.file_id), uid).first<{ id: string; name: string; storage: string }>()
+    if (!f || f.storage === 'pending') return bad(c as C, 'Файл не загружен до конца')
+    fileId = f.id
+    fileName = f.name
+  } else if (file && typeof file !== 'string') {
     if (file.size > 90 * 1024 * 1024) return bad(c as C, 'Файл больше 90 МБ')
     fileId = crypto.randomUUID()
     const buf = await file.arrayBuffer()
@@ -634,7 +688,7 @@ app.post('/films', async (c) => {
       .run()
   }
   const slides = Array.isArray(meta.slides) ? meta.slides.map((s: any) => String(s ?? '').slice(0, 5000)) : []
-  const title = String(meta.title || file?.name || 'Материал').trim().slice(0, 200)
+  const title = String(meta.title || fileName || 'Материал').trim().slice(0, 200)
   const kind = ['ppt', 'file', 'link'].includes(meta.kind) ? meta.kind : 'ppt'
   let url = ''
   if (kind === 'link') {
@@ -644,7 +698,7 @@ app.post('/films', async (c) => {
   const r = await c.env.DB.prepare(
     'INSERT INTO films (user_id, folder_id, title, file_id, file_name, slides, pair_offset, kind, url, search, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id',
   )
-    .bind(uid, meta.folder_id ? Number(meta.folder_id) : null, title, fileId, file?.name || '', JSON.stringify(slides), Number(meta.pair_offset ?? 2), kind, url, norm(title, file?.name || '', ...slides), t, t)
+    .bind(uid, meta.folder_id ? Number(meta.folder_id) : null, title, fileId, fileName, JSON.stringify(slides), Number(meta.pair_offset ?? 2), kind, url, norm(title, fileName, ...slides), t, t)
     .first<{ id: number }>()
   return c.json({ id: r!.id })
 })
@@ -775,6 +829,9 @@ export default {
       (async () => {
         await runBackup(env, 'auto')
         await env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now()).run()
+        // недогруженные файлы старше суток
+        const stale = await env.DB.prepare("SELECT id FROM files WHERE storage = 'pending' AND created_at < ?").bind(now() - 86400000).all<{ id: string }>()
+        for (const f of stale.results) await deleteFile(env, f.id)
       })(),
     )
   },

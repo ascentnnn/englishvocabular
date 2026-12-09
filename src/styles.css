@@ -752,3 +752,21 @@ html { scroll-behavior: smooth; }
 .pdf-head h1 { color: #ffffff !important; }
 .pdf-opts .seg { display: grid; grid-template-columns: 1fr 1fr; border-radius: 16px; }
 .pdf-opts .seg button { border-radius: 12px; padding: 8px 10px; line-height: 1.25; }
+.chip.bad { background: #fde8e7; color: #a32a24; }
+html[data-theme='dark'] .chip.bad { background: #3a1716; color: #ffb4ae; }
+.toast.err { color: #fff; }
+.toast { max-width: min(92vw, 560px); text-align: center; }
+
+/* ---------- Document preview (Word / Excel / RTF) ---------- */
+.doc-sheet { width: 100%; max-height: 74vh; overflow: auto; box-sizing: border-box; padding: 40px clamp(20px, 6vw, 72px); border-radius: var(--r-l, 20px); background: var(--paper); color: var(--ink); box-shadow: var(--shadow); font-size: 16px; line-height: 1.65; }
+.doc-sheet > *:first-child { margin-top: 0; }
+.doc-sheet h1, .doc-sheet h2, .doc-sheet h3 { font-family: var(--display); letter-spacing: -0.02em; line-height: 1.2; }
+.doc-sheet p { margin: 0 0 .8em; }
+.doc-sheet table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.doc-sheet td, .doc-sheet th { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+.doc-sheet th { background: var(--surface); font-weight: 600; }
+.doc-sheet.table { padding: 16px; }
+.doc-sheet img { max-width: 100%; height: auto; }
+.doc-note { font-size: 13px; color: var(--muted); padding: 8px 12px; border-radius: 10px; background: var(--surface); display: inline-block; }
+.modal .viewer-frame { height: 66vh; }
+.modal .doc-sheet { max-height: 62vh; box-shadow: none; background: var(--tile-2); }

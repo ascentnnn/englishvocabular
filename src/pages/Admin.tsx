@@ -18,10 +18,11 @@ export function AdminPage() {
   const users = useAsync(() => api<{ users: U[] }>('/admin/users'), [])
   const backups = useAsync(() => api<{ backups: any[]; configured: boolean }>('/admin/backups'), [])
   const [shown, setShown] = useState<Record<number, string>>({})
-  const approve = async (u: U) => {
+  const ban = async (u: U, banned: boolean) => {
+    if (banned && !confirm(`Заблокировать ${u.login}? Пользователь сразу выйдет и не сможет войти, пока вы не разблокируете. Его данные сохранятся.`)) return
     try {
-      await api(`/admin/users/${u.id}/approve`, { method: 'POST', body: {} })
-      toast(`Доступ открыт: ${u.login}`)
+      await api(`/admin/users/${u.id}/ban`, { body: { banned } })
+      toast(banned ? `Заблокирован: ${u.login}` : `Разблокирован: ${u.login}`)
       users.reload()
     } catch (e: any) {
       toast(e.message, true)
@@ -122,7 +123,7 @@ export function AdminPage() {
                 <tr key={u.id}>
                   <td>
                     <b>{u.login}</b> {u.is_admin ? <span className="chip">админ</span> : null}
-                    {!u.approved && <span className="chip warn">ждёт подтверждения</span>}
+                    {!u.approved && <span className="chip bad">заблокирован</span>}
                   </td>
                   <td>{u.name}</td>
                   <td>
@@ -143,9 +144,9 @@ export function AdminPage() {
                   </td>
                   <td className="muted small">{u.last_login ? fmtDate(u.last_login) : 'ещё не входил'}</td>
                   <td style={{ whiteSpace: 'nowrap' }}>
-                    {!u.approved && (
-                      <button className="btn sm primary" onClick={() => approve(u)}>
-                        Открыть доступ
+                    {u.id !== me.user.id && !u.is_admin && (
+                      <button className={'btn sm' + (u.approved ? ' ghost danger' : ' primary')} onClick={() => ban(u, !!u.approved)}>
+                        {u.approved ? 'Заблокировать' : 'Разблокировать'}
                       </button>
                     )}
                     <button className="btn ghost icon" onClick={() => setEditing(u)} aria-label="Изменить">

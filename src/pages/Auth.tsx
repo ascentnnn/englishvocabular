@@ -32,10 +32,9 @@ export function LoginPage({ onDone }: { onDone: () => void }) {
   const [password2, setPassword2] = useState('')
   const [remember, setRemember] = useState(true)
   const [err, setErr] = useState('')
-  const [sent, setSent] = useState(false)
   const [busy, setBusy] = useState(false)
 
-  const switchTo = (m: 'login' | 'register') => (setMode(m), setErr(''), setSent(false))
+  const switchTo = (m: 'login' | 'register') => (setMode(m), setErr(''))
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -48,10 +47,7 @@ export function LoginPage({ onDone }: { onDone: () => void }) {
         onDone()
       } else {
         await api('/auth/register', { body: { login, password, name } })
-        setSent(true)
-        setPassword('')
-        setPassword2('')
-        setMode('login')
+        onDone()
       }
     } catch (e: any) {
       setErr(e.message)
@@ -65,7 +61,7 @@ export function LoginPage({ onDone }: { onDone: () => void }) {
       <Art />
       <div className="auth-form">
         <form className="auth-card stack" onSubmit={submit}>
-          <Brand lead="Войдите или отправьте заявку, чтобы присоединиться." />
+          <Brand lead="Войдите или зарегистрируйтесь, чтобы присоединиться." />
           <div className="auth-tabs">
             <button type="button" aria-pressed={mode === 'login'} className={mode === 'login' ? 'on' : ''} onClick={() => switchTo('login')}>
               Вход
@@ -74,7 +70,6 @@ export function LoginPage({ onDone }: { onDone: () => void }) {
               Регистрация
             </button>
           </div>
-          {sent && <div className="auth-ok" role="status">Заявка отправлена. Как только администратор откроет доступ, войдите со своим логином и паролем.</div>}
           {mode === 'register' && (
             <label className="field">
               Как вас зовут
@@ -107,12 +102,12 @@ export function LoginPage({ onDone }: { onDone: () => void }) {
             </div>
           )}
           <button className="btn primary" style={{ minHeight: 48 }} disabled={busy || !login || !password || (mode === 'register' && !password2)}>
-            {mode === 'login' ? (busy ? 'Вхожу…' : 'Войти') : busy ? 'Отправляю…' : 'Отправить заявку'}
+            {mode === 'login' ? (busy ? 'Вхожу…' : 'Войти') : busy ? 'Создаю…' : 'Зарегистрироваться'}
           </button>
           <p className="muted small">
             {mode === 'login'
               ? 'Забыли пароль? Напишите администратору сайта: он подскажет или сбросит пароль.'
-              : 'После заявки администратор откроет доступ, обычно в тот же день.'}
+              : 'Аккаунт создастся сразу, и вы войдёте на сайт.'}
           </p>
         </form>
       </div>
