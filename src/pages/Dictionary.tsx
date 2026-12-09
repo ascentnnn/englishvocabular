@@ -1,0 +1,802 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { api, LEVELS, POS_RU, STATUS, plural, type Word } from '../lib/api'
+import { cambridgeUrl, isEnglish, lookup, oxfordUrl, speak, translate, type Lookup } from '../lib/dict'
+import { HW, useWords } from '../components/hover'
+import { copyText, Empty, Icon, Modal, useToast } from '../components/ui'
+
+type SortKey = 'new' | 'old' | 'az' | 'za' | 'level' | 'pos' | 'status'
+const SORTS: [SortKey, string][] = [
+  ['new', 'Сначала новые'],
+  ['old', 'Сначала старые'],
+  ['az', 'По алфавиту А→Я'],
+  ['za', 'По алфавиту Я→А'],
+  ['level', 'По уровню'],
+  ['pos', 'По части речи'],
+  ['status', 'По статусу'],
+]
+
+/** Сохранение многих слов порциями (лимит запросов D1 на бесплатном тарифе) */
+export async function saveWordsChunked(items: any[]): Promise<Word[]> {
+  const out: Word[] = []
+  for (let i = 0; i < items.length; i += 150) {
+    const r = await api<{ words: Word[] }>('/words', { body: { words: items.slice(i, i + 150) } })
+    out.push(...r.words)
+  }
+  return out
+}
+
+export function emptyWord(): Omit<Word, 'id' | 'created_at' | 'updated_at'> {
+  return { word: '', translation: '', transcription_uk: '', transcription_us: '', audio_uk: '', audio_us: '', pos: '', level: '', definition: '', example: '', tags: '', notes: '', status: 0, starred: 0 }
+}
+
+export function fromLookup(l: Lookup) {
+  return {
+    transcription_uk: l.transcription_uk,
+    transcription_us: l.transcription_us,
+    audio_uk: l.audio_uk,
+    audio_us: l.audio_us,
+    pos: l.pos,
+    level: l.level,
+    definition: l.definition,
+    example: l.example,
+  }
+}
+
+/** Разбор вставленного списка: «word — перевод», «word<TAB>перевод», «word; перевод», «word = перевод» */
+export function parseList(text: string): { word: string; translation: string }[] {
+  return text
+    .split(/\r?\n/)
+    .map((l) => l.trim().replace(/^\d+[.)]\s*/, '').replace(/^[-•*]\s*/, ''))
+    .filter(Boolean)
+    .map((l) => {
+      const m = /^(.*?)\s*(?:\t|\s[-–—=:]\s|[–—;=])\s*(.*)$/.exec(l)
+      if (m && m[1].trim() && m[2].trim()) {
+        let a = m[1].trim()
+        let b = m[2].trim()
+        // если первым идёт русский — меняем местами
+        if (/[а-яё]/i.test(a) && !/[а-яё]/i.test(b)) [a, b] = [b, a]
+        return { word: a, translation: b }
+      }
+      return { word: l, translation: '' }
+    })
+    .filter((x) => x.word)
+}
+
+export function DictionaryPage() {
+  const { words, loaded, setWords } = useWords()
+  const toast = useToast()
+  const nav = useNavigate()
+  const [params, setParams] = useSearchParams()
+  const [filter, setFilter] = useState('')
+  const [sort, setSort] = useState<SortKey>(() => (localStorage.getItem('dict-sort') as SortKey) || 'new')
+  const [fStatus, setFStatus] = useState('')
+  const [fLevel, setFLevel] = useState('')
+  const [fPos, setFPos] = useState('')
+  const [fTag, setFTag] = useState('')
+  const [fStar, setFStar] = useState(false)
+  const [sel, setSel] = useState<Set<number>>(new Set())
+  const lastClicked = useRef<number | null>(null)
+  const [editing, setEditing] = useState<Word | null>(null)
+  const [importText, setImportText] = useState<string | null>(null)
+  const [focusId, setFocusId] = useState<number | null>(null)
+
+  useEffect(() => localStorage.setItem('dict-sort', sort), [sort])
+
+  useEffect(() => {
+    const f = Number(params.get('focus'))
+    if (f && loaded) {
+      setFocusId(f)
+      setFilter('')
+      setTimeout(() => document.getElementById('w' + f)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 50)
+      setTimeout(() => setFocusId(null), 2500)
+      params.delete('focus')
+      setParams(params, { replace: true })
+    }
+  }, [params, loaded, setParams])
+
+  const allTags = useMemo(() => Array.from(new Set(words.flatMap((w) => w.tags.split(',').map((t) => t.trim()).filter(Boolean)))).sort(), [words])
+  const allPos = useMemo(() => Array.from(new Set(words.map((w) => w.pos).filter(Boolean))).sort(), [words])
+
+  const list = useMemo(() => {
+    const q = filter.toLowerCase().replace(/ё/g, 'е').trim()
+    let l = words.filter((w) => {
+      if (fStatus !== '' && String(w.status) !== fStatus) return false
+      if (fLevel && (fLevel === '-' ? w.level : w.level !== fLevel)) return false
+      if (fPos && w.pos !== fPos) return false
+      if (fTag && !w.tags.split(',').map((t) => t.trim()).includes(fTag)) return false
+      if (fStar && !w.starred) return false
+      if (q && !`${w.word} ${w.translation} ${w.definition} ${w.tags} ${w.notes} ${w.example}`.toLowerCase().replace(/ё/g, 'е').includes(q)) return false
+      return true
+    })
+    const cmpStr = (a: string, b: string) => a.localeCompare(b, 'en', { sensitivity: 'base' })
+    const lv = (s: string) => (s ? LEVELS.indexOf(s) : 99)
+    l = [...l].sort((a, b) => {
+      switch (sort) {
+        case 'old':
+          return a.created_at - b.created_at
+        case 'az':
+          return cmpStr(a.word, b.word)
+        case 'za':
+          return cmpStr(b.word, a.word)
+        case 'level':
+          return lv(a.level) - lv(b.level) || cmpStr(a.word, b.word)
+        case 'pos':
+          return cmpStr(a.pos || 'я', b.pos || 'я') || cmpStr(a.word, b.word)
+        case 'status':
+          return a.status - b.status || cmpStr(a.word, b.word)
+        default:
+          return b.created_at - a.created_at
+      }
+    })
+    return l
+  }, [words, filter, sort, fStatus, fLevel, fPos, fTag, fStar])
+
+  const selected = useMemo(() => list.filter((w) => sel.has(w.id)), [list, sel])
+
+  const toggle = (id: number, e: React.MouseEvent | React.ChangeEvent) => {
+    const shift = (e as React.MouseEvent).shiftKey || ((e.nativeEvent as MouseEvent)?.shiftKey ?? false)
+    setSel((s) => {
+      const n = new Set(s)
+      if (shift && lastClicked.current !== null) {
+        const a = list.findIndex((w) => w.id === lastClicked.current)
+        const b = list.findIndex((w) => w.id === id)
+        if (a >= 0 && b >= 0) {
+          const on = !s.has(id)
+          for (let i = Math.min(a, b); i <= Math.max(a, b); i++) on ? n.add(list[i].id) : n.delete(list[i].id)
+          return n
+        }
+      }
+      n.has(id) ? n.delete(id) : n.add(id)
+      return n
+    })
+    lastClicked.current = id
+  }
+  const allOn = list.length > 0 && list.every((w) => sel.has(w.id))
+  const toggleAll = () => setSel(allOn ? new Set() : new Set(list.map((w) => w.id)))
+
+  // Ctrl+A / Ctrl+C / Delete по выделению, когда фокус не в поле ввода
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement
+      if (/INPUT|TEXTAREA|SELECT/.test(t.tagName) || t.isContentEditable || document.querySelector('.modal')) return
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'a' || e.key === 'ф')) {
+        e.preventDefault()
+        setSel(new Set(list.map((w) => w.id)))
+      } else if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'с') && selected.length && !window.getSelection()?.toString()) {
+        e.preventDefault()
+        copySel()
+      } else if (e.key === 'Escape') setSel(new Set())
+    }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  })
+
+  const copySel = async () => {
+    const text = selected.map((w) => `${w.word}\t${w.translation}`).join('\n')
+    if (await copyText(text)) toast(`Скопировано ${plural(selected.length, 'слово', 'слова', 'слов')}. Можно вставить в карточки, Excel или Quizlet.`)
+  }
+
+  const bulk = async (action: string, value?: unknown) => {
+    const ids = selected.map((w) => w.id)
+    if (!ids.length) return
+    if (action === 'delete' && !confirm(`Удалить ${plural(ids.length, 'слово', 'слова', 'слов')}? Это нельзя отменить.`)) return
+    try {
+      await api('/words/bulk', { body: { ids, action, value } })
+      if (action === 'delete') {
+        setWords((l) => l.filter((w) => !sel.has(w.id)))
+        setSel(new Set())
+        toast('Удалено')
+      } else {
+        const r = await api<{ words: Word[] }>('/words')
+        setWords(() => r.words)
+        toast('Готово')
+      }
+    } catch (e: any) {
+      toast(e.message, true)
+    }
+  }
+
+  const toCards = () => {
+    sessionStorage.setItem('draft-cards', JSON.stringify(selected.map((w) => ({ term: w.word, definition: w.translation || w.definition, word_id: w.id }))))
+    nav('/cards/new')
+  }
+
+  const patchWord = async (w: Word, patch: Partial<Word>) => {
+    const next = { ...w, ...patch }
+    setWords((l) => l.map((x) => (x.id === w.id ? next : x)))
+    try {
+      await api('/words/' + w.id, { method: 'PUT', body: next })
+    } catch (e: any) {
+      toast(e.message, true)
+    }
+  }
+
+  const delOne = async (w: Word) => {
+    if (!confirm(`Удалить «${w.word}»?`)) return
+    await api('/words/bulk', { body: { ids: [w.id], action: 'delete' } })
+    setWords((l) => l.filter((x) => x.id !== w.id))
+  }
+
+  const hasFilters = filter || fStatus || fLevel || fPos || fTag || fStar
+
+  return (
+    <div className="page">
+      <div className="page-head">
+        <h1>Словарь</h1>
+        <span className="muted">{plural(words.length, 'слово', 'слова', 'слов')}</span>
+        <span className="grow" />
+        <button className="btn" onClick={() => setImportText('')}>
+          <Icon name="upload" /> Вставить списком
+        </button>
+      </div>
+
+      <div className="panel">
+        <QuickAdd onAdded={(w) => setWords((l) => [w, ...l])} onPasteList={(t) => setImportText(t)} />
+        <div className="toolbar">
+          <input className="input sm" placeholder="Фильтр по словарю…" value={filter} onChange={(e) => setFilter(e.target.value)} />
+          <select className="select sm" value={sort} onChange={(e) => setSort(e.target.value as SortKey)} aria-label="Сортировка">
+            {SORTS.map(([k, l]) => (
+              <option key={k} value={k}>
+                {l}
+              </option>
+            ))}
+          </select>
+          <select className="select sm" value={fStatus} onChange={(e) => setFStatus(e.target.value)} aria-label="Статус">
+            <option value="">Любой статус</option>
+            {STATUS.map((s, i) => (
+              <option key={i} value={i}>
+                {s}
+              </option>
+            ))}
+          </select>
+          <select className="select sm" value={fLevel} onChange={(e) => setFLevel(e.target.value)} aria-label="Уровень">
+            <option value="">Любой уровень</option>
+            {LEVELS.map((l) => (
+              <option key={l}>{l}</option>
+            ))}
+            <option value="-">Без уровня</option>
+          </select>
+          {allPos.length > 0 && (
+            <select className="select sm" value={fPos} onChange={(e) => setFPos(e.target.value)} aria-label="Часть речи">
+              <option value="">Все части речи</option>
+              {allPos.map((p) => (
+                <option key={p} value={p}>
+                  {POS_RU[p] || p}
+                </option>
+              ))}
+            </select>
+          )}
+          {allTags.length > 0 && (
+            <select className="select sm" value={fTag} onChange={(e) => setFTag(e.target.value)} aria-label="Тег">
+              <option value="">Все теги</option>
+              {allTags.map((t) => (
+                <option key={t}>{t}</option>
+              ))}
+            </select>
+          )}
+          <button className={'btn sm' + (fStar ? ' marker' : '')} onClick={() => setFStar(!fStar)}>
+            <Icon name="star" /> Избранное
+          </button>
+          {hasFilters && (
+            <button className="btn sm ghost" onClick={() => (setFilter(''), setFStatus(''), setFLevel(''), setFPos(''), setFTag(''), setFStar(false))}>
+              Сбросить
+            </button>
+          )}
+        </div>
+      </div>
+
+      {selected.length > 0 && (
+        <div className="selbar">
+          <span className="count">
+            Выбрано <b>{selected.length}</b>
+          </span>
+          <button className="btn sm" onClick={copySel}>
+            <Icon name="copy" /> Копировать
+          </button>
+          <button className="btn sm" onClick={toCards}>
+            <Icon name="cards" /> Сделать карточки
+          </button>
+          <AddToSet words={selected} />
+          <select className="select sm" value="" onChange={(e) => e.target.value !== '' && bulk('status', Number(e.target.value))} style={{ background: 'rgba(255,255,255,.1)', color: '#fff', border: 'none' }}>
+            <option value="">Статус…</option>
+            {STATUS.map((s, i) => (
+              <option key={i} value={i} style={{ color: '#000' }}>
+                {s}
+              </option>
+            ))}
+          </select>
+          <button
+            className="btn sm"
+            onClick={() => {
+              const t = prompt('Тег для выбранных слов (например, «Косичка» или «путешествия»):')
+              if (t) bulk('addTag', t)
+            }}
+          >
+            <Icon name="tag" /> Добавить тег
+          </button>
+          <button className="btn sm" onClick={() => bulk('starred', 1)}>
+            <Icon name="star" /> В избранное
+          </button>
+          <button className="btn sm" onClick={() => bulk('delete')}>
+            <Icon name="trash" /> Удалить
+          </button>
+          <span className="spacer" />
+          <button className="btn sm" onClick={() => setSel(new Set())}>
+            Снять выделение
+          </button>
+        </div>
+      )}
+
+      <div className="panel" style={{ marginTop: selected.length ? 0 : 14, overflowX: 'auto' }}>
+        {!loaded ? (
+          <div className="empty">Загрузка…</div>
+        ) : words.length === 0 ? (
+          <Empty title="Словарь пока пуст" text="Впишите английское слово в поле выше и нажмите Enter: транскрипция, звук, перевод и определение подтянутся сами." />
+        ) : list.length === 0 ? (
+          <Empty title="Ничего не подходит" text="Измените фильтр или сбросьте его." />
+        ) : (
+          <table className="words">
+            <thead>
+              <tr>
+                <th className="cb">
+                  <input type="checkbox" className="cbx" checked={allOn} onChange={toggleAll} aria-label="Выбрать все" />
+                </th>
+                <th style={{ width: 28 }} />
+                <th className="sortable" onClick={() => setSort(sort === 'az' ? 'za' : 'az')}>
+                  Слово {sort === 'az' ? '↓' : sort === 'za' ? '↑' : ''}
+                </th>
+                <th>Перевод</th>
+                <th className="hide-m sortable" onClick={() => setSort('pos')}>
+                  Часть речи
+                </th>
+                <th className="sortable" onClick={() => setSort('level')}>
+                  Уровень
+                </th>
+                <th className="hide-m">Определение</th>
+                <th className="sortable hide-m" onClick={() => setSort('status')}>
+                  Статус
+                </th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {list.map((w) => (
+                <tr key={w.id} id={'w' + w.id} className={sel.has(w.id) || focusId === w.id ? 'sel' : ''}>
+                  <td className="cb">
+                    <input type="checkbox" className="cbx" checked={sel.has(w.id)} onClick={(e) => toggle(w.id, e)} onChange={() => {}} aria-label={'Выбрать ' + w.word} />
+                  </td>
+                  <td>
+                    <button className={'star' + (w.starred ? ' on' : '')} onClick={() => patchWord(w, { starred: w.starred ? 0 : 1 })} aria-label="Избранное">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
+                      </svg>
+                    </button>
+                  </td>
+                  <td className="w">
+                    <HW w={w.word} />{' '}
+                    <button className="speak" onClick={() => speak(w.word, w.audio_uk || w.audio_us)} aria-label="Произнести">
+                      <Icon name="sound" />
+                    </button>
+                    {(w.transcription_uk || w.transcription_us) && <div className="ipa small" style={{ fontWeight: 400 }}>{w.transcription_uk || w.transcription_us}</div>}
+                    {w.tags && (
+                      <div className="row" style={{ gap: 4, marginTop: 4 }}>
+                        {w.tags
+                          .split(',')
+                          .map((t) => t.trim())
+                          .filter(Boolean)
+                          .map((t) => (
+                            <button key={t} className="chip" style={{ cursor: 'pointer', fontFamily: 'var(--ui)' }} onClick={() => setFTag(t)}>
+                              #{t}
+                            </button>
+                          ))}
+                      </div>
+                    )}
+                  </td>
+                  <td>{w.translation}</td>
+                  <td className="hide-m muted small">{POS_RU[w.pos] || w.pos}</td>
+                  <td>{w.level && <span className={`chip lv lv-${w.level}`}>{w.level}</span>}</td>
+                  <td className="hide-m">
+                    <div className="def">{w.definition}</div>
+                  </td>
+                  <td className="hide-m">
+                    <button className={`chip st${w.status}`} style={{ cursor: 'pointer' }} onClick={() => patchWord(w, { status: (w.status + 1) % 3 })} title="Нажмите, чтобы сменить статус">
+                      {STATUS[w.status]}
+                    </button>
+                  </td>
+                  <td className="wrow-actions">
+                    <button className="btn ghost icon" onClick={() => setEditing(w)} aria-label="Изменить">
+                      <Icon name="edit" />
+                    </button>
+                    <button className="btn ghost icon" onClick={() => delOne(w)} aria-label="Удалить">
+                      <Icon name="trash" />
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+      {list.length > 0 && <p className="muted small">Подсказка: Shift+клик выделяет диапазон, Ctrl+A — все показанные слова, Ctrl+C — скопировать выбранные.</p>}
+
+      {editing && (
+        <WordEditor
+          word={editing}
+          onClose={() => setEditing(null)}
+          onSaved={(w) => {
+            setWords((l) => l.map((x) => (x.id === w.id ? w : x)))
+            setEditing(null)
+          }}
+        />
+      )}
+      {importText !== null && (
+        <ImportModal
+          initial={importText}
+          onClose={() => setImportText(null)}
+          onDone={(added) => {
+            setWords((l) => [...added, ...l])
+            setImportText(null)
+          }}
+        />
+      )}
+    </div>
+  )
+}
+
+function QuickAdd({ onAdded, onPasteList }: { onAdded: (w: Word) => void; onPasteList: (t: string) => void }) {
+  const { words } = useWords()
+  const toast = useToast()
+  const [word, setWord] = useState('')
+  const [tr, setTr] = useState('')
+  const [trSuggest, setTrSuggest] = useState('')
+  const [info, setInfo] = useState<Lookup | null>(null)
+  const [busy, setBusy] = useState(false)
+  const ref = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    const w = word.trim()
+    setInfo(null)
+    setTrSuggest('')
+    if (w.length < 2 || !isEnglish(w)) return
+    const t = setTimeout(() => {
+      lookup(w).then((r) => r.word === w.toLowerCase() && setInfo(r))
+      translate(w).then(setTrSuggest)
+    }, 450)
+    return () => clearTimeout(t)
+  }, [word])
+
+  const dup = words.find((x) => x.word.toLowerCase() === word.trim().toLowerCase())
+
+  const add = async () => {
+    const w = word.trim()
+    if (!w) return
+    setBusy(true)
+    try {
+      const l = info && info.word === w.toLowerCase() ? info : await lookup(w)
+      const translation = tr.trim() || trSuggest || (await translate(w))
+      const r = await api<{ words: Word[] }>('/words', { body: { ...emptyWord(), ...fromLookup(l), word: w, translation } })
+      onAdded(r.words[0])
+      setWord('')
+      setTr('')
+      setInfo(null)
+      ref.current?.focus()
+    } catch (e: any) {
+      toast(e.message, true)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div>
+      <form
+        className="quickadd"
+        onSubmit={(e) => {
+          e.preventDefault()
+          add()
+        }}
+      >
+        <input
+          ref={ref}
+          className="input en"
+          placeholder="Новое слово или фраза по-английски"
+          value={word}
+          onChange={(e) => setWord(e.target.value)}
+          onPaste={(e) => {
+            const t = e.clipboardData.getData('text')
+            if (t.includes('\n')) {
+              e.preventDefault()
+              onPasteList(t)
+            }
+          }}
+          autoFocus
+        />
+        <input className="input" placeholder={trSuggest ? `Перевод: ${trSuggest}` : 'Перевод (подставится сам)'} value={tr} onChange={(e) => setTr(e.target.value)} />
+        <button className="btn primary" disabled={!word.trim() || busy}>
+          <Icon name="plus" /> {busy ? 'Добавляю…' : 'Добавить'}
+        </button>
+      </form>
+      {(info || dup) && word.trim() && (
+        <div style={{ padding: '0 14px 12px', display: 'flex', gap: 12, alignItems: 'baseline', flexWrap: 'wrap', fontSize: 14 }}>
+          {dup && <span className="chip st1">Уже есть в словаре</span>}
+          {info && (
+            <>
+              <button type="button" className="speak" onClick={() => speak(word, info.audio_uk || info.audio_us)} aria-label="Произнести">
+                <Icon name="sound" />
+              </button>
+              {info.transcription_uk && <span className="ipa">UK {info.transcription_uk}</span>}
+              {info.transcription_us && <span className="ipa">US {info.transcription_us}</span>}
+              {info.pos && <span className="muted">{POS_RU[info.pos] || info.pos}</span>}
+              {info.level && <span className={`chip lv lv-${info.level}`}>{info.level}</span>}
+              {info.definition && <span className="muted" style={{ flex: '1 1 300px' }}>{info.definition}</span>}
+              {!info.found && <span className="muted">Определение не найдено, но слово можно добавить.</span>}
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+export function WordEditor({ word, onClose, onSaved }: { word: Word; onClose: () => void; onSaved: (w: Word) => void }) {
+  const [w, setW] = useState<Word>(word)
+  const [busy, setBusy] = useState(false)
+  const toast = useToast()
+  const set = (k: keyof Word) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setW({ ...w, [k]: k === 'status' ? Number(e.target.value) : e.target.value })
+  const autofill = async () => {
+    setBusy(true)
+    const l = await lookup(w.word)
+    const t = w.translation || (await translate(w.word))
+    const f = fromLookup(l)
+    setW((cur) => ({
+      ...cur,
+      translation: t,
+      ...Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v || (cur as any)[k]])),
+    }))
+    setBusy(false)
+  }
+  const save = async () => {
+    try {
+      const r = await api<{ word: Word }>('/words/' + w.id, { method: 'PUT', body: w })
+      onSaved(r.word)
+    } catch (e: any) {
+      toast(e.message, true)
+    }
+  }
+  return (
+    <Modal
+      title="Слово"
+      onClose={onClose}
+      wide
+      footer={
+        <>
+          <button className="btn" onClick={autofill} disabled={busy}>
+            <Icon name="wand" /> {busy ? 'Ищу…' : 'Заполнить автоматически'}
+          </button>
+          <span className="spacer" />
+          <button className="btn" onClick={onClose}>
+            Отмена
+          </button>
+          <button className="btn primary" onClick={save}>
+            Сохранить
+          </button>
+        </>
+      }
+    >
+      <div className="stack">
+        <div className="grid2">
+          <label className="field">
+            Слово
+            <input className="input en" value={w.word} onChange={set('word')} />
+          </label>
+          <label className="field">
+            Перевод
+            <input className="input" value={w.translation} onChange={set('translation')} />
+          </label>
+          <label className="field">
+            Транскрипция (брит.)
+            <input className="input ipa" value={w.transcription_uk} onChange={set('transcription_uk')} />
+          </label>
+          <label className="field">
+            Транскрипция (амер.)
+            <input className="input ipa" value={w.transcription_us} onChange={set('transcription_us')} />
+          </label>
+          <label className="field">
+            Часть речи
+            <select className="select" value={w.pos} onChange={set('pos')}>
+              <option value="">—</option>
+              {Object.entries(POS_RU).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v} ({k})
+                </option>
+              ))}
+              {w.pos && !POS_RU[w.pos] && <option value={w.pos}>{w.pos}</option>}
+            </select>
+          </label>
+          <div className="grid2">
+            <label className="field">
+              Уровень
+              <select className="select" value={w.level} onChange={set('level')}>
+                <option value="">—</option>
+                {LEVELS.map((l) => (
+                  <option key={l}>{l}</option>
+                ))}
+              </select>
+            </label>
+            <label className="field">
+              Статус
+              <select className="select" value={w.status} onChange={set('status')}>
+                {STATUS.map((s, i) => (
+                  <option key={i} value={i}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </div>
+        <label className="field">
+          Определение
+          <textarea className="textarea" value={w.definition} onChange={set('definition')} />
+        </label>
+        <label className="field">
+          Пример
+          <input className="input en" value={w.example} onChange={set('example')} />
+        </label>
+        <div className="grid2">
+          <label className="field">
+            Теги (через запятую)
+            <input className="input" value={w.tags} onChange={set('tags')} placeholder="Косичка, серия 1" />
+          </label>
+          <label className="field">
+            Заметки
+            <input className="input" value={w.notes} onChange={set('notes')} />
+          </label>
+        </div>
+        <div className="row small">
+          <button className="btn sm" onClick={() => speak(w.word, w.audio_uk, 'uk')}>
+            <Icon name="sound" /> UK
+          </button>
+          <button className="btn sm" onClick={() => speak(w.word, w.audio_us, 'us')}>
+            <Icon name="sound" /> US
+          </button>
+          <a href={oxfordUrl(w.word)} target="_blank" rel="noreferrer">
+            Oxford Learner's
+          </a>
+          <a href={cambridgeUrl(w.word)} target="_blank" rel="noreferrer">
+            Cambridge
+          </a>
+        </div>
+      </div>
+    </Modal>
+  )
+}
+
+function ImportModal({ initial, onClose, onDone }: { initial: string; onClose: () => void; onDone: (w: Word[]) => void }) {
+  const [text, setText] = useState(initial)
+  const [auto, setAuto] = useState(true)
+  const [tag, setTag] = useState('')
+  const [progress, setProgress] = useState('')
+  const toast = useToast()
+  const { words } = useWords()
+  const parsed = useMemo(() => parseList(text), [text])
+  const existing = new Set(words.map((w) => w.word.toLowerCase()))
+  const fresh = parsed.filter((p) => !existing.has(p.word.toLowerCase()))
+
+  const go = async () => {
+    const items: any[] = []
+    let i = 0
+    for (const p of fresh) {
+      i++
+      let extra = {}
+      let translation = p.translation
+      if (auto) {
+        setProgress(`Ищу транскрипцию и определения: ${i} из ${fresh.length}`)
+        const [l, t] = await Promise.all([lookup(p.word), translation ? Promise.resolve(translation) : translate(p.word)])
+        extra = fromLookup(l)
+        translation = t
+      }
+      items.push({ ...emptyWord(), ...extra, word: p.word, translation, tags: tag })
+    }
+    setProgress('Сохраняю…')
+    try {
+      const saved = await saveWordsChunked(items)
+      toast(`Добавлено ${plural(saved.length, 'слово', 'слова', 'слов')}`)
+      onDone(saved)
+    } catch (e: any) {
+      toast(e.message, true)
+      setProgress('')
+    }
+  }
+
+  return (
+    <Modal
+      title="Добавить списком"
+      onClose={onClose}
+      wide
+      footer={
+        <>
+          {progress && <span className="muted small">{progress}</span>}
+          <span className="spacer" />
+          <button className="btn" onClick={onClose}>
+            Отмена
+          </button>
+          <button className="btn primary" onClick={go} disabled={!fresh.length || !!progress}>
+            Добавить {fresh.length ? plural(fresh.length, 'слово', 'слова', 'слов') : ''}
+          </button>
+        </>
+      }
+    >
+      <div className="stack">
+        <p className="muted small" style={{ margin: 0 }}>
+          По одному слову на строку. Перевод можно отделить тире, табуляцией (из Excel), точкой с запятой или знаком «=». Порядок «перевод — слово» тоже поймём.
+        </p>
+        <textarea className="textarea en" style={{ minHeight: 200 }} value={text} onChange={(e) => setText(e.target.value)} placeholder={'look forward to — с нетерпением ждать\nhang up on sb\tбросать трубку\nfigure out'} autoFocus />
+        <div className="row">
+          <label className="row small">
+            <input type="checkbox" className="cbx" checked={auto} onChange={(e) => setAuto(e.target.checked)} /> Подтянуть транскрипцию, звук, определение, уровень и перевод
+          </label>
+          <span className="spacer" />
+          <input className="input sm" placeholder="Тег для всех (необязательно)" value={tag} onChange={(e) => setTag(e.target.value)} />
+        </div>
+        {parsed.length > 0 && (
+          <div className="panel" style={{ maxHeight: 220, overflow: 'auto' }}>
+            <table className="plain">
+              <tbody>
+                {parsed.map((p, i) => (
+                  <tr key={i} style={existing.has(p.word.toLowerCase()) ? { opacity: 0.45 } : undefined}>
+                    <td className="en" style={{ fontWeight: 600 }}>
+                      {p.word}
+                    </td>
+                    <td>{p.translation || <span className="muted">переведём автоматически</span>}</td>
+                    <td className="muted small">{existing.has(p.word.toLowerCase()) ? 'уже есть' : ''}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </Modal>
+  )
+}
+
+function AddToSet({ words }: { words: Word[] }) {
+  const [open, setOpen] = useState(false)
+  const [sets, setSets] = useState<{ id: number; title: string }[]>([])
+  const toast = useToast()
+  useEffect(() => {
+    if (open) api<{ sets: any[] }>('/sets').then((r) => setSets(r.sets))
+  }, [open])
+  const add = async (id: number) => {
+    const r = await api<{ set: any; cards: any[] }>('/sets/' + id)
+    const have = new Set(r.cards.map((c) => c.term.toLowerCase()))
+    const extra = words.filter((w) => !have.has(w.word.toLowerCase())).map((w) => ({ term: w.word, definition: w.translation || w.definition, word_id: w.id }))
+    await api('/sets/' + id, { method: 'PUT', body: { title: r.set.title, description: r.set.description, cards: [...r.cards, ...extra] } })
+    toast(`Добавлено в «${r.set.title}»: ${plural(extra.length, 'карточка', 'карточки', 'карточек')}`)
+    setOpen(false)
+  }
+  return (
+    <>
+      <button className="btn sm" onClick={() => setOpen(true)}>
+        <Icon name="plus" /> В набор…
+      </button>
+      {open && (
+        <Modal title="Добавить в набор карточек" onClose={() => setOpen(false)}>
+          {sets.length === 0 ? (
+            <p className="muted">Наборов пока нет. Нажмите «Сделать карточки», чтобы создать первый.</p>
+          ) : (
+            <div className="doc-list">
+              {sets.map((s) => (
+                <button key={s.id} className="doc-item" style={{ border: 'none', background: 'none', textAlign: 'left', cursor: 'pointer' }} onClick={() => add(s.id)}>
+                  <h4>{s.title}</h4>
+                </button>
+              ))}
+            </div>
+          )}
+        </Modal>
+      )}
+    </>
+  )
+}

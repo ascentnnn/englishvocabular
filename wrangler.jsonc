@@ -1,0 +1,35 @@
+{
+  // Cloudflare Worker: отдаёт сайт (папка dist) и API (/api/*)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "english-vocab",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // Основная база. database_id подставляется после `wrangler d1 create vocab-db` (см. DEPLOY.md)
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "vocab-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    },
+    {
+      // Отдельная база только для ежедневных резервных копий
+      "binding": "BACKUP_DB",
+      "database_name": "vocab-backups",
+      "database_id": "00000000-0000-0000-0000-000000000001",
+      "migrations_dir": "migrations-backup"
+    }
+  ],
+  // R2 (необязательно). Если подключите R2, файлы презентаций будут храниться там.
+  // Без R2 файлы хранятся кусками в D1 — тоже бесплатно, карта не нужна.
+  // "r2_buckets": [{ "binding": "FILES", "bucket_name": "vocab-files" }],
+
+  // Ежедневная резервная копия в 03:00 по UTC (06:00 по Москве)
+  "triggers": { "crons": ["0 3 * * *"] },
+  "observability": { "enabled": true }
+}

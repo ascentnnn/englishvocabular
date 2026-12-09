@@ -1,0 +1,39 @@
+{
+  "name": "english-vocab",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build && wrangler dev",
+    "dev:ui": "vite",
+    "build": "vite build",
+    "db:init:local": "wrangler d1 migrations apply vocab-db --local && wrangler d1 migrations apply vocab-backups --local",
+    "db:init": "wrangler d1 migrations apply vocab-db --remote && wrangler d1 migrations apply vocab-backups --remote",
+    "deploy": "vite build && wrangler d1 migrations apply vocab-db --remote && wrangler d1 migrations apply vocab-backups --remote && wrangler deploy",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@tiptap/extension-highlight": "^3.35.2",
+    "@tiptap/extension-table": "^3.35.2",
+    "@tiptap/extension-text-style": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "cfb": "^1.2.2",
+    "dompurify": "^3.5.1",
+    "fflate": "^0.8.4",
+    "hono": "^4.13.24",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261208.1",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "wrangler": "^4.172.1"
+  }
+}

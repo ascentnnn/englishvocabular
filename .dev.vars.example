@@ -1,0 +1,6 @@
+# Скопируйте в .dev.vars для локального запуска. В продакшене задаются через `wrangler secret put`.
+# Необязательно: ключ для показа паролей в админке (любая длинная случайная строка)
+# PASSWORD_VIEW_KEY=
+# Необязательно: резервная копия в приватный репозиторий GitHub
+# GITHUB_BACKUP_TOKEN=
+# GITHUB_BACKUP_REPO=mafiel/english-vocab-backups
