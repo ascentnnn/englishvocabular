@@ -36,10 +36,13 @@ export function HomePage() {
   const name = me.user.name || me.user.login
   return (
     <div className="page">
-      <h1 className="hello">
-        {greeting()}, {name}!
-      </h1>
-      <p className="hello-sub">Что учим сегодня?</p>
+      <section className="home-hero">
+        <h1 className="hello">
+          {greeting()}, {name}.
+          <span>Что учим сегодня?</span>
+        </h1>
+        <p className="hello-sub">Слова, карточки, правила и фильмы вашей семьи в одном месте.</p>
+      </section>
 
       <div className="tiles">
         <Link to="/words" className="tile" style={{ ['--tc' as any]: 'var(--c-words)' }}>

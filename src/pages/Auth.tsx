@@ -4,10 +4,12 @@ import { api } from '../lib/api'
 function Art() {
   return (
     <figure className="auth-art">
-      <div className="print">
-        <img src="/img/westminster.jpg" alt="Башня Биг-Бен за осенними деревьями" width={500} height={334} />
-        <figcaption>Вестминстер, осень</figcaption>
-      </div>
+      <img src="/img/westminster.jpg" alt="Башня Биг-Бен за осенними деревьями" width={500} height={334} />
+      <span className="hero-tag">Лондон, Вестминстер</span>
+      <figcaption className="hero-text">
+        Английский всей семьёй.
+        <span>Слова, карточки и фильмы в одном месте.</span>
+      </figcaption>
     </figure>
   )
 }
@@ -64,7 +66,7 @@ export function LoginPage({ onDone }: { onDone: () => void }) {
       <Art />
       <div className="auth-form">
         <form className="auth-card stack" onSubmit={submit}>
-          <Brand lead="Английский всей семьёй: слова, карточки, правила и фильмы." />
+          <Brand lead="Войдите или отправьте заявку, чтобы присоединиться." />
           <div className="auth-tabs">
             <button type="button" aria-pressed={mode === 'login'} className={mode === 'login' ? 'on' : ''} onClick={() => switchTo('login')}>
               Вход
