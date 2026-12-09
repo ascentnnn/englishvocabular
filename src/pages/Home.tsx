@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api, plural, type CardSet, type FilmMeta, type RuleMeta } from '../lib/api'
-import { speak } from '../lib/dict'
+import { speak, prefAudio } from '../lib/dict'
 import { useWords } from '../components/hover'
 import { Icon, useAsync } from '../components/ui'
 import { useMe } from '../App'
@@ -94,7 +94,7 @@ export function HomePage() {
                     className={'review-word' + (open.has(w.id) ? ' open' : '')}
                     onClick={() => {
                       setOpen((s) => new Set(s).add(w.id))
-                      speak(w.word, w.audio_uk || w.audio_us)
+                      speak(w.word, prefAudio(w))
                     }}
                   >
                     <b>{w.word}</b>

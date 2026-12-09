@@ -601,7 +601,7 @@ app.delete('/rules/:id', async (c) => {
 // ---------------- films (презентации) ----------------
 app.get('/films', async (c) => {
   const r = await c.env.DB.prepare(
-    `SELECT f.id, f.folder_id, f.title, f.file_id, f.file_name, f.pair_offset, f.created_at, f.updated_at, json_array_length(f.slides) AS slide_count, fi.size
+    `SELECT f.id, f.folder_id, f.title, f.file_id, f.file_name, f.pair_offset, f.kind, f.url, f.created_at, f.updated_at, json_array_length(f.slides) AS slide_count, fi.size, fi.mime
      FROM films f LEFT JOIN files fi ON fi.id = f.file_id WHERE f.user_id = ? ORDER BY f.title COLLATE NOCASE`,
   )
     .bind(c.get('user').id)
@@ -610,8 +610,8 @@ app.get('/films', async (c) => {
 })
 
 app.get('/films/:id', async (c) => {
-  const r = await c.env.DB.prepare('SELECT * FROM films WHERE id = ? AND user_id = ?').bind(Number(c.req.param('id')), c.get('user').id).first<any>()
-  if (!r) return bad(c as C, 'Презентация не найдена', 404)
+  const r = await c.env.DB.prepare('SELECT f.*, fi.mime, fi.size FROM films f LEFT JOIN files fi ON fi.id = f.file_id WHERE f.id = ? AND f.user_id = ?').bind(Number(c.req.param('id')), c.get('user').id).first<any>()
+  if (!r) return bad(c as C, 'Материал не найден', 404)
   r.slides = JSON.parse(r.slides || '[]')
   return c.json({ film: r })
 })
@@ -634,11 +634,17 @@ app.post('/films', async (c) => {
       .run()
   }
   const slides = Array.isArray(meta.slides) ? meta.slides.map((s: any) => String(s ?? '').slice(0, 5000)) : []
-  const title = String(meta.title || file?.name || 'Презентация').trim()
+  const title = String(meta.title || file?.name || 'Материал').trim().slice(0, 200)
+  const kind = ['ppt', 'file', 'link'].includes(meta.kind) ? meta.kind : 'ppt'
+  let url = ''
+  if (kind === 'link') {
+    url = String(meta.url || '').trim()
+    if (!/^https:\/\//i.test(url)) return bad(c as C, 'Ссылка должна начинаться с https://')
+  }
   const r = await c.env.DB.prepare(
-    'INSERT INTO films (user_id, folder_id, title, file_id, file_name, slides, pair_offset, search, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?) RETURNING id',
+    'INSERT INTO films (user_id, folder_id, title, file_id, file_name, slides, pair_offset, kind, url, search, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id',
   )
-    .bind(uid, meta.folder_id ? Number(meta.folder_id) : null, title, fileId, file?.name || '', JSON.stringify(slides), Number(meta.pair_offset ?? 2), norm(title, ...slides), t, t)
+    .bind(uid, meta.folder_id ? Number(meta.folder_id) : null, title, fileId, file?.name || '', JSON.stringify(slides), Number(meta.pair_offset ?? 2), kind, url, norm(title, file?.name || '', ...slides), t, t)
     .first<{ id: number }>()
   return c.json({ id: r!.id })
 })
@@ -678,13 +684,30 @@ async function sendFile(c: C, id: string, checkOwner = true) {
   }
   const body = await getFile(c.env, row)
   if (!body) return bad(c, 'Содержимое файла не найдено', 404)
-  return new Response(body, {
-    headers: {
-      'content-type': row.mime,
-      'content-disposition': `attachment; filename*=UTF-8''${encodeURIComponent(row.name)}`,
-      'cache-control': 'private, max-age=3600',
-    },
-  })
+  // Встроенный показ только для безопасных типов (PDF, аудио, видео, картинки, простой текст)
+  const safeInline = /^(application\/pdf|audio\/|video\/|image\/(png|jpe?g|gif|webp|avif)|text\/plain)/i.test(row.mime || '')
+  const inline = c.req.query('inline') === '1' && safeInline
+  const headers: Record<string, string> = {
+    'content-type': row.mime || 'application/octet-stream',
+    'content-disposition': `${inline ? 'inline' : 'attachment'}; filename*=UTF-8''${encodeURIComponent(row.name)}`,
+    'cache-control': 'private, max-age=3600',
+    'accept-ranges': 'bytes',
+    'x-content-type-options': 'nosniff',
+  }
+  // Частичная отдача (Range) — нужна Safari на iPhone, чтобы проигрывать аудио и видео
+  const range = c.req.header('range')
+  if (range) {
+    const buf = body instanceof ArrayBuffer ? body : await new Response(body).arrayBuffer()
+    const m = /bytes=(\d*)-(\d*)/.exec(range)
+    const total = buf.byteLength
+    let start = m && m[1] ? Number(m[1]) : 0
+    let end = m && m[2] ? Number(m[2]) : total - 1
+    if (m && !m[1] && m[2]) (start = Math.max(0, total - Number(m[2])), (end = total - 1))
+    if (start >= total || end < start) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${total}` } })
+    end = Math.min(end, total - 1)
+    return new Response(buf.slice(start, end + 1), { status: 206, headers: { ...headers, 'content-range': `bytes ${start}-${end}/${total}`, 'content-length': String(end - start + 1) } })
+  }
+  return new Response(body, { headers })
 }
 
 app.get('/files/:id', (c) => sendFile(c as C, c.req.param('id')))

@@ -99,7 +99,11 @@ export function buildReadable(data, opts = {}) {
       const fp = folderPath(folders, f.folder_id)
       const dir = `${root}Презентации/${fp ? fp + '/' : ''}`
       const slides = typeof f.slides === 'string' ? JSON.parse(f.slides || '[]') : f.slides || []
-      texts[uniquePath(used, `${dir}${safeName(f.title)} — текст слайдов.txt`)] = slides.map((s, i) => `Слайд ${i + 1}: ${String(s).replace(/\n/g, ' / ')}`).join('\n')
+      if (f.kind === 'link') {
+        texts[uniquePath(used, `${dir}${safeName(f.title)} — ссылка.url`)] = `[InternetShortcut]\r\nURL=${f.url}\r\n`
+        continue
+      }
+      if (slides.length) texts[uniquePath(used, `${dir}${safeName(f.title)} — текст слайдов.txt`)] = slides.map((s, i) => `Слайд ${i + 1}: ${String(s).replace(/\n/g, ' / ')}`).join('\n')
       if (f.file_id && fileById.has(f.file_id)) {
         const meta = fileById.get(f.file_id)
         files.push({ path: uniquePath(used, dir + safeName(meta.name || f.file_name || f.title + '.ppt')), id: f.file_id })
@@ -114,7 +118,7 @@ export function buildReadable(data, opts = {}) {
     'Словарь.csv — все слова (открывается в Excel / Google Таблицах).',
     'Карточки/ — наборы карточек в CSV, а в папке «для Quizlet» — файлы для импорта в Quizlet.',
     'Правила/ — правила в виде веб-страниц (открываются в любом браузере).',
-    'Презентации/ — оригинальные файлы PowerPoint и текст их слайдов.',
+    'Презентации/ — раздел «Фильмы»: презентации с текстом слайдов, PDF, документы, аудио и ссылки.',
     'data.json — полная копия для восстановления сайта (Админка → Резервные копии → Восстановить).',
   ].join('\r\n')
 

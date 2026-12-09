@@ -53,3 +53,18 @@
 - Подзаголовок формы входа больше не повторяет фото: «Войдите или отправьте заявку, чтобы присоединиться.»
 - Метка на фото: «Лондон, Вестминстер» — место, а не слоган.
 - Серая строка — продолжение мысли, а не отдельный ярлык; точки в конце обеих строк, без восклицаний (спокойный тон референсов).
+
+## v5 (2026-12-09): set statistics, selection dock, materials, settings
+
+| Element | Copy | Why |
+|---|---|---|
+| Recommendation card label | «Что сделать сейчас» | Says what the card is for; no jargon like "рекомендация". |
+| Recommendation title | «Закрепите N карточек» / «Начните с заучивания» / «Проверьте себя тестом» | Verb first, with the count, so the person knows how much work it is. |
+| CTA | «Продолжить заучивание», «Пройти тест», «Открыть подбор» | Names the mode the button opens, which matches the tab label. |
+| Secondary list | «Другие упражнения» + one line of reason each | Gives a choice without competing with the main CTA. |
+| Weak words | «Трудные слова»: «Чаще всего ошибались»; button «Отметить для повторения» + toast explaining «Только отмеченные» | The action plus where to find the result. |
+| Dock | «Учить карточками» (main), «В набор», «Копировать», «Ещё» | The most frequent action is the only filled button. The status, tag, favourite and delete actions sit under «Ещё». |
+| Materials | «Файлы», «Ссылка», «Экспорт в ZIP»; viewer download «Скачать» (was a duplicate «Скачать файл» below the player, now removed) | One name per action. |
+| Settings | «Тема», «Цвет кнопок», «Произношение: Британский / Американский» | Plain words; the voice preview plays "water", where UK and US differ most audibly. |
+
+Localization: Russian plural forms go through `plural()`, e.g. «1 карточку / 2 карточки / 5 карточек».

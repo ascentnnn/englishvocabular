@@ -4,6 +4,8 @@ import { api, fmtDate, plural, STATUS, type Card, type CardSet } from '../lib/ap
 import { isEnglish, speak, translate } from '../lib/dict'
 import { HoverText, useWords } from '../components/hover'
 import { copyText, Empty, Icon, Modal, useAsync, useToast } from '../components/ui'
+import { recordAnswer, recordMatch, recordTest } from '../lib/setstats'
+import { SetOverview } from '../components/SetOverview'
 
 const LEARNED = 2
 
@@ -470,6 +472,7 @@ export function SetStudyPage() {
           <Icon name="trash" />
         </button>
       </div>
+      {mode === 'flash' && data.cards.length > 0 && <SetOverview setId={id!} cards={data.cards} />}
       <div className="modes">
         {MODES.map(([m, l]) => (
           <Link key={m} to={`/cards/${id}/${m}`}>
@@ -487,13 +490,13 @@ export function SetStudyPage() {
       {cards.length === 0 ? (
         <Empty title="В наборе нет карточек" action={<Link className="btn primary" to={`/cards/${id}/edit`}>Добавить</Link>} />
       ) : mode === 'learn' ? (
-        <Learn key={String(swap) + starredOnly} cards={cards} save={saveProgress} />
+        <Learn key={String(swap) + starredOnly} setId={id} cards={cards} save={saveProgress} />
       ) : mode === 'test' ? (
-        <Test key={String(swap) + starredOnly} cards={cards} />
+        <Test key={String(swap) + starredOnly} setId={id} cards={cards} />
       ) : mode === 'match' ? (
-        <Match key={String(swap) + starredOnly} cards={cards} />
+        <Match key={String(swap) + starredOnly} setId={id} cards={cards} />
       ) : (
-        <Flash key={String(swap) + starredOnly} cards={cards} save={saveProgress} />
+        <Flash key={String(swap) + starredOnly} setId={id} cards={cards} save={saveProgress} />
       )}
       {mode === 'flash' && (
         <div className="panel" style={{ marginTop: 32 }}>
@@ -532,8 +535,9 @@ export function SetStudyPage() {
 
 type SC = Card & { id: number }
 type Save = (u: { id: number; progress?: number; starred?: number }[]) => void
+type SP = { cards: SC[]; setId?: string }
 
-function Flash({ cards, save }: { cards: SC[]; save: Save }) {
+function Flash({ cards, save, setId }: SP & { save: Save }) {
   const [order, setOrder] = useState(cards)
   const [i, setI] = useState(0)
   const [flip, setFlip] = useState(false)
@@ -551,6 +555,7 @@ function Flash({ cards, save }: { cards: SC[]; save: Save }) {
     ;(ok ? setKnown : setUnknown)((s) => new Set(s).add(c.id))
     ;(ok ? setUnknown : setKnown)((s) => { const n = new Set(s); n.delete(c.id); return n })
     if (ok) save([{ id: c.id, progress: Math.max(c.progress || 0, LEARNED) }])
+    recordAnswer(setId, c.id, ok, 'flash')
     go(1)
   }
   useEffect(() => {
@@ -679,7 +684,7 @@ export function checkAnswer(given: string, correct: string): 'ok' | 'typo' | 'no
   return 'no'
 }
 
-function Learn({ cards, save }: { cards: SC[]; save: Save }) {
+function Learn({ cards, save, setId }: SP & { save: Save }) {
   const [prog, setProg] = useState<Record<number, number>>(() => Object.fromEntries(cards.map((c) => [c.id, Math.min(c.progress || 0, LEARNED)])))
   const pool = cards.filter((c) => prog[c.id] < LEARNED)
   const [cur, setCur] = useState<SC | null>(null)
@@ -720,6 +725,7 @@ function Learn({ cards, save }: { cards: SC[]; save: Save }) {
     const next = ok ? prog[cur.id] + 1 : 0
     setProg((p) => ({ ...p, [cur.id]: next }))
     save([{ id: cur.id, progress: next }])
+    recordAnswer(setId, cur.id, ok, 'learn')
     setAnswer({ picked, ok, typo })
   }
 
@@ -857,7 +863,7 @@ function Learn({ cards, save }: { cards: SC[]; save: Save }) {
 }
 
 type TQ = { kind: 'mc' | 'tf' | 'write'; card: SC; options?: string[]; shown?: string }
-function Test({ cards }: { cards: SC[] }) {
+function Test({ cards, setId }: SP) {
   const [count, setCount] = useState(Math.min(20, cards.length))
   const [kinds, setKinds] = useState({ mc: true, tf: true, write: true })
   const [qs, setQs] = useState<TQ[] | null>(null)
@@ -994,7 +1000,7 @@ function Test({ cards }: { cards: SC[] }) {
       ))}
       {!done && (
         <div className="row" style={{ justifyContent: 'center' }}>
-          <button className="btn primary" style={{ padding: '12px 28px' }} onClick={() => (setDone(true), window.scrollTo({ top: 0, behavior: 'smooth' }))}>
+          <button className="btn primary" style={{ padding: '12px 28px' }} onClick={() => { setDone(true); qs.forEach((q, i) => recordAnswer(setId, q.card.id, correct(q, i), 'test')); recordTest(setId, Math.round((qs.filter(correct).length / qs.length) * 100)); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>
             Проверить ответы
           </button>
         </div>
@@ -1003,7 +1009,7 @@ function Test({ cards }: { cards: SC[] }) {
   )
 }
 
-function Match({ cards }: { cards: SC[] }) {
+function Match({ cards, setId }: SP) {
   type Tile = { key: string; id: number; text: string }
   const make = () => {
     const pick = shuffle(cards).slice(0, 6)
@@ -1022,7 +1028,7 @@ function Match({ cards }: { cards: SC[] }) {
     if (!sel) return setSel(t)
     if (sel.key === t.key) return setSel(null)
     if (sel.id === t.id) {
-      setGone((g) => new Set(g).add(t.key).add(sel.key))
+      setGone((g) => { const n = new Set(g).add(t.key).add(sel.key); if (n.size === tiles.length) recordMatch(setId); return n })
       setSel(null)
     } else {
       setBad([sel.key, t.key])

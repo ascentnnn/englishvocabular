@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as RKeyboardEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { api, LEVELS, POS_RU, STATUS, plural, type Word } from '../lib/api'
-import { cambridgeUrl, isEnglish, lookup, oxfordUrl, speak, translate, type Lookup } from '../lib/dict'
+import { cambridgeUrl, isEnglish, lookup, oxfordUrl, speak, prefAudio, translate, type Lookup } from '../lib/dict'
 import { HW, useWords } from '../components/hover'
 import { copyText, Empty, Icon, Modal, useToast } from '../components/ui'
 
@@ -302,45 +302,17 @@ export function DictionaryPage() {
       )}
 
       {selected.length > 0 && (
-        <div className="selbar">
-          <span className="count">
-            Выбрано <b>{selected.length}</b>
-          </span>
-          <button className="btn sm" onClick={copySel}>
-            <Icon name="copy" /> Копировать
-          </button>
-          <button className="btn sm" onClick={toCards}>
-            <Icon name="cards" /> Сделать карточки
-          </button>
-          <AddToSet words={selected} />
-          <select className="select sm" value="" onChange={(e) => e.target.value !== '' && bulk('status', Number(e.target.value))} aria-label="Сменить статус">
-            <option value="">Статус…</option>
-            {STATUS.map((s, i) => (
-              <option key={i} value={i}>
-                {s}
-              </option>
-            ))}
-          </select>
-          <button
-            className="btn sm"
-            onClick={() => {
-              const t = prompt('Тег для выбранных слов (например, «Косичка» или «путешествия»):')
-              if (t) bulk('addTag', t)
-            }}
-          >
-            <Icon name="tag" /> Добавить тег
-          </button>
-          <button className="btn sm" onClick={() => bulk('starred', 1)}>
-            <Icon name="star" /> В избранное
-          </button>
-          <button className="btn sm" onClick={() => bulk('delete')}>
-            <Icon name="trash" /> Удалить
-          </button>
-          <span className="spacer" />
-          <button className="btn sm" onClick={() => setSel(new Set())}>
-            Снять выделение
-          </button>
-        </div>
+        <SelectionDock
+          count={selected.length}
+          onClear={() => setSel(new Set())}
+          onCards={toCards}
+          onCopy={copySel}
+          addToSet={<AddToSet words={selected} />}
+          onStatus={(v) => bulk('status', v)}
+          onTag={(t) => bulk('addTag', t)}
+          onStar={() => bulk('starred', 1)}
+          onDelete={() => bulk('delete')}
+        />
       )}
 
       <div className="panel" style={{ overflowX: 'auto' }}>
@@ -390,7 +362,7 @@ export function DictionaryPage() {
                   </td>
                   <td className="w">
                     <HW w={w.word} />{' '}
-                    <button className="speak" onClick={() => speak(w.word, w.audio_uk || w.audio_us)} aria-label="Произнести">
+                    <button className="speak" onClick={() => speak(w.word, prefAudio(w))} aria-label="Произнести">
                       <Icon name="sound" />
                     </button>
                     {(w.transcription_uk || w.transcription_us) && <div className="ipa small" style={{ fontWeight: 400 }}>{w.transcription_uk || w.transcription_us}</div>}
@@ -536,7 +508,7 @@ function QuickAdd({ onAdded, onPasteList }: { onAdded: (w: Word) => void; onPast
           {dup && <span className="chip st1">Уже есть в словаре</span>}
           {info && (
             <>
-              <button type="button" className="speak" onClick={() => speak(word, info.audio_uk || info.audio_us)} aria-label="Произнести">
+              <button type="button" className="speak" onClick={() => speak(word, prefAudio(info))} aria-label="Произнести">
                 <Icon name="sound" />
               </button>
               {info.transcription_uk && <span className="ipa">UK {info.transcription_uk}</span>}
@@ -802,8 +774,9 @@ function AddToSet({ words }: { words: Word[] }) {
   }
   return (
     <>
-      <button className="btn sm" onClick={() => setOpen(true)}>
-        <Icon name="plus" /> В набор…
+      <button className="dock-btn" onClick={() => setOpen(true)}>
+        <Icon name="plus" />
+        <span>В набор</span>
       </button>
       {open && (
         <Modal title="Добавить в набор карточек" onClose={() => setOpen(false)}>
@@ -818,6 +791,98 @@ function AddToSet({ words }: { words: Word[] }) {
               ))}
             </div>
           )}
+        </Modal>
+      )}
+    </>
+  )
+}
+
+/** Панель действий с выбранными словами: снизу экрана, крупные подписанные кнопки */
+function SelectionDock(p: {
+  count: number
+  onClear: () => void
+  onCards: () => void
+  onCopy: () => void
+  addToSet: React.ReactNode
+  onStatus: (v: number) => void
+  onTag: (t: string) => void
+  onStar: () => void
+  onDelete: () => void
+}) {
+  const [more, setMore] = useState(false)
+  const [tagOpen, setTagOpen] = useState(false)
+  const [tag, setTag] = useState('')
+  const close = () => setMore(false)
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && (more ? setMore(false) : p.onClear())
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [more]) // eslint-disable-line
+  return (
+    <>
+      <div className="dock" role="toolbar" aria-label="Действия с выбранными словами">
+        <div className="dock-count">
+          <b>{p.count}</b> {plural(p.count, 'слово', 'слова', 'слов').split(' ').slice(1).join(' ')} выбрано
+        </div>
+        <button className="dock-btn main" onClick={p.onCards}>
+          <Icon name="cards" />
+          <span>Учить карточками</span>
+        </button>
+        <span className="dock-set">{p.addToSet}</span>
+        <button className="dock-btn" onClick={p.onCopy}>
+          <Icon name="copy" />
+          <span>Копировать</span>
+        </button>
+        <div className="dock-more">
+          <button className="dock-btn" onClick={() => setMore(!more)} aria-expanded={more} aria-haspopup="menu">
+            <Icon name="grid" />
+            <span>Ещё</span>
+          </button>
+          {more && (
+            <div className="dock-menu" role="menu">
+              <div className="dock-menu-title">Отметить как</div>
+              {STATUS.map((st, i) => (
+                <button key={i} role="menuitem" onClick={() => (p.onStatus(i), close())}>
+                  <span className={'dot st' + i} /> {st}
+                </button>
+              ))}
+              <hr />
+              <button role="menuitem" onClick={() => (setTagOpen(true), close())}>
+                <Icon name="tag" /> Добавить тег
+              </button>
+              <button role="menuitem" onClick={() => (p.onStar(), close())}>
+                <Icon name="star" /> В избранное
+              </button>
+              <hr />
+              <button role="menuitem" className="danger" onClick={() => (p.onDelete(), close())}>
+                <Icon name="trash" /> Удалить
+              </button>
+            </div>
+          )}
+        </div>
+        <button className="dock-x" onClick={p.onClear} aria-label="Снять выделение" title="Снять выделение (Esc)">
+          <Icon name="x" />
+        </button>
+      </div>
+      {tagOpen && (
+        <Modal
+          title="Добавить тег"
+          onClose={() => setTagOpen(false)}
+          footer={
+            <>
+              <button className="btn" onClick={() => setTagOpen(false)}>
+                Отмена
+              </button>
+              <button className="btn primary" disabled={!tag.trim()} onClick={() => (p.onTag(tag.trim()), setTagOpen(false), setTag(''))}>
+                Добавить тег
+              </button>
+            </>
+          }
+        >
+          <label className="field">
+            Тег для {plural(p.count, 'выбранного слова', 'выбранных слов', 'выбранных слов').replace(/^\d+ /, '')}
+            <input className="input" autoFocus value={tag} onChange={(e) => setTag(e.target.value)} placeholder="Например, Косичка или путешествия" onKeyDown={(e) => e.key === 'Enter' && tag.trim() && (p.onTag(tag.trim()), setTagOpen(false), setTag(''))} />
+          </label>
         </Modal>
       )}
     </>

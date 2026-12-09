@@ -144,7 +144,7 @@ function Shell({ children }: { children: ReactNode }) {
               <div className="menu" role="menu">
                 <div className="who">{name}</div>
                 <NavLink to="/profile">
-                  <Icon name="download" /> Профиль и мои копии
+                  <Icon name="settings" /> Настройки и профиль
                 </NavLink>
                 {me.user.is_admin ? (
                   <NavLink to="/admin">
@@ -159,7 +159,11 @@ function Shell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      <main className="main">{children}</main>
+      <main className="main">
+        <div className="route" key={loc.pathname.split('/').slice(0, 3).join('/')}>
+          {children}
+        </div>
+      </main>
       <nav className="mobile-nav" aria-label="Разделы">
         <NavLink to="/" end>
           <Icon name="home" />

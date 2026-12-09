@@ -7,8 +7,8 @@ import { HoverText, useWords } from '../components/hover'
 import { Empty, Icon, Modal, useAsync, useToast } from '../components/ui'
 import { speak, lookup, isEnglish } from '../lib/dict'
 import { emptyWord, fromLookup, saveWordsChunked } from './Dictionary'
+import { PPT_RE, JUNK_RE, viewKind, KIND_LABEL, embedUrl, exportFilmsZip } from '../lib/materials'
 
-const PPT_RE = /\.(pptx?|ppsx?|pot|potx)$/i
 
 type UploadItem = { file: File; dirs: string[] }
 
@@ -47,6 +47,7 @@ export function FilmsPage() {
   const [over, setOver] = useState(false)
   const fileInp = useRef<HTMLInputElement>(null)
   const dirInp = useRef<HTMLInputElement>(null)
+  const [linkOpen, setLinkOpen] = useState(false)
 
   const fl = folders.data?.folders || []
   const all = films.data?.films || []
@@ -63,8 +64,10 @@ export function FilmsPage() {
   }, [all, fl, sel, q])
 
   const upload = async (items: UploadItem[]) => {
-    const ppts = items.filter((i) => PPT_RE.test(i.file.name) && !i.file.name.startsWith('~$'))
-    if (!ppts.length) return toast('Не нашёл файлов PowerPoint (.ppt, .pptx)', true)
+    const ppts = items.filter((i) => !JUNK_RE.test(i.file.name))
+    if (!ppts.length) return toast('Не нашёл файлов для загрузки', true)
+    const big = ppts.filter((i) => i.file.size > 90 * 1024 * 1024)
+    if (big.length) toast(`Пропущу файлы больше 90 МБ: ${big.map((b) => b.file.name).join(', ')}`, true)
     const base = sel && sel > 0 ? sel : null
     const cache = new Map<string, number | null>()
     const folderFor = async (dirs: string[]): Promise<number | null> => {
@@ -86,16 +89,20 @@ export function FilmsPage() {
       const { file, dirs } = ppts[i]
       setProgress(`Загружаю ${i + 1} из ${ppts.length}: ${file.name}`)
       try {
+        if (file.size > 90 * 1024 * 1024) continue
+        const isPpt = PPT_RE.test(file.name)
         let slides: string[] = []
-        try {
-          slides = await extractSlides(file)
-        } catch {
-          /* текст не прочитался — сохраним файл всё равно */
+        if (isPpt) {
+          try {
+            slides = await extractSlides(file)
+          } catch {
+            /* текст не прочитался — сохраним файл всё равно */
+          }
         }
         const folder_id = await folderFor(dirs)
         const form = new FormData()
         form.append('file', file)
-        form.append('meta', JSON.stringify({ title: file.name.replace(/\.[^.]+$/, ''), folder_id, slides, pair_offset: 2 }))
+        form.append('meta', JSON.stringify({ title: file.name.replace(/\.[^.]+$/, ''), folder_id, slides, pair_offset: 2, kind: isPpt ? 'ppt' : 'file' }))
         await api('/films', { form })
         ok++
       } catch (e: any) {
@@ -107,6 +114,16 @@ export function FilmsPage() {
     films.reload()
     toast(`Загружено ${plural(ok, 'файл', 'файла', 'файлов')}` + (failed.length ? `, не удалось: ${failed.length}` : ''), failed.length > 0)
     if (failed.length) console.warn(failed)
+  }
+
+  const exportZip = async () => {
+    try {
+      await exportFilmsZip(list, fl, setProgress, sel && sel > 0 ? folderPathName(fl, sel) : 'Фильмы')
+      toast('Архив скачан')
+    } catch (e: any) {
+      setProgress('')
+      toast(e.message, true)
+    }
   }
 
   const move = async (id: number, folder: number | null) => {
@@ -121,13 +138,19 @@ export function FilmsPage() {
         <h1>Фильмы</h1>
         <span className="muted">{sel && sel > 0 ? folderPathName(fl, sel) : ''}</span>
         <span className="grow" />
+        <button className="btn" onClick={() => exportZip()} disabled={!!progress || !list.length}>
+          <Icon name="download" /> Экспорт в ZIP
+        </button>
+        <button className="btn" onClick={() => setLinkOpen(true)} disabled={!!progress}>
+          <Icon name="link" /> Ссылка
+        </button>
         <button className="btn" onClick={() => fileInp.current?.click()} disabled={!!progress}>
           <Icon name="upload" /> Файлы
         </button>
         <button className="btn primary" onClick={() => dirInp.current?.click()} disabled={!!progress}>
           <Icon name="folderPlus" /> Загрузить папку
         </button>
-        <input ref={fileInp} type="file" multiple accept=".ppt,.pptx,.pps,.ppsx" hidden onChange={(e) => (upload(Array.from(e.target.files || []).map((file) => ({ file, dirs: [] }))), (e.target.value = ''))} />
+        <input ref={fileInp} type="file" multiple hidden onChange={(e) => (upload(Array.from(e.target.files || []).map((file) => ({ file, dirs: [] }))), (e.target.value = ''))} />
         <input
           ref={dirInp}
           type="file"
@@ -142,6 +165,7 @@ export function FilmsPage() {
           }}
         />
       </div>
+      {linkOpen && <AddLink folder={sel && sel > 0 ? sel : null} onClose={() => setLinkOpen(false)} onDone={() => (setLinkOpen(false), films.reload())} />}
       <div className="two-col">
         <FolderTree
           kind="films"
@@ -170,26 +194,26 @@ export function FilmsPage() {
               <b>{progress}</b>
             ) : (
               <>
-                Перетащите сюда папку с презентациями: вложенные папки сохранятся.{' '}
+                Перетащите сюда файлы или целую папку: презентации, PDF, документы, аудио и видео. Вложенные папки сохранятся.{' '}
                 {sel && sel > 0 ? <>Загрузится в «{folderPathName(fl, sel)}».</> : null}
               </>
             )}
           </div>
-          {all.length > 8 && <input className="input sm" style={{ width: '100%', marginBottom: 10 }} placeholder="Найти презентацию…" value={q} onChange={(e) => setQ(e.target.value)} />}
+          {all.length > 8 && <input className="input sm" style={{ width: '100%', marginBottom: 10 }} placeholder="Найти материал…" value={q} onChange={(e) => setQ(e.target.value)} />}
           <div className="panel">
             {films.loading ? (
               <div className="empty">Загрузка…</div>
             ) : list.length === 0 ? (
-              <Empty title={all.length ? 'В этой папке пусто' : 'Презентаций пока нет'} text="Загрузите папку с PowerPoint-файлами по фильму. Слайды можно будет листать и учить парами: русский, а через слайд английский." />
+              <Empty title={all.length ? 'В этой папке пусто' : 'Материалов пока нет'} text="Загрузите папку по фильму: презентации можно будет листать и учить парами, PDF и документы открываются прямо на сайте, аудио проигрывается. Ссылки на Google Docs добавляются кнопкой «Ссылка»." />
             ) : (
               <div className="doc-list">
                 {list.map((f) => (
                   <Link key={f.id} to={'/films/' + f.id} className="doc-item" draggable onDragStart={(e) => e.dataTransfer.setData('text/item', String(f.id))}>
-                    <span className="doc-badge film">PPT</span>
+                    <span className={'doc-badge film k-' + viewKind(f)}>{KIND_LABEL[viewKind(f)]}</span>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <h4>{f.title}</h4>
                       <div className="row small muted" style={{ gap: 10 }}>
-                        <span>{plural(f.slide_count, 'слайд', 'слайда', 'слайдов')}</span>
+                        <span>{f.kind === 'ppt' ? plural(f.slide_count, 'слайд', 'слайда', 'слайдов') : f.kind === 'link' ? new URL(f.url).hostname.replace(/^www\./, '') : f.size ? fmtSize(f.size) : f.file_name}</span>
                         {f.folder_id && sel === null && <span>{folderPathName(fl, f.folder_id)}</span>}
                         <span>{fmtDate(f.created_at)}</span>
                       </div>
@@ -262,7 +286,7 @@ export function FilmViewPage() {
     setData({ film: { ...film, ...p } })
   }
   const del = async () => {
-    if (!confirm(`Удалить «${film.title}» вместе с файлом?`)) return
+    if (!confirm(`Удалить «${film.title}»${film.file_id ? ' вместе с файлом' : ''}?`)) return
     await api('/films/' + film.id, { method: 'DELETE' })
     nav('/films' + (film.folder_id ? '?folder=' + film.folder_id : ''))
   }
@@ -310,16 +334,16 @@ export function FilmViewPage() {
     <div className="page">
       <div className="row" style={{ marginBottom: 6 }}>
         <Link to={film.folder_id ? '/films?folder=' + film.folder_id : '/films'} className="btn ghost sm">
-          <Icon name="left" /> {film.folder_id ? folderPathName(fl, film.folder_id) : 'Все презентации'}
+          <Icon name="left" /> {film.folder_id ? folderPathName(fl, film.folder_id) : 'Все материалы'}
         </Link>
       </div>
       <div className="page-head">
         <h1>{film.title}</h1>
-        <span className="muted">{plural(slides.length, 'слайд', 'слайда', 'слайдов')}</span>
+        <span className="muted">{film.kind === 'ppt' || !film.kind ? plural(slides.length, 'слайд', 'слайда', 'слайдов') : KIND_LABEL[viewKind(film)]}</span>
         <span className="grow" />
         {film.file_id && (
           <a className="btn" href={'/api/files/' + film.file_id}>
-            <Icon name="download" /> Оригинал
+            <Icon name="download" /> {film.kind && film.kind !== 'ppt' ? 'Скачать' : 'Оригинал'}
           </a>
         )}
         <button className="btn" onClick={() => setEditOpen(true)}>
@@ -330,7 +354,9 @@ export function FilmViewPage() {
         </button>
       </div>
 
-      {slides.length === 0 ? (
+      {film.kind && film.kind !== 'ppt' ? (
+        <MaterialViewer film={film} />
+      ) : slides.length === 0 ? (
         <div className="panel">
           <Empty title="Текст слайдов не прочитался" text="Возможно, слайды сделаны картинками. Скачайте оригинал, чтобы открыть его в PowerPoint." />
         </div>
@@ -536,5 +562,104 @@ function FilmSettings({ film, folders, onClose, onSave }: { film: Film; folders:
         </label>
       </div>
     </Modal>
+  )
+}
+
+function fmtSize(n: number) {
+  return n > 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' МБ' : Math.max(1, Math.round(n / 1024)) + ' КБ'
+}
+
+function AddLink({ folder, onClose, onDone }: { folder: number | null; onClose: () => void; onDone: () => void }) {
+  const [url, setUrl] = useState('')
+  const [title, setTitle] = useState('')
+  const [err, setErr] = useState('')
+  const toast = useToast()
+  const save = async () => {
+    setErr('')
+    let u = url.trim()
+    if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u
+    u = u.replace(/^http:\/\//i, 'https://')
+    try {
+      new URL(u)
+    } catch {
+      return setErr('Это не похоже на ссылку. Скопируйте адрес из браузера целиком.')
+    }
+    const form = new FormData()
+    form.append('meta', JSON.stringify({ title: title.trim() || new URL(u).hostname, folder_id: folder, kind: 'link', url: u }))
+    try {
+      await api('/films', { form })
+      toast('Ссылка добавлена')
+      onDone()
+    } catch (e: any) {
+      setErr(e.message)
+    }
+  }
+  return (
+    <Modal
+      title="Добавить ссылку"
+      onClose={onClose}
+      footer={
+        <>
+          <button className="btn" onClick={onClose}>
+            Отмена
+          </button>
+          <button className="btn primary" onClick={save} disabled={!url.trim()}>
+            Добавить ссылку
+          </button>
+        </>
+      }
+    >
+      <div className="stack">
+        <label className="field">
+          Адрес
+          <input className="input" autoFocus value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://docs.google.com/document/d/…" />
+        </label>
+        <label className="field">
+          Название
+          <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Например, Сценарий: 1 серия" />
+        </label>
+        <p className="muted small">Google Docs, Таблицы, Презентации, файлы с Google Диска и YouTube откроются прямо на сайте. Чтобы документ показался, в Google включите доступ «Все, у кого есть ссылка».</p>
+        {err && <div className="err">{err}</div>}
+      </div>
+    </Modal>
+  )
+}
+
+/** Просмотр не-презентаций: PDF, аудио, видео, фото, текст, ссылки */
+export function MaterialViewer({ film }: { film: Film }) {
+  const k = viewKind(film)
+  const src = film.file_id ? `/api/files/${film.file_id}?inline=1` : ''
+  const [text, setText] = useState<string | null>(null)
+  useEffect(() => {
+    if (k === 'text' && src) fetch(src).then((r) => r.text()).then(setText).catch(() => setText(''))
+  }, [k, src])
+  if (k === 'link') {
+    const e = embedUrl(film.url)
+    return (
+      <div className="viewer">
+        {e ? <iframe className="viewer-frame" src={e} title={film.title} allow="autoplay; fullscreen" referrerPolicy="no-referrer" /> : <Empty title="Эта ссылка открывается в новой вкладке" text="Встроенный просмотр работает для Google Docs, Таблиц, Презентаций, Google Диска и YouTube." />}
+        <a className="btn primary" href={film.url} target="_blank" rel="noopener noreferrer">
+          <Icon name="external" /> Открыть в новой вкладке
+        </a>
+      </div>
+    )
+  }
+  return (
+    <div className="viewer">
+      {k === 'pdf' && <iframe className="viewer-frame" src={src} title={film.title} />}
+      {k === 'audio' && (
+        <div className="audio-card">
+          <div className="audio-orb" aria-hidden="true">
+            <Icon name="mic" />
+          </div>
+          <div className="audio-title">{film.title}</div>
+          <audio controls preload="metadata" src={src} style={{ width: '100%' }} />
+        </div>
+      )}
+      {k === 'video' && <video className="viewer-media" controls preload="metadata" src={src} playsInline />}
+      {k === 'image' && <img className="viewer-media" src={src} alt={film.title} />}
+      {k === 'text' && <pre className="viewer-text">{text ?? 'Загрузка…'}</pre>}
+      {(k === 'doc' || k === 'other') && <Empty title="Этот файл открывается на устройстве" text="Скачайте его кнопкой «Скачать» вверху: Word, Excel и другие документы откроются в своих программах." />}
+    </div>
   )
 }

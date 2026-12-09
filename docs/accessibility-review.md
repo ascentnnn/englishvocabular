@@ -46,3 +46,17 @@
 | Кольцо фокуса #2563ff на фоне | 4.4 | ✅ (нужно 3:1) |
 - Свечение — декоративный псевдоэлемент, не перекрывает текст (текст выше по слою) и не мешает нажатиям.
 - Нижнее меню на телефоне: зоны нажатия 48px.
+
+## v5 audit (2026-12-09): themes, accents, set statistics, dock, materials viewer
+**Standard:** WCAG 2.1 AA
+
+| # | Finding | WCAG | Severity | Fix |
+|---|---|---|---|---|
+| 1 | PDF badge (#e5484d) and image badge (#12a150) with 10px white text measured 3.9:1 and 3.4:1 | 1.4.3 | 🟡 Major | Darkened to #c62f35 and #0b7a3b (both ≥ 4.5:1). |
+| 2 | Recommendation title inherited the dark ink colour on the dark card, so it was invisible | 1.4.3 | 🔴 Critical | Set to #fff explicitly (found in screenshots). |
+| 3 | On narrow screens the activity bars collapsed to zero width | 1.3.1 | 🟢 Minor | Stretched the grid children. On mobile, "what to do now" now comes first. |
+| 4 | The progress ring is an SVG | 1.1.1 | ✅ | `role="img"` + `aria-label="Выучено N%"`. The bars carry per-day text in `title`. |
+| 5 | Accent colours used on white button text: blue 4.9, green 5.4, orange 5.0, violet 5.8, pink 4.9 | 1.4.3 | ✅ | All pass 4.5:1. |
+| 6 | Dock and "Ещё" menu | 2.1.1 | ✅ | Real buttons; Esc closes the menu and then clears the selection. |
+| 7 | Audio and video use native controls; nothing autoplays | 1.4.2 | ✅ | — |
+| 8 | Motion | 2.3.3 | ✅ | All new animations (ring, bars, glow) are disabled under `prefers-reduced-motion`. |

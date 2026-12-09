@@ -1,3 +1,4 @@
+import { defaultVoice } from './prefs'
 // Автоматическое заполнение слова из бесплатных источников:
 //  • Free Dictionary API (dictionaryapi.dev) — транскрипция, аудио, часть речи, определения
 //  • MyMemory — перевод на русский
@@ -258,7 +259,8 @@ function playUrl(url: string, onFail: () => void, token: number) {
   a.play().catch((e) => { if (e?.name !== 'AbortError') fail() })
 }
 
-export function speak(text: string, url?: string, accent: 'uk' | 'us' = 'uk') {
+export function speak(text: string, url?: string, accentArg?: 'uk' | 'us') {
+  const accent = accentArg || defaultVoice()
   const t = (text || '').trim()
   if (!t) return
   stopAll()
@@ -304,4 +306,9 @@ export function oxfordUrl(w: string) {
 }
 export function cambridgeUrl(w: string) {
   return 'https://dictionary.cambridge.org/dictionary/english-russian/' + encodeURIComponent(w.trim().toLowerCase().replace(/\s+/g, '-'))
+}
+
+/** Запись в выбранном в настройках варианте (британский или американский), если она есть */
+export function prefAudio(w: { audio_uk?: string; audio_us?: string }) {
+  return defaultVoice() === 'us' ? w.audio_us || w.audio_uk : w.audio_uk || w.audio_us
 }

@@ -1,16 +1,22 @@
 import { useState } from 'react'
 import { api } from '../lib/api'
+import { PasswordInput } from '../components/ui'
 
 function Art() {
   return (
-    <figure className="auth-art">
-      <img src="/img/westminster.jpg" alt="Башня Биг-Бен за осенними деревьями" width={500} height={334} />
-      <span className="hero-tag">Лондон, Вестминстер</span>
-      <figcaption className="hero-text">
+    <section className="auth-art" aria-hidden="true">
+      <div className="auth-words">
+        <span>remember</span>
+        <span>look forward to</span>
+        <span>hang up on</span>
+        <span>abandon</span>
+        <span>all-nighter</span>
+      </div>
+      <div className="hero-text">
         Английский всей семьёй.
         <span>Слова, карточки и фильмы в одном месте.</span>
-      </figcaption>
-    </figure>
+      </div>
+    </section>
   )
 }
 
@@ -88,12 +94,12 @@ export function LoginPage({ onDone }: { onDone: () => void }) {
           </label>
           <label className="field">
             Пароль
-            <input className="input" type="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} value={password} onChange={(e) => setPassword(e.target.value)} />
+            <PasswordInput autoComplete={mode === 'login' ? 'current-password' : 'new-password'} value={password} onChange={(e) => setPassword(e.target.value)} />
           </label>
           {mode === 'register' && (
             <label className="field">
               Пароль ещё раз
-              <input className="input" type="password" autoComplete="new-password" value={password2} onChange={(e) => setPassword2(e.target.value)} />
+              <PasswordInput autoComplete="new-password" value={password2} onChange={(e) => setPassword2(e.target.value)} />
             </label>
           )}
           {mode === 'login' && (
@@ -152,7 +158,7 @@ export function SetupPage({ onDone }: { onDone: () => void }) {
           </label>
           <label className="field">
             Пароль
-            <input className="input" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <PasswordInput autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
           </label>
           {err && <div className="err">{err}</div>}
           <button className="btn primary" style={{ minHeight: 48 }} disabled={!login || !password}>

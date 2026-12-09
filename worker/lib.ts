@@ -130,13 +130,13 @@ export function insertStatements(db: D1Database, table: string, cols: string[], 
 
 /** Таблицы, которые попадают в резервную копию (кроме содержимого файлов) */
 export const BACKUP_TABLES: Record<string, string[]> = {
-  users: ['id', 'login', 'name', 'pass_hash', 'pass_salt', 'pass_enc', 'is_admin', 'created_at', 'last_login'],
+  users: ['id', 'login', 'name', 'pass_hash', 'pass_salt', 'pass_enc', 'is_admin', 'approved', 'created_at', 'last_login'],
   words: ['id', 'user_id', 'word', 'translation', 'transcription_uk', 'transcription_us', 'audio_uk', 'audio_us', 'pos', 'level', 'definition', 'example', 'tags', 'notes', 'status', 'starred', 'search', 'created_at', 'updated_at'],
   sets: ['id', 'user_id', 'title', 'description', 'search', 'created_at', 'updated_at'],
   cards: ['id', 'set_id', 'user_id', 'term', 'definition', 'word_id', 'position', 'starred', 'progress'],
   folders: ['id', 'user_id', 'kind', 'parent_id', 'name', 'position', 'created_at'],
   rules: ['id', 'user_id', 'folder_id', 'title', 'content_html', 'tags', 'search', 'created_at', 'updated_at'],
-  films: ['id', 'user_id', 'folder_id', 'title', 'file_id', 'file_name', 'slides', 'pair_offset', 'search', 'created_at', 'updated_at'],
+  films: ['id', 'user_id', 'folder_id', 'title', 'file_id', 'file_name', 'slides', 'pair_offset', 'kind', 'url', 'search', 'created_at', 'updated_at'],
   files: ['id', 'user_id', 'name', 'mime', 'size', 'storage', 'chunks', 'gh_backed', 'created_at'],
   settings: ['key', 'value'],
 }
