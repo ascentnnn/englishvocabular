@@ -136,13 +136,22 @@ app.get('/backup/file/:id', async (c) => {
 app.use('*', async (c, next) => {
   const t = getCookie(c, SESSION_COOKIE)
   if (!t) return bad(c as C, 'Нужно войти', 401)
+  const th = await sha256(t)
   const u = await c.env.DB.prepare(
-    'SELECT u.id, u.login, u.name, u.is_admin FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ? AND u.approved = 1',
+    'SELECT u.id, u.login, u.name, u.is_admin, s.expires_at AS exp FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ? AND u.approved = 1',
   )
-    .bind(await sha256(t), now())
-    .first<User>()
+    .bind(th, now())
+    .first<User & { exp: number }>()
   if (!u) return bad(c as C, 'Нужно войти', 401)
-  c.set('user', u)
+  // Скользящий вход: пока человек пользуется сайтом, «Запомнить меня» продлевается ещё на 60 дней
+  // (не чаще раза в сутки). Короткие входы без галочки (до 12 часов) не трогаем.
+  const left = u.exp - now()
+  if (left > 864e5 && left < SESSION_DAYS * 864e5 - 864e5) {
+    await c.env.DB.prepare('UPDATE sessions SET expires_at = ? WHERE token_hash = ?').bind(now() + SESSION_DAYS * 864e5, th).run()
+    setCookie(c, SESSION_COOKIE, t, { httpOnly: true, secure: new URL(c.req.url).protocol === 'https:', sameSite: 'Lax', path: '/', maxAge: SESSION_DAYS * 86400 })
+  }
+  const { exp: _exp, ...user } = u
+  c.set('user', user)
   await next()
 })
 
