@@ -1,0 +1,7329 @@
+{
+ "format": "slovarik-import",
+ "version": 1,
+ "title": "Старый словарь из Google Docs (Слова 2, 2-1, 2-2, 2-3)",
+ "words": [
+  {
+   "word": "hyacinth",
+   "translation": "гиацинт (цветок)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "benefits",
+   "translation": "преимущества, польза",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "weed",
+   "translation": "сорняк",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "spread",
+   "translation": "распространяться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "southernmost",
+   "translation": "самый южный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "obstruct",
+   "translation": "препятствовать, загораживать",
+   "notes": "obstructing major dams and rivers — перекрывая крупные дамбы и реки",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "glossy",
+   "translation": "блестящий, глянцевый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "leaf",
+   "translation": "лист",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "delicate",
+   "translation": "изящный, нежный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "pond",
+   "translation": "пруд",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "via",
+   "translation": "через (= through)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "downstream",
+   "translation": "вниз по течению",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "make way",
+   "translation": "продвигаться, пробираться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "predator",
+   "translation": "хищник",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "conditions",
+   "translation": "условия; состояние",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "route",
+   "translation": "маршрут, путь",
+   "notes": "Произношение: «рут»",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "provide",
+   "translation": "обеспечивать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "habitat",
+   "translation": "среда обитания",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "carry",
+   "translation": "нести",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "disease-carrying",
+   "translation": "переносящий болезни",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "smoke meat / fish",
+   "translation": "коптить мясо / рыбу",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "income",
+   "translation": "доход",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "decline",
+   "translation": "снижение, спад; сокращаться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "as",
+   "translation": "так как, потому что (= because); в качестве",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "that once",
+   "translation": "который когда-то; однажды",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "shore",
+   "translation": "берег (моря, океана или озера)",
+   "notes": "У реки другое слово — bank.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "by the hundreds",
+   "translation": "сотнями",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "struggle",
+   "translation": "стараться изо всех сил, бороться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "headache",
+   "translation": "головная боль",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "toothache",
+   "translation": "зубная боль",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "heartbreak",
+   "translation": "душевная боль",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "in order to",
+   "translation": "для того чтобы",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "gather",
+   "translation": "собирать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "firewood",
+   "translation": "дрова",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "thick",
+   "translation": "густой (туман, дым); толстый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "coal",
+   "translation": "уголь",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "rural area",
+   "translation": "сельская местность",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "survey",
+   "translation": "опрос, наблюдение, исследование",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "solid fuels",
+   "translation": "твёрдое топливо",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "estimate",
+   "translation": "приблизительная оценка; оценивать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "heat",
+   "translation": "жара; тепло",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "source",
+   "translation": "источник",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "heating sources",
+   "translation": "источники отопления",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "common sight",
+   "translation": "обычное, типичное зрелище",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bury",
+   "translation": "закапывать, хоронить; скрывать что-то",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "decaying",
+   "translation": "разлагающийся, гниющий",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "renewable",
+   "translation": "возобновляемый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "mine",
+   "translation": "шахта; мина",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "devastating",
+   "translation": "разрушительный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "ratio",
+   "translation": "соотношение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "it turns out",
+   "translation": "оказывается",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "gold mine",
+   "translation": "золотая жила, кладезь чего-то",
+   "notes": "Переносное значение.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "foliage",
+   "translation": "листва",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "contain",
+   "translation": "содержать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "carbon",
+   "translation": "углерод",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "nitrogen",
+   "translation": "азот",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "captivate imagination",
+   "translation": "пленять чьё-то воображение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "across the world",
+   "translation": "по всему миру",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "all over the world",
+   "translation": "по всему миру",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "as early as",
+   "translation": "ещё в, уже в («аж»)",
+   "notes": "Начиная аж с 1980-х — as early as the 1980s.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "as late as",
+   "translation": "лишь, только ещё в",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "cater for",
+   "translation": "обеспечивать, обслуживать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "predict",
+   "translation": "предсказывать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "just about",
+   "translation": "около, почти",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "yield",
+   "translation": "урожай, выход, то, что производится; приносить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "manure / dung",
+   "translation": "навоз",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "peer",
+   "translation": "сверстник, ровесник",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "menace",
+   "translation": "угроза",
+   "notes": "/ˈmɛnɪs/",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "digest",
+   "translation": "переваривать (и пищу, и информацию)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "over the next 20 days",
+   "translation": "в течение следующих 20 дней",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fermentation",
+   "translation": "брожение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "break down",
+   "translation": "разлагаться, расщепляться; разбивать на части",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "give off",
+   "translation": "выделять, издавать (запах, газ)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "pipe",
+   "translation": "труба",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "use",
+   "translation": "использовать (глагол — «юз»); использование (существительное — «юс»)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "domestic",
+   "translation": "домашний",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "stove",
+   "translation": "плита, печка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "household",
+   "translation": "бытовой; домохозяйство",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "purifying",
+   "translation": "очистка, фильтрация",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "whether",
+   "translation": "ли",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "relief",
+   "translation": "облегчение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "enterprise",
+   "translation": "предприятие",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fellow",
+   "translation": "парень, приятель; коллега",
+   "notes": "Немного устаревшее слово.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "respiratory diseases",
+   "translation": "болезни органов дыхания",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "vulnerable",
+   "translation": "уязвимый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "executive",
+   "translation": "руководитель; исполнительный",
+   "notes": "Произношение: «экзэкьютив».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "unless",
+   "translation": "если не",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "address",
+   "translation": "заниматься (проблемой); адрес",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "given",
+   "translation": "при условии, учитывая",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "environmental",
+   "translation": "экологический, относящийся к окружающей среде",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "beyond",
+   "translation": "за пределами",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "capture",
+   "translation": "захватывать, улавливать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "drawback",
+   "translation": "недостаток",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "species",
+   "translation": "вид (животных или растений)",
+   "notes": "Произношение: «спи́шиз». Одинаково в ед. и мн. числе.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "roam",
+   "translation": "бродить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "vast",
+   "translation": "огромный, обширный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "huge",
+   "translation": "огромный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "herd",
+   "translation": "стадо",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "many millions strong",
+   "translation": "численностью во много миллионов",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "regrettably",
+   "translation": "к сожалению",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "regret",
+   "translation": "сожалеть; сожаление",
+   "notes": "regretfully — с сожалением",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "spectacular",
+   "translation": "зрелищный, впечатляющий",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "sight",
+   "translation": "зрелище, вид",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "thing of the past",
+   "translation": "пережиток прошлого",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "native to",
+   "translation": "родом из, обитающий только в",
+   "notes": "native to Central Asia — обитающий в Центральной Азии",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "confine",
+   "translation": "ограничивать (в т. ч. в переносном смысле)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "largely",
+   "translation": "в основном",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "is home to",
+   "translation": "является домом для, местом обитания",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "account for",
+   "translation": "объяснять; составлять (долю)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "remote",
+   "translation": "отдалённый, удалённый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "steppe",
+   "translation": "степь",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bulbous nose",
+   "translation": "нос картошкой",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "temperature swings",
+   "translation": "перепады температуры",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "swell",
+   "translation": "опухать, набухать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "serve a purpose",
+   "translation": "служить какой-то цели",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "filter out",
+   "translation": "отфильтровывать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "include",
+   "translation": "включать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "coat",
+   "translation": "шерсть (животного); пальто",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fur",
+   "translation": "мех; шерсть",
+   "notes": "Произношение: /fɜː/. Буквосочетания -ur, -ir, -er читаются одинаково, как в слове fur.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fir",
+   "translation": "ель, пихта",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "shed",
+   "translation": "сбрасывать (шерсть, листья); проливать (кровь, слёзы)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "despite / in spite of",
+   "translation": "вопреки, несмотря на",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "superb",
+   "translation": "великолепный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "harsh conditions",
+   "translation": "суровые условия",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "threat",
+   "translation": "угроза",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "pose a threat",
+   "translation": "представлять угрозу",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "driven to extinction",
+   "translation": "доведённый до вымирания, истреблённый",
+   "notes": "/ˈdrɪv.ən tə ɪkˈstɪŋk.ʃən/",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "ensure",
+   "translation": "обеспечивать, гарантировать",
+   "notes": "Произношение: «эншу́э»",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "steady",
+   "translation": "стабильный, устойчивый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "throughout",
+   "translation": "на протяжении, повсюду",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "respite",
+   "translation": "передышка, отдых",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "break-up",
+   "translation": "распад",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "mammal",
+   "translation": "млекопитающее",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "dramatic",
+   "translation": "резкий (резкий спад и т. д.); драматичный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "decade",
+   "translation": "десятилетие",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "due to",
+   "translation": "из-за, по причине (= because of)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "poaching",
+   "translation": "браконьерство",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "industrial scale",
+   "translation": "промышленный масштаб",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "large-scale",
+   "translation": "крупномасштабный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "horn",
+   "translation": "рог",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "medicine practitioners",
+   "translation": "народные целители",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "highly prized",
+   "translation": "высоко ценимый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "relieve",
+   "translation": "облегчать, ослаблять",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "threaten",
+   "translation": "угрожать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "courage",
+   "translation": "храбрость, мужество",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "encourage",
+   "translation": "поощрять, ободрять",
+   "notes": "Приставка en- = «ввести в состояние»: courage → encourage.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "poaching reached epidemic levels",
+   "translation": "браконьерство достигло масштабов эпидемии",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "misguided conservationists",
+   "translation": "сбитые с толку защитники природы",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "tried to relieve the pressure",
+   "translation": "попытались ослабить давление",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "threatened African rhinos",
+   "translation": "находящиеся под угрозой исчезновения африканские носороги",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "wipe out",
+   "translation": "истреблять, уничтожать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "lead",
+   "translation": "вести; руководить",
+   "notes": "Формы: lead – led – led.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "from which",
+   "translation": "из которого, от чего",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "another",
+   "translation": "другой, ещё один",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "settlement",
+   "translation": "поселение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fence",
+   "translation": "забор",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "transboundary",
+   "translation": "трансграничный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "outbreak",
+   "translation": "вспышка (болезни)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "haemorrhagic septicaemia",
+   "translation": "пастереллёз (геморрагическая септицемия)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "livestock",
+   "translation": "домашний скот",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "spill over",
+   "translation": "перекинуться, распространиться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "so-called",
+   "translation": "так называемый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "positive",
+   "translation": "положительный; положительная степень (прилагательного)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "comparative",
+   "translation": "сравнительная степень",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "superlative",
+   "translation": "превосходная степень",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "further threat",
+   "translation": "дальнейшая угроза",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "although",
+   "translation": "хотя",
+   "notes": "Больше для письменной, литературной речи.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "though",
+   "translation": "хотя",
+   "notes": "Разговорный вариант.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "cope with",
+   "translation": "справляться с",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "extreme",
+   "translation": "крайность; крайний",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "temperature extremes",
+   "translation": "экстремальные температуры",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fluctuation",
+   "translation": "колебание",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "increasingly",
+   "translation": "всё больше и больше",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "arid",
+   "translation": "засушливый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "vanish",
+   "translation": "исчезать (внезапно и необъяснимо)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "effort",
+   "translation": "усилие, старание",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "spear",
+   "translation": "копьё",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "spearhead",
+   "translation": "возглавлять",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "diversity",
+   "translation": "разнообразие",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "partnership",
+   "translation": "партнёрство, совместно с",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "forestry",
+   "translation": "лесное хозяйство",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "wildlife",
+   "translation": "дикая природа",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "semi-desert",
+   "translation": "полупустыня",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "semi-dry",
+   "translation": "полусухой",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "hemisphere",
+   "translation": "полушарие",
+   "notes": "В конспекте было записано semi-sphere.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "the endangered list",
+   "translation": "Красная книга, список исчезающих видов",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "millennium",
+   "translation": "тысячелетие",
+   "notes": "Мн. число — millennia.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "crush",
+   "translation": "раздавить, расплющить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "thanks to",
+   "translation": "благодаря",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "intervention",
+   "translation": "вмешательство",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "ongoing",
+   "translation": "продолжающийся",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "relatively",
+   "translation": "относительно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "uplifting",
+   "translation": "воодушевляющий, вдохновляющий",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "plateau",
+   "translation": "плато",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "calf",
+   "translation": "телёнок",
+   "notes": "Мн. число — calves.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "census",
+   "translation": "перепись",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "as a whole",
+   "translation": "в целом",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "according to",
+   "translation": "согласно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "aerial",
+   "translation": "воздушный, с воздуха",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "exceed",
+   "translation": "превышать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "rely",
+   "translation": "полагаться на",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fizzy",
+   "translation": "газированный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "danger",
+   "translation": "опасность",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "endanger",
+   "translation": "подвергать опасности",
+   "notes": "Приставка en- = «ввести в состояние»: danger → endanger, endangered species — исчезающие виды.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "recognise",
+   "translation": "узнавать; признавать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "accolade",
+   "translation": "признание, награда",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "reserve",
+   "translation": "сохранять; запас; заповедник",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bacterium",
+   "translation": "бактерия",
+   "notes": "Мн. число — bacteria (латинское окончание).",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "choke",
+   "translation": "душить; задыхаться",
+   "notes": "Из списка «активатор».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bizarre",
+   "translation": "странный, причудливый",
+   "notes": "Из списка «активатор».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "purpose",
+   "translation": "цель",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "enormous",
+   "translation": "огромный",
+   "notes": "Из списка «активатор».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "floating",
+   "translation": "плавающий, плавучий",
+   "notes": "Из списка «активатор».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "ache",
+   "translation": "боль (ноющая); болеть",
+   "notes": "Из списка «активатор».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "remember",
+   "translation": "помнить, вспоминать",
+   "notes": "Из списка «активатор».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "charcoal",
+   "translation": "древесный уголь",
+   "notes": "Из списка «активатор».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "and all",
+   "translation": "и всё такое",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "family doesn't count",
+   "translation": "семья не считается",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "mustard",
+   "translation": "горчица",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "cocktail frank",
+   "translation": "маленькие сосиски",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "terrific",
+   "translation": "превосходно, замечательно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "jerk",
+   "translation": "болван, придурок",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "you're the one",
+   "translation": "именно ты, это ведь ты",
+   "notes": "Эмфатическая конструкция: «это ведь ТЫ сделал».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "come up with",
+   "translation": "придумать, найти (идею)",
+   "notes": "В конспекте: came up.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bring up",
+   "translation": "поднимать (тему, вопрос)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "stick up for",
+   "translation": "заступаться за кого-то",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "pal",
+   "translation": "приятель",
+   "notes": "Американское.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "settle in",
+   "translation": "устроиться, обжиться",
+   "notes": "I'm already settled in here — я уже здесь устроился.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "armrest",
+   "translation": "подлокотник",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "wet your Jockeys",
+   "translation": "обмочить штаны",
+   "notes": "Сленг.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "gotta",
+   "translation": "нужно, придётся (= have got to / have to)",
+   "notes": "Разговорное: you gotta = you have to.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "get a load of",
+   "translation": "позырить, глянь-ка на",
+   "notes": "Жаргонное.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "important plot points",
+   "translation": "важные сюжетные моменты",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "keep doing",
+   "translation": "продолжать делать; постоянно, всё время делать",
+   "notes": "She just keeps… — она всё продолжает… Keep + герундий — повтор/продолжение. Kept stealing — у меня постоянно воровали (газету).",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "flight attendant",
+   "translation": "бортпроводник, стюардесса",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "attend",
+   "translation": "посещать (мероприятие, занятия)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "one more time",
+   "translation": "ещё раз; в последний раз говорю",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "throw away",
+   "translation": "выбрасывать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "saying",
+   "translation": "высказывание, поговорка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "large",
+   "translation": "большой",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "across the road",
+   "translation": "через дорогу",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "valuable",
+   "translation": "ценный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "antique",
+   "translation": "старинный, антикварный; антиквариат",
+   "notes": "Произношение: «энти́к».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "Persian",
+   "translation": "персидский",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "furniture",
+   "translation": "мебель",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "inch",
+   "translation": "дюйм",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "find out",
+   "translation": "узнать, выяснить",
+   "notes": "Формы: find – found – found.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "make up",
+   "translation": "сочинять, выдумывать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "whisper",
+   "translation": "шептать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "be engaged",
+   "translation": "быть помолвленным",
+   "notes": "She was engaged — она была помолвлена.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fiancé",
+   "translation": "жених",
+   "notes": "Невеста — fiancée.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "witch",
+   "translation": "ведьма",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "cure",
+   "translation": "лечить, вылечить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "spot",
+   "translation": "пятно; прыщ",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "cellar",
+   "translation": "подвал, погреб",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "except",
+   "translation": "кроме",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "gossip",
+   "translation": "сплетня; сплетник",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bundle",
+   "translation": "связка, пачка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "nephew",
+   "translation": "племянник",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "inherit",
+   "translation": "унаследовать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "contents",
+   "translation": "содержимое",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "nod",
+   "translation": "кивать (головой)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "polite",
+   "translation": "вежливый",
+   "notes": "Произношение: «пола́йт».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "describe",
+   "translation": "описывать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "cave",
+   "translation": "пещера",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "coming and going",
+   "translation": "приходили и уходили",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "stuff",
+   "translation": "вещи, барахло",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "van",
+   "translation": "фургон",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "rubbish",
+   "translation": "хлам, мусор",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "refuse",
+   "translation": "отказываться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "roll",
+   "translation": "катить(ся), скатывать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "penknife",
+   "translation": "перочинный ножик",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "string",
+   "translation": "верёвка, бечёвка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "curious",
+   "translation": "любопытный; любопытно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "over",
+   "translation": "более, свыше",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "to be worth",
+   "translation": "стоить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "at least",
+   "translation": "по меньшей мере",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "by the time",
+   "translation": "к тому времени, как",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "already",
+   "translation": "уже",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "over the next few days",
+   "translation": "в течение следующих нескольких дней",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "art",
+   "translation": "искусство",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "county",
+   "translation": "графство",
+   "notes": "Произношение: «ка́унти».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "they say",
+   "translation": "говорят",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "my own",
+   "translation": "мой собственный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "both … and",
+   "translation": "и … и",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "offer",
+   "translation": "предлагать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "similar",
+   "translation": "похожий, такой же",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "withdrawn",
+   "translation": "замкнутый в себе (как будто психологическая проблема)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "aloof",
+   "translation": "отчуждённый, необщительный (с высоты своего положения)",
+   "notes": "В конспекте записано как allove.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "youngster",
+   "translation": "юноша, подросток",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "rattle",
+   "translation": "дребезжать, грохотать (как поезд: тудух-тудух)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "be facing",
+   "translation": "сидеть/стоять лицом к",
+   "notes": "She was facing the picture — сидела лицом к картине.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "on earth",
+   "translation": "чёрт возьми, же (what on earth…?)",
+   "notes": "Устойчивое выражение.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "explanation",
+   "translation": "объяснение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "calm",
+   "translation": "спокойный",
+   "notes": "Произношение: «ка́ам» (l не читается).",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "earthquake",
+   "translation": "землетрясение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "suggest",
+   "translation": "предлагать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "silly",
+   "translation": "глупый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "defensive",
+   "translation": "защитный; защищаясь",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "suppose",
+   "translation": "предполагать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "anxious",
+   "translation": "беспокойный, тревожный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "tough",
+   "translation": "крепкий, жёсткий, трудный",
+   "notes": "Переводится по-разному.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fit",
+   "translation": "здоровый, в форме",
+   "notes": "fitter — здоровее.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "persist",
+   "translation": "упорствовать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "wearily",
+   "translation": "устало",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "idle threats",
+   "translation": "пустые угрозы",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "habit",
+   "translation": "привычка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "violently",
+   "translation": "сильно, яростно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "straight",
+   "translation": "прямой; прямо",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "look",
+   "translation": "выглядеть (второе значение); смотреть",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "slip",
+   "translation": "скользить, соскальзывать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "to be about to do",
+   "translation": "вот-вот (что-то произойдёт); собираться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "this time",
+   "translation": "на этот раз",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "go pale",
+   "translation": "побледнеть",
+   "notes": "gone pale — побледнела.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "poke",
+   "translation": "тыкать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "go over to",
+   "translation": "подойти к",
+   "notes": "She went over to the picture — подошла к картине.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "straighten",
+   "translation": "выпрямить, поправить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "there",
+   "translation": "вот так; там",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "get on with",
+   "translation": "продолжать (дело); ладить с",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "creep",
+   "translation": "ползти, красться",
+   "notes": "Формы: creep – crept – crept.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bottom",
+   "translation": "дно, низ",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "annoying",
+   "translation": "раздражающий",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bits",
+   "translation": "обрывки, кусочки",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "frighten",
+   "translation": "пугать",
+   "notes": "frightened — испуганный.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "out of our wits",
+   "translation": "до смерти (напуганы), до безумия",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "apologize",
+   "translation": "извиняться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "get over it",
+   "translation": "забудь, переживи это",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "thread",
+   "translation": "нитка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "hang",
+   "translation": "висеть",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "so",
+   "translation": "значит, так; поэтому",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "what",
+   "translation": "какой; что",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "certainly",
+   "translation": "определённо, конечно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fool",
+   "translation": "дурак; дурачить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "wink",
+   "translation": "подмигивать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "to be in on",
+   "translation": "быть в курсе, быть в деле",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "sheet",
+   "translation": "простыня; лист",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "should",
+   "translation": "следует, должен (мягкое долженствование, когда нет необходимости)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "must",
+   "translation": "должен (закон, этическая норма); должно быть (вероятность)",
+   "notes": "must have visited — я, должно быть, посетил; must not — нельзя.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "eat up",
+   "translation": "доедать",
+   "notes": "Частица up даёт оттенок завершения действия.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "anyway",
+   "translation": "в любом случае",
+   "notes": "В конспекте записано как annoy.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "defend",
+   "translation": "защищать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "whole",
+   "translation": "весь, целый (замена all)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "dustbin",
+   "translation": "мусорное ведро",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "stain",
+   "translation": "пятно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "walk down the road",
+   "translation": "идти ПО дороге",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "post",
+   "translation": "почта",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "arrive",
+   "translation": "приезжать, прибывать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "board",
+   "translation": "комиссия, совет (директоров и т. п.)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "envelope",
+   "translation": "конверт",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "praise",
+   "translation": "похвала; хвалить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "private lessons",
+   "translation": "индивидуальные уроки",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "if you ask me",
+   "translation": "если хочешь знать моё мнение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "lawn",
+   "translation": "газон",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "pile",
+   "translation": "куча",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "molehill",
+   "translation": "кротовина",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "swear",
+   "translation": "клясться; ругаться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "mess",
+   "translation": "беспорядок (во всех смыслах — и в голове, и в квартире)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bit",
+   "translation": "кусочек",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "look away",
+   "translation": "отвести взгляд",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "look up",
+   "translation": "поднять взгляд",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "seat",
+   "translation": "усаживать (люди были усажены за столом)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "order",
+   "translation": "порядок; приказ",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "way",
+   "translation": "способ; путь",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "especially",
+   "translation": "особенно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "etc.",
+   "translation": "и так далее",
+   "notes": "Лат. et cetera, произношение «эт сэ́тэра».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "unnecessary",
+   "translation": "ненужный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "substance",
+   "translation": "вещество",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "ability",
+   "translation": "способность, возможность",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "responsible",
+   "translation": "ответственный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "not any",
+   "translation": "никакой, нисколько",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "admiration",
+   "translation": "восхищение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "approval",
+   "translation": "одобрение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "unpleasant",
+   "translation": "неприятный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "criticize",
+   "translation": "критиковать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "suddenly",
+   "translation": "внезапно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "unexpectedly",
+   "translation": "неожиданно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "nearly",
+   "translation": "почти",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "passage",
+   "translation": "проход",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "positioned",
+   "translation": "расположенный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "satisfied",
+   "translation": "удовлетворённый, довольный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "offensive",
+   "translation": "оскорбительный, обидный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "emphasize",
+   "translation": "подчёркивать, делать акцент",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "insulting",
+   "translation": "оскорбительный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "wing",
+   "translation": "крыло",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "swift",
+   "translation": "стриж; быстрый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "almost",
+   "translation": "почти",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "sure",
+   "translation": "уверенный; точно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "seem",
+   "translation": "казаться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "the thing is",
+   "translation": "дело в том, что",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "aloud",
+   "translation": "вслух",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "nest",
+   "translation": "гнездо",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "shall",
+   "translation": "в вопросах — просьба об указании",
+   "notes": "What shall I do? — Что мне делать? Произношение: «шэл».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "tiny",
+   "translation": "крошечный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "lovingly",
+   "translation": "с любовью",
+   "notes": "В конспекте: love way.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "upset",
+   "translation": "расстроенный; расстраиваться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "make it",
+   "translation": "добиться успеха, справиться, выжить",
+   "notes": "Переводится по-разному в разных контекстах.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "insect",
+   "translation": "насекомое",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "now",
+   "translation": "так вот; сейчас",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "goldfinch",
+   "translation": "щегол",
+   "notes": "В конспекте было «зяблик» (зяблик — chaffinch).",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "retort",
+   "translation": "резко возразить, огрызнуться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "soaked",
+   "translation": "промокший насквозь",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "hardly",
+   "translation": "едва",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "above",
+   "translation": "над, выше",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "settle down",
+   "translation": "удобно устроиться; успокоиться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "departure",
+   "translation": "отправление (аэропорт, вокзал); уход из жизни (второе значение)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "cause",
+   "translation": "быть причиной; причина",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "surface",
+   "translation": "поверхность",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "against",
+   "translation": "против; о (прислониться к)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "force",
+   "translation": "сила",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "raise",
+   "translation": "поднимать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "set",
+   "translation": "набор",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "breed",
+   "translation": "размножаться; порода",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "develop",
+   "translation": "развивать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "birth",
+   "translation": "рождение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "evidence",
+   "translation": "доказательство, свидетельство",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "liquid",
+   "translation": "жидкость",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "west",
+   "translation": "запад",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "apologize to",
+   "translation": "извиняться ПЕРЕД (кем-то)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "his friend's name",
+   "translation": "его друга звали",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "get together",
+   "translation": "собираться (вместе)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "plenty of money",
+   "translation": "много денег",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "used to",
+   "translation": "раньше (делал по привычке, а теперь нет)",
+   "notes": "Частое регулярное действие в прошлом, которое изменилось.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "indeed",
+   "translation": "действительно, на самом деле",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "you see",
+   "translation": "понимаете ли",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "able",
+   "translation": "способный",
+   "notes": "to be able to — мочь, быть в состоянии.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "decide",
+   "translation": "решать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "either … or",
+   "translation": "или … или",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fair",
+   "translation": "светлый (о волосах, коже); справедливый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "self-confident",
+   "translation": "самоуверенный, уверенный в себе",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "lovely",
+   "translation": "милый, красивый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "prefer",
+   "translation": "предпочитать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "suit",
+   "translation": "подходить; костюм",
+   "notes": "suited — подходил",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "local",
+   "translation": "местный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "purse",
+   "translation": "женская сумочка, кошелёк",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "car park",
+   "translation": "стоянка, парковка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "campaign",
+   "translation": "кампания",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "properly",
+   "translation": "должным образом",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "tablecloth",
+   "translation": "скатерть",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "silver",
+   "translation": "серебро",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bowl",
+   "translation": "миска, ваза; большая чаша",
+   "notes": "Произношение: «бо́ул».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "admire",
+   "translation": "любоваться, восхищаться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "candlestick",
+   "translation": "подсвечник",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "compliment on",
+   "translation": "хвалить ЗА что-то",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "kind",
+   "translation": "добрый; вид, сорт",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "flow",
+   "translation": "течь",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "exclaim",
+   "translation": "воскликнуть",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "amazing",
+   "translation": "удивительный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "adjective",
+   "translation": "прилагательное",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "particular",
+   "translation": "определённый, конкретный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "occasion",
+   "translation": "случай, повод",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "verb",
+   "translation": "глагол",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "cover",
+   "translation": "покрывать, накрывать; освещать (в прессе); преодолеть (расстояние)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "amount",
+   "translation": "количество",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "available",
+   "translation": "имеющийся в наличии, доступный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "trip",
+   "translation": "поездка, путешествие",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "therefore",
+   "translation": "поэтому",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "receive",
+   "translation": "получать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "relation",
+   "translation": "родственник; отношение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "recently",
+   "translation": "недавно",
+   "notes": "Обычно используется с Present Perfect.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "whenever",
+   "translation": "каждый раз, когда; когда бы ни",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "annual",
+   "translation": "ежегодный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "poetry",
+   "translation": "поэзия",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "poetry competition",
+   "translation": "поэтический конкурс",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "notice",
+   "translation": "объявление, афиша; замечать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "in disbelief",
+   "translation": "не веря своим глазам/ушам",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "poem",
+   "translation": "стихотворение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "I tell you what",
+   "translation": "скажу тебе вот что",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "donkey",
+   "translation": "осёл",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "seek",
+   "translation": "искать",
+   "notes": "seeking — ища",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "rhyme",
+   "translation": "рифма",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "saddle",
+   "translation": "седло",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "trot",
+   "translation": "рысь; бежать рысью",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "tail",
+   "translation": "хвост",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "is all wrong",
+   "translation": "совсем не такой, всё не так",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "brilliant",
+   "translation": "блестящий, гениальный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "stable",
+   "translation": "конюшня; стабильный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "treat",
+   "translation": "угощение; обращаться с кем-то",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "impatiently",
+   "translation": "нетерпеливо",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "report",
+   "translation": "отчёт, доклад",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "for a while",
+   "translation": "какое-то время",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "judge",
+   "translation": "судья; судить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "experience",
+   "translation": "испытывать; опыт",
+   "notes": "you have experienced — вы испытали",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "harmful",
+   "translation": "вредный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "untidy",
+   "translation": "неопрятный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "reward",
+   "translation": "награда, вознаграждение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "rectangular",
+   "translation": "прямоугольный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "leather",
+   "translation": "кожа (материал)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "it is worth trying",
+   "translation": "стоит попробовать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "agree",
+   "translation": "соглашаться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "object",
+   "translation": "возражать; предмет",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "sickening",
+   "translation": "тошнотворный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "display",
+   "translation": "показуха; показ, витрина",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "wear down",
+   "translation": "утомлять, изматывать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "urban",
+   "translation": "городской",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "joint",
+   "translation": "забегаловка (сленг); сустав",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "crème de la crème",
+   "translation": "сливки общества, самое лучшее",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "hold the phone",
+   "translation": "ничего себе, погоди-ка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "observe",
+   "translation": "наблюдать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "what do you call it",
+   "translation": "как это называется",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "ink",
+   "translation": "чернила",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "blot",
+   "translation": "клякса, пятно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "sort of",
+   "translation": "типа, вроде",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bareback",
+   "translation": "без седла (ехать верхом)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "to be supposed to",
+   "translation": "должен (в силу ожиданий или договорённости), по идее",
+   "notes": "Разновидность долженствования.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "savings",
+   "translation": "сбережения",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "checking account",
+   "translation": "текущий счёт",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "CDs",
+   "translation": "депозитные сертификаты (certificates of deposit)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "T-bills",
+   "translation": "казначейские векселя",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "cabinet",
+   "translation": "шкафчик, тумбочка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "co-worker",
+   "translation": "коллега",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "earrings",
+   "translation": "серьги",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "she wears lipstick",
+   "translation": "у неё накрашены губы",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "to be pleased",
+   "translation": "быть довольным",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "gesture",
+   "translation": "жест",
+   "notes": "He uses a lot of gestures — он много жестикулирует.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "point at",
+   "translation": "указывать на",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "adjust",
+   "translation": "поправлять, настраивать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "jacket",
+   "translation": "пиджак, куртка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "blow out one's cheeks",
+   "translation": "надуть щёки",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "ceiling",
+   "translation": "потолок",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "frown",
+   "translation": "хмуриться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "brow",
+   "translation": "бровь",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "lightning / bolt",
+   "translation": "молния",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "concrete",
+   "translation": "бетон",
+   "notes": "В конспекте было «асфальт (у них бетон)», записано как conkreed.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "heel",
+   "translation": "каблук; пятка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "necklace",
+   "translation": "ожерелье, кулон",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "mascara",
+   "translation": "тушь (для ресниц)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "slight smile",
+   "translation": "лёгкая улыбка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "participate",
+   "translation": "участвовать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "performance",
+   "translation": "исполнение, выступление",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "firm",
+   "translation": "твёрдый; фирма",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "springy",
+   "translation": "пружинистый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "procedure",
+   "translation": "процедура",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "intended",
+   "translation": "предназначенный; намеревался",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "establish",
+   "translation": "устанавливать, основывать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "reliability",
+   "translation": "надёжность",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "measure",
+   "translation": "измерять",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "formidably",
+   "translation": "внушительно, грозно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "appealing",
+   "translation": "привлекательный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "handle",
+   "translation": "ручка; справляться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "straighten one's back",
+   "translation": "выпрямить спину",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "wait for",
+   "translation": "ждать (кого-то, чего-то)",
+   "notes": "Глагол wait требует предлога for.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "false smile / fake smile",
+   "translation": "притворная улыбка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "thumb",
+   "translation": "большой палец руки",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "toe",
+   "translation": "палец ноги",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "after her",
+   "translation": "вслед за ней",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "column / pillar",
+   "translation": "колонна",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "palm",
+   "translation": "ладонь",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "wave",
+   "translation": "махать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "in front of",
+   "translation": "перед, напротив",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "drawer",
+   "translation": "выдвижной ящик (шуфлядка)",
+   "notes": "Читается как draw.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "press on",
+   "translation": "давить на",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "cross one's legs",
+   "translation": "скрещивать ноги",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "hold out one's hand",
+   "translation": "протягивать руку",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "tissue",
+   "translation": "бумажная салфетка (не за столом)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "he holds it to his head",
+   "translation": "подносит к голове",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "pull",
+   "translation": "тянуть",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fist",
+   "translation": "кулак",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "sharpener",
+   "translation": "точилка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "couple",
+   "translation": "пара",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "tell a joke",
+   "translation": "рассказать анекдот, шутку",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "persuade",
+   "translation": "уговаривать, убеждать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "did you happen to",
+   "translation": "ты случайно не…",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "gutter",
+   "translation": "канава, сточная канавка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "review",
+   "translation": "отзыв, рецензия",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "ogling",
+   "translation": "разглядывать (девушек)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "you bet",
+   "translation": "ещё бы, непременно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "little creep",
+   "translation": "(богатенький) гадёныш",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "sensitive",
+   "translation": "чуткий, чувствительный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "tear",
+   "translation": "рвать",
+   "notes": "Произношение: «тэа». Формы: tear – tore – torn. Слеза — tear («тиа»).",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "hit",
+   "translation": "нажать; ударить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "integrity",
+   "translation": "порядочность, честность",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "assistance",
+   "translation": "помощь",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "may I be of some assistance",
+   "translation": "могу ли я чем-то помочь?",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "customer",
+   "translation": "клиент, покупатель",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "decent",
+   "translation": "приличный, порядочный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "monogamy",
+   "translation": "единобрачие",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "pays dick",
+   "translation": "ни хрена не платит",
+   "notes": "Грубый сленг.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "starve to death",
+   "translation": "умирать с голоду",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "looking to",
+   "translation": "хотеть, стремиться (что-то сделать)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "suspicious",
+   "translation": "подозрительный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "anything at all",
+   "translation": "хоть что-нибудь",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "briefcase",
+   "translation": "портфель, дипломат",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "storage",
+   "translation": "хранилище",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "look closely / attentively",
+   "translation": "смотреть внимательно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "strict",
+   "translation": "строгий",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "snatch",
+   "translation": "выхватывать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "snap one's fingers",
+   "translation": "щёлкать пальцами",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "lean forward",
+   "translation": "наклоняться вперёд",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "next to",
+   "translation": "рядом с",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "prop",
+   "translation": "подпирать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "shake one's head",
+   "translation": "качать головой (нет)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "write down",
+   "translation": "записывать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "custom",
+   "translation": "обычай",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "well-liked",
+   "translation": "всеми любимый, популярный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "edge",
+   "translation": "край",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "dishonest",
+   "translation": "нечестный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "become",
+   "translation": "становиться",
+   "notes": "Используется с существительными: стал КЕМ? — became a doctor.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "specify",
+   "translation": "уточнять",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "sensible",
+   "translation": "разумный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "expression",
+   "translation": "выражение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "arranged",
+   "translation": "договорной, организованный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "state",
+   "translation": "состояние; государство",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "be based on",
+   "translation": "быть основанным на",
+   "notes": "being based on fact — основанный на фактах",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "aware",
+   "translation": "осведомлённый, в курсе",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "desk",
+   "translation": "письменный стол, рабочее место",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "scold",
+   "translation": "ругать, отчитывать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "be running late",
+   "translation": "опаздывать",
+   "notes": "He was running late — он опаздывал.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "introduce",
+   "translation": "представлять (кого-то); представляться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "make excuses",
+   "translation": "оправдываться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "crisis",
+   "translation": "кризис",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "on our hands",
+   "translation": "у нас на руках (о проблеме)",
+   "notes": "We've got a crisis on our hands — у нас кризис. Чаще в проблемном контексте.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "stroll",
+   "translation": "прогуливаться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "put up with",
+   "translation": "терпеть, мириться с",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "slovenly",
+   "translation": "неряшливый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "behaviour",
+   "translation": "поведение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "slovenly behaviour",
+   "translation": "разгильдяйство",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "monkey boy",
+   "translation": "(прицепился) как банный лист",
+   "notes": "Из фильма.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "run a bank",
+   "translation": "управлять банком",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "piggy bank",
+   "translation": "копилка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "IRS",
+   "translation": "налоговая служба США",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "arrange",
+   "translation": "устраивать, организовывать, договариваться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "vacation",
+   "translation": "отпуск",
+   "notes": "Американское (брит. holiday).",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "chills",
+   "translation": "мурашки",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "wake up on the wrong side of the bed",
+   "translation": "встать не с той ноги",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "lately",
+   "translation": "в последнее время",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fable",
+   "translation": "басня",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fabulous",
+   "translation": "сказочный, потрясающий",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "not to worry",
+   "translation": "не беспокойся",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "cheek",
+   "translation": "щека",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "charity",
+   "translation": "благотворительность",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "anybody",
+   "translation": "кто-то значимый (тот, кто что-то из себя представляет)",
+   "notes": "В конспекте: anobody.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "anymore",
+   "translation": "больше (во времени)",
+   "notes": "I'm not sure I have money anymore to open an account.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "you are doing great",
+   "translation": "у тебя отлично получается",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "stop by",
+   "translation": "заглянуть ненадолго",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "the guy they say robbed",
+   "translation": "тот парень, который, как говорят, ограбил",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "pretty",
+   "translation": "довольно-таки; симпатичный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "ought to",
+   "translation": "следует, должен",
+   "notes": "Модальный глагол с to; более литературный, по смыслу = should.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "why",
+   "translation": "а что?; почему",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "you are interested",
+   "translation": "ты интересуешься",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "to mind",
+   "translation": "возражать, быть против",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "funny",
+   "translation": "странный; смешной",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "teach",
+   "translation": "учить, преподавать",
+   "notes": "Формы: teach – taught – taught.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "have somebody do something",
+   "translation": "поручить, устроить, чтобы кто-то сделал",
+   "notes": "После have — голый инфинитив.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "might",
+   "translation": "мог бы (похоже на could); возможно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "to be able to",
+   "translation": "мочь, быть в состоянии, получаться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "furore",
+   "translation": "фурор",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "keep somebody from doing",
+   "translation": "не давать кому-то что-то делать",
+   "notes": "who kept you awake — кто не давал тебе спать",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "glitterati",
+   "translation": "бомонд",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "suspect of",
+   "translation": "подозревать в",
+   "notes": "После of — герундий.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "since",
+   "translation": "с тех пор как; со времён; так как",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "downtown",
+   "translation": "центр города",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "magnifying glass",
+   "translation": "лупа",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "look around",
+   "translation": "оглядываться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "rail",
+   "translation": "перила",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "skirt",
+   "translation": "юбка",
+   "notes": "Произношение: «скёт».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "her eyes keep shifting",
+   "translation": "её глаза бегают",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "shift",
+   "translation": "бегать (глазами), смещаться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "turn around",
+   "translation": "разворачиваться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "confusion",
+   "translation": "путаница, замешательство",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "complaint",
+   "translation": "жалоба",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "allow",
+   "translation": "позволять",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "careless",
+   "translation": "небрежный, беспечный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "appearance",
+   "translation": "внешний вид",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "intelligence",
+   "translation": "ум, интеллект",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "remarkable",
+   "translation": "замечательный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "which",
+   "translation": "который (из нескольких)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "late",
+   "translation": "поздний; опоздавший",
+   "notes": "Это прилагательное, поэтому I was late.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "take it",
+   "translation": "выдержать (с can)",
+   "notes": "I could not take it anymore — я больше не мог это выносить.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "event",
+   "translation": "мероприятие, событие",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "previous",
+   "translation": "предыдущий",
+   "notes": "the previous evening — накануне вечером",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "representation",
+   "translation": "изображение, представление",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "century",
+   "translation": "век, столетие",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "supposedly",
+   "translation": "предположительно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "suffer",
+   "translation": "страдать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "go ahead",
+   "translation": "приступайте, давай",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "arrange for",
+   "translation": "договориться о",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "one and the same",
+   "translation": "один и тот же",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "avoid",
+   "translation": "избегать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "delusion",
+   "translation": "заблуждение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "severe",
+   "translation": "суровый, серьёзный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "probably",
+   "translation": "вероятно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "the legend goes",
+   "translation": "по легенде…",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "treed",
+   "translation": "заниматься",
+   "notes": "⚠ В конспекте слово записано неразборчиво — проверьте.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bow tie",
+   "translation": "галстук-бабочка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "pace",
+   "translation": "ходить взад-вперёд; темп",
+   "notes": "He paces the room — ходит туда-сюда по комнате.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "pat",
+   "translation": "похлопывать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "what … look like",
+   "translation": "почему так (выглядит)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "kind of",
+   "translation": "что-то вроде, как бы",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "repressed",
+   "translation": "подавленный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "favour",
+   "translation": "услуга, одолжение; благоволить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "any kind of",
+   "translation": "хоть какой-то",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "I'll let you know",
+   "translation": "я дам тебе знать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "hire & fire",
+   "translation": "нанимать и увольнять",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "to be up to something",
+   "translation": "что-то затевать",
+   "notes": "He's up to something — он что-то задумал.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "cell",
+   "translation": "камера (в тюрьме)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bar",
+   "translation": "решётка, прут",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "sill",
+   "translation": "подоконник",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "let go of",
+   "translation": "отпустить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "she crosses her arms on her chest",
+   "translation": "скрещивает руки на груди",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "magnificent",
+   "translation": "великолепный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "battle",
+   "translation": "битва",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "harvest",
+   "translation": "урожай (собранный)",
+   "notes": "Несобранный урожай — crop.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "crop",
+   "translation": "урожай (на корню), посевы",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "Highness",
+   "translation": "высочество",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "pour",
+   "translation": "лить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "be founded",
+   "translation": "быть основанным",
+   "notes": "was founded — был основан",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "power",
+   "translation": "власть; сила",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "influence",
+   "translation": "влиять; влияние",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "advantage",
+   "translation": "преимущество",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "extremely",
+   "translation": "чрезвычайно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "how may I be of service",
+   "translation": "чем могу быть полезен?",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "give an order",
+   "translation": "отдавать приказ",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "obey",
+   "translation": "слушаться, подчиняться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "scheme",
+   "translation": "плести интриги, «мутить схемы»; схема",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "squabble",
+   "translation": "ссориться по пустякам",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "flatter",
+   "translation": "льстить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "deceive",
+   "translation": "обманывать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "politician",
+   "translation": "политик",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "release",
+   "translation": "отпускать, освобождать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "intend",
+   "translation": "намереваться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "earn",
+   "translation": "заслуживать; зарабатывать",
+   "notes": "Произношение: /ɜːn/.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "pleasant",
+   "translation": "приятный",
+   "notes": "В конспекте записано как pretend («приятная»).",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "morally",
+   "translation": "морально",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fiction",
+   "translation": "вымысел, выдумка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "behave",
+   "translation": "вести себя",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "argue",
+   "translation": "спорить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "imaginary",
+   "translation": "вымышленный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "poison",
+   "translation": "яд, отрава",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "govern",
+   "translation": "управлять",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "elect",
+   "translation": "избирать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "representative",
+   "translation": "представитель",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "lord",
+   "translation": "господин, лорд",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "master",
+   "translation": "хозяин, повелитель",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "speech",
+   "translation": "речь",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "tent",
+   "translation": "палатка, шатёр",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "armour",
+   "translation": "доспехи",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "he takes his drink",
+   "translation": "он выпивает напиток",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "there is / there are",
+   "translation": "есть, имеется (оборот)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bust",
+   "translation": "бюст",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "hold by",
+   "translation": "держать за",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bow",
+   "translation": "кланяться, наклонять (голову)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "injury",
+   "translation": "травма, ранение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "with a bandaged head",
+   "translation": "с перевязанной головой",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "throne",
+   "translation": "трон",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "steam",
+   "translation": "пар (изо рта)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "through a gap",
+   "translation": "(смотреть) в щель",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "servant",
+   "translation": "слуга, служанка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "peasant",
+   "translation": "крестьянин",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "around one's neck",
+   "translation": "на шее",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "pause",
+   "translation": "пауза",
+   "notes": "В конспекте: poses.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "walk on",
+   "translation": "идти дальше",
+   "notes": "on после глагола показывает продолжение действия.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "successful",
+   "translation": "успешный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "take aside",
+   "translation": "отвести в сторону",
+   "notes": "He took me aside — отвёл меня в сторону.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "watch out for",
+   "translation": "остерегаться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "send for",
+   "translation": "посылать за",
+   "notes": "You sent for me — вы посылали за мной.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "conquer",
+   "translation": "покорять, завоёвывать",
+   "notes": "Однокоренное с русским «конкиста».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "spill",
+   "translation": "проливать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "expand",
+   "translation": "расширять",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "on the radio",
+   "translation": "по радио",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "mud",
+   "translation": "грязь (жидкая)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bloodied",
+   "translation": "окровавленный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "cleaved",
+   "translation": "разрубленный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "the rest",
+   "translation": "остальное, остальные",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "brutal",
+   "translation": "жестокий, бесчеловечный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "yet",
+   "translation": "тем не менее, всё же (в начале предложения); ещё",
+   "notes": "He can yet do a lot — он ещё многое может сделать (часто с can/could).",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "purpose in life",
+   "translation": "цель в жизни",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "in years",
+   "translation": "спустя годы",
+   "notes": "in years to come — в грядущие годы",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "once",
+   "translation": "однажды, когда-то; как только",
+   "notes": "once more — ещё раз",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fragile",
+   "translation": "хрупкий",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "kitchen garden",
+   "translation": "огород (примыкающий к кухне)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "herbs",
+   "translation": "травы (лечебные, кулинарные)",
+   "notes": "Произношение в американском: без h — «ёрбз».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "gate",
+   "translation": "ворота",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "poplar",
+   "translation": "тополь",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "soil",
+   "translation": "почва",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "slope",
+   "translation": "склон",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "tease",
+   "translation": "дразнить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "envy",
+   "translation": "завидовать; зависть",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "duty",
+   "translation": "долг",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "empower",
+   "translation": "уполномочить, наделить властью",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "to an end",
+   "translation": "с какой-то целью",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "cripple",
+   "translation": "калечить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "honour",
+   "translation": "честь",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "with all my heart",
+   "translation": "от всего сердца",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "prefect",
+   "translation": "префект",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "rule",
+   "translation": "править; правило",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "embrace",
+   "translation": "обнимать",
+   "notes": "Произношение: «имбрэ́йс».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "blanket",
+   "translation": "одеяло",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "acquire",
+   "translation": "приобретать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "never",
+   "translation": "никогда; так и не",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "succession",
+   "translation": "преемственность, наследование (престола)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "mourn",
+   "translation": "скорбеть, оплакивать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "I hear",
+   "translation": "я слышал, говорят (по слухам)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "violent",
+   "translation": "насильственный, жестокий",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "savage",
+   "translation": "дикий, свирепый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "embarrass",
+   "translation": "смущать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "deliberately",
+   "translation": "умышленно, специально",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "possessions",
+   "translation": "имущество, владения",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "succeed",
+   "translation": "добиваться успеха",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "unfairly",
+   "translation": "несправедливо",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "soft",
+   "translation": "мягкий",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "sticky",
+   "translation": "липкий",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "separate",
+   "translation": "отдельный; разделять",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "go in for",
+   "translation": "заниматься (спортом и т. п.)",
+   "notes": "I go in for… — я хожу на…",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "pity",
+   "translation": "жалость",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "eagerly",
+   "translation": "охотно, с большим желанием",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "take over",
+   "translation": "взять на себя, принять (управление)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "gain",
+   "translation": "приобретать, получать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "wage war",
+   "translation": "вести войну",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "quarrel",
+   "translation": "ссориться; ссора",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "have words",
+   "translation": "поругаться",
+   "notes": "Устойчивое выражение. I had words with him — у нас вышла перепалка.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fall out with",
+   "translation": "поссориться с кем-то",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "come to blows",
+   "translation": "дойти до драки",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "speak heart to heart",
+   "translation": "говорить по душам",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "oil",
+   "translation": "жидкое масло",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "butter",
+   "translation": "сливочное масло",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "wick",
+   "translation": "фитиль (свечи)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fuse",
+   "translation": "фитиль (взрывной), запал",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "robe",
+   "translation": "халат, мантия",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "ornate",
+   "translation": "богато украшенный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "stand back and observe",
+   "translation": "смотри и учись",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "tip back",
+   "translation": "откинуть голову назад; откинуться (в кресле)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "toss",
+   "translation": "резко запрокинуть (голову); подбросить (монетку, мячик)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "point at / to",
+   "translation": "указывать (пальцем) на",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "doubt",
+   "translation": "сомнение; сомневаться",
+   "notes": "Произношение: «даут» (b не читается). doubtful — сомнительный, сомневающийся.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fidget",
+   "translation": "ёрзать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "prod / poke at",
+   "translation": "тыкать (пальцем) во что-то",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "scowl",
+   "translation": "хмуриться, корчить гримасу",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "lean",
+   "translation": "наклоняться; прислоняться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bend over",
+   "translation": "нагибаться (стоя, чтобы посмотреть вниз)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "slumped over",
+   "translation": "сидеть сгорбившись",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "earlobe",
+   "translation": "мочка уха",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "at once",
+   "translation": "сразу же",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "what it was for",
+   "translation": "для чего это всё было",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "interrupt / cut off",
+   "translation": "перебивать, прерывать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "wise",
+   "translation": "мудрый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "pass",
+   "translation": "проходить, переходить; передавать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "list",
+   "translation": "список; перечислять",
+   "notes": "listing — перечисление",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "chief",
+   "translation": "главный, основной",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "virtue",
+   "translation": "добродетель",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "justice",
+   "translation": "правосудие, справедливость",
+   "notes": "Произношение: «джа́стис».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "wisdom",
+   "translation": "мудрость",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fortitude",
+   "translation": "сила духа",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "temperance",
+   "translation": "умеренность, воздержание",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "drive",
+   "translation": "гнать, толкать; везти",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "excel",
+   "translation": "превосходить, преуспевать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "resourcefulness",
+   "translation": "находчивость",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "devotion",
+   "translation": "преданность, верность",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "you go too far",
+   "translation": "ты перегибаешь палку («перебарщиваешь»)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "please",
+   "translation": "угождать; пожалуйста",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "failure",
+   "translation": "неудача",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "butcher",
+   "translation": "забивать скот, резать; мясник",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "greet",
+   "translation": "приветствовать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bid",
+   "translation": "желать (bid farewell — прощаться); предлагать цену",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "I trust",
+   "translation": "я надеюсь, полагаю",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "rejoice",
+   "translation": "радоваться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "matter",
+   "translation": "дело, вопрос; иметь значение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "require",
+   "translation": "требовать",
+   "notes": "I'm required to do — от меня требуется сделать.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "guidance",
+   "translation": "руководство, наставление",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "prepared",
+   "translation": "подготовленный, готовый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "address a problem",
+   "translation": "заниматься проблемой",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "basic sanitation",
+   "translation": "элементарная санитария",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "quarter",
+   "translation": "четверть; квартал",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "combat",
+   "translation": "бороться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "plague",
+   "translation": "чума",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "spring up",
+   "translation": "появляться, возникать (быстро распространяться)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "twilight",
+   "translation": "сумерки",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "scroll",
+   "translation": "свиток",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "all the while",
+   "translation": "и всё это время",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "among",
+   "translation": "среди",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "splendid",
+   "translation": "прекрасный, великолепный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "mistress",
+   "translation": "любовница; хозяйка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "extensive",
+   "translation": "обширный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bosom",
+   "translation": "грудь",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "assure",
+   "translation": "уверять",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "obedience",
+   "translation": "послушание",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "lecture",
+   "translation": "поучать; лекция",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "it takes",
+   "translation": "требуется (it takes time — нужно время)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "barbarian",
+   "translation": "варвар",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "achieve",
+   "translation": "достигать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "vision",
+   "translation": "видение, мечта",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "tedious",
+   "translation": "нудный, утомительный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "sermonizing",
+   "translation": "нравоучение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "Praetorians",
+   "translation": "преторианцы (дворцовая гвардия)",
+   "notes": "Произношение: «прито́риэнс».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "seduce",
+   "translation": "соблазнять, переманивать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "mob",
+   "translation": "толпа",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "conjure",
+   "translation": "колдовать, вызывать духов",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "magic",
+   "translation": "волшебство, магия",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "distract",
+   "translation": "отвлекать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "roar",
+   "translation": "рёв; реветь, скандировать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "marble",
+   "translation": "мрамор",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "perform",
+   "translation": "исполнять, выполнять",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "treatment",
+   "translation": "лечение; обращение, уход",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "merit",
+   "translation": "заслуга, достоинство",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "perfect",
+   "translation": "совершенствовать (глагол)",
+   "notes": "Глагол — ударение на втором слоге: perfЕct; прилагательное «идеальный» — PErfect.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "flood",
+   "translation": "наводнение, потоп; затоплять",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "convenience",
+   "translation": "удобство",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "tutor",
+   "translation": "репетитор, наставник",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "comforting",
+   "translation": "утешительный, поддерживающий",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "enlighten",
+   "translation": "просвещать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "base on",
+   "translation": "основывать на",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "admit",
+   "translation": "признавать(ся)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "image",
+   "translation": "образ, имидж",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "exactly",
+   "translation": "вот именно, точно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "amazement",
+   "translation": "изумление",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bait",
+   "translation": "наживка, приманка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "in the arena",
+   "translation": "НА арене",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "in the picture",
+   "translation": "НА фото, на картине",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "mantle",
+   "translation": "мантия",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "quiver",
+   "translation": "дрожать",
+   "notes": "his lips quiver — губы дрожат",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "well",
+   "translation": "колодец, скважина",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "well up",
+   "translation": "подниматься, наворачиваться (о слезах)",
+   "notes": "tears well up in his eyes — слёзы навернулись на глаза",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bite one's lips",
+   "translation": "прикусить губы",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "choke back tears",
+   "translation": "сдерживать слёзы",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "give somebody a hug",
+   "translation": "обнять кого-то",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "get on your knees",
+   "translation": "встань на колени",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "strangle",
+   "translation": "душить (синоним choke)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "chariot",
+   "translation": "колесница",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "plain",
+   "translation": "простой; равнина",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "tears streaked his face",
+   "translation": "по его лицу текли слёзы",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "choke to death",
+   "translation": "задушить насмерть",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "indignant",
+   "translation": "возмущённый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "speak under one's breath",
+   "translation": "бормотать, говорить вполголоса",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "verbal exchange",
+   "translation": "словесная перепалка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "you are good",
+   "translation": "ты молодец",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "Spaniard",
+   "translation": "испанец",
+   "notes": "Старое слово.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "spectacle",
+   "translation": "зрелище",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "commemorate",
+   "translation": "почтить память",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "amusing",
+   "translation": "забавный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "it was he who did it",
+   "translation": "именно он (и никто иной) сделал это",
+   "notes": "Эмфатическая конструкция.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "close down",
+   "translation": "закрыть (организацию), прикрыть лавочку",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "willing",
+   "translation": "желающий, готовый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "blow",
+   "translation": "удар; дуть",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "strike",
+   "translation": "ударить, нанести удар",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "afterwards",
+   "translation": "после этого",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "storm",
+   "translation": "буря",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "crowd",
+   "translation": "толпа",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "whore",
+   "translation": "блудница",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "suckle",
+   "translation": "кормить грудью",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "wonder",
+   "translation": "чудо; интересоваться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "age",
+   "translation": "век, эпоха; возраст",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "desire",
+   "translation": "желание",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "announce",
+   "translation": "объявить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "dissolution",
+   "translation": "роспуск",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "apart",
+   "translation": "на части, отдельно",
+   "notes": "tear apart — разорвать на части",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "I knew your brother would send",
+   "translation": "я знал, что твой брат пошлёт (убийц ко мне)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "treachery",
+   "translation": "коварство, предательство",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "crucify",
+   "translation": "распинать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "weep",
+   "translation": "плакать",
+   "notes": "Формы: weep – wept – wept.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "innocent",
+   "translation": "невиновный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "spare",
+   "translation": "щадить; запасной, лишний",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "dare",
+   "translation": "сметь",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "stand up to",
+   "translation": "противостоять",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "oppose",
+   "translation": "противостоять, выступать против (оппозиция)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "dedicate",
+   "translation": "посвящать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "noble",
+   "translation": "благородный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "the man is gone",
+   "translation": "этого человека больше нет",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "serve",
+   "translation": "служить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "your brother did his work well",
+   "translation": "твой брат хорошо постарался",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "stand in front of",
+   "translation": "стоять перед",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "my head is splitting",
+   "translation": "голова раскалывается",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "a deathly hush fell",
+   "translation": "воцарилась гробовая тишина",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "descend",
+   "translation": "спускаться, опускаться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "I did my best",
+   "translation": "я сделал всё возможное",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "he has nothing to do with it",
+   "translation": "он тут ни при чём",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "blade",
+   "translation": "лезвие",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "point",
+   "translation": "остриё; точка; указывать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "divide",
+   "translation": "делить (пополам)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "operate",
+   "translation": "действовать, работать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "permanently",
+   "translation": "постоянно, навсегда",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "accept",
+   "translation": "принимать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fasten",
+   "translation": "застёгивать, закреплять",
+   "notes": "fastening — застёжка, крепление",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "generous",
+   "translation": "щедрый, великодушный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "unkempt",
+   "translation": "неухоженный, растрёпанный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "utensils",
+   "translation": "посуда, утварь",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "incense",
+   "translation": "благовония",
+   "notes": "В конспекте: insents.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "stall",
+   "translation": "прилавок, стенд",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "mannequin",
+   "translation": "манекен",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "close up",
+   "translation": "крупным планом, вблизи",
+   "notes": "I see his face close up.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "clench",
+   "translation": "сжимать (зубы, кулак)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "lower",
+   "translation": "опускать; нижний",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "nervous",
+   "translation": "нервный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "inscription",
+   "translation": "надпись",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "breastplate",
+   "translation": "нагрудник",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "spread one's arms",
+   "translation": "развести руки",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "pull back",
+   "translation": "отводить назад, отступать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "powder",
+   "translation": "порошок",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "hold out",
+   "translation": "протягивать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "inspire",
+   "translation": "вдохновлять, воодушевлять",
+   "notes": "Произношение: «инспа́йэ».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "he took me",
+   "translation": "он отвёл меня",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "in the same way",
+   "translation": "так же",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "kiss on",
+   "translation": "целовать в (щёку и т. п.)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "sit at",
+   "translation": "сидеть за (столом)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "mercy",
+   "translation": "милосердие, пощада",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "defy",
+   "translation": "открыто не повиноваться, бросать вызов",
+   "notes": "Существительное — defiance.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bold",
+   "translation": "смелый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "grow",
+   "translation": "расти; становиться",
+   "notes": "Может передавать переход состояния, как get.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "martyr",
+   "translation": "мученик",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "grain reserves",
+   "translation": "запасы зерна",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "insolent",
+   "translation": "наглый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "ruffian",
+   "translation": "грубиян, хулиган",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "I have been told",
+   "translation": "мне сказали",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "prey",
+   "translation": "добыча, жертва",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "wound",
+   "translation": "ранить; рана",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "approach",
+   "translation": "приближаться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "remain",
+   "translation": "оставаться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "still",
+   "translation": "неподвижно; всё ещё",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "nibble",
+   "translation": "откусывать маленькими кусочками",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "encamp",
+   "translation": "разбить лагерь",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "by nightfall",
+   "translation": "к наступлению ночи",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "loyalty",
+   "translation": "верность",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "dictatorship",
+   "translation": "диктатура",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "coup",
+   "translation": "государственный переворот",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fate",
+   "translation": "судьба",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "striking story",
+   "translation": "поразительная история",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "will do",
+   "translation": "сойдёт, этого достаточно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "glorious",
+   "translation": "славный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "invincible",
+   "translation": "непобедимый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "unlike",
+   "translation": "в отличие от",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "strap",
+   "translation": "ремешок",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "conceal",
+   "translation": "скрывать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "reinstate",
+   "translation": "восстановить (в должности, правах)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "frightening",
+   "translation": "пугающий",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "on behalf of",
+   "translation": "от имени, от лица",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "crown",
+   "translation": "короновать, увенчать (в т. ч. переносно)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "honourable",
+   "translation": "почётный, благородный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "invulnerable",
+   "translation": "неуязвимый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "acquaintance",
+   "translation": "знакомый",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "cloak",
+   "translation": "плащ",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "listen to",
+   "translation": "слушать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "basement",
+   "translation": "подвал",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "turn halfway",
+   "translation": "повернуться вполоборота",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "shield",
+   "translation": "щит",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "jabber",
+   "translation": "тараторить (от возбуждения)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "jug",
+   "translation": "кувшин",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "scarf",
+   "translation": "шарф",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "remind of",
+   "translation": "напоминать о",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "athletic build",
+   "translation": "атлетическое телосложение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fang",
+   "translation": "клык",
+   "notes": "white fang — белый клык",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "toga",
+   "translation": "тога",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "cross",
+   "translation": "крест",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "liven up",
+   "translation": "оживиться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "stab",
+   "translation": "ударить ножом, заколоть",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "petal",
+   "translation": "лепесток",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "spin",
+   "translation": "кружиться, вращаться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "field",
+   "translation": "поле",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "overhear",
+   "translation": "случайно подслушать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "eavesdrop",
+   "translation": "специально подслушивать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "profit from",
+   "translation": "получить выгоду",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "slay",
+   "translation": "убивать",
+   "notes": "Формы: slay – slew – slain.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "assassinate",
+   "translation": "убить (по политическим мотивам)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "slaughter",
+   "translation": "забивать (скот); бойня, резня",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "bull's eye",
+   "translation": "яблочко (в мишени)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "the one",
+   "translation": "тот, кто",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "earn a fortune",
+   "translation": "заработать состояние",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fortune",
+   "translation": "состояние; удача",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "a bag of money",
+   "translation": "толстосум, денежный мешок",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "hurry",
+   "translation": "спешить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "one's head off",
+   "translation": "без конца, до упаду (с физическими действиями)",
+   "notes": "laugh one's head off — хохотать до упаду.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "the day before yesterday",
+   "translation": "позавчера",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "cub",
+   "translation": "детёныш (некоторых зверей)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "tame",
+   "translation": "приручить; ручной",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fir tree",
+   "translation": "ель",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "yard",
+   "translation": "двор, площадка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "hare",
+   "translation": "заяц",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "get burned",
+   "translation": "обжечься",
+   "notes": "She got burned — она обожглась.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "canteen",
+   "translation": "столовая",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "headmaster",
+   "translation": "директор школы",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "thief",
+   "translation": "вор",
+   "notes": "Мн. число — thieves.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "have a birthday party",
+   "translation": "праздновать день рождения",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "supper",
+   "translation": "поздний ужин (в 9–10 часов)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "postcard",
+   "translation": "открытка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "marvellous",
+   "translation": "чудесный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "suitcase",
+   "translation": "чемодан",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "pound note",
+   "translation": "фунтовая купюра",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "Caucasus",
+   "translation": "Кавказ",
+   "notes": "Произношение: «ко́кесэс».",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "for ages",
+   "translation": "сто лет (не виделись)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "problem",
+   "translation": "задача (в математике); проблема",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "at last",
+   "translation": "наконец",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "draught",
+   "translation": "сквозняк",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "cabbage",
+   "translation": "капуста",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "merrily",
+   "translation": "весело",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "seltzer",
+   "translation": "сельтерская, минералка",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "peanuts",
+   "translation": "арахис",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "charge",
+   "translation": "заряжать; взимать плату",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "shiver",
+   "translation": "дрожать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "sprain",
+   "translation": "растяжение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "unconscious",
+   "translation": "без сознания",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "big deal",
+   "translation": "много (= a lot of); важное дело",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "entrance",
+   "translation": "вход",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "coast",
+   "translation": "побережье",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "keep up a swift pace",
+   "translation": "поддерживать быстрый темп",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "arrangements",
+   "translation": "приготовления, договорённости",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "in particular",
+   "translation": "в частности, особенно",
+   "notes": "nowhere in particular — особо никуда",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "absent-mindedly",
+   "translation": "рассеянно",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "dust",
+   "translation": "вытирать пыль",
+   "notes": "dusted — протирала",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "wind",
+   "translation": "заводить (часы)",
+   "notes": "Формы: wind – wound – wound, /waʊnd/.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "Chicago",
+   "translation": "Чикаго",
+   "notes": "/ʃɪˈkɑːɡəʊ/",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "skyscraper",
+   "translation": "небоскрёб",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "physics",
+   "translation": "физика",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "actress",
+   "translation": "актриса",
+   "notes": "/ˈæktrəs/",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "composition",
+   "translation": "сочинение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fast",
+   "translation": "быстрый",
+   "notes": "Акцент на скорости.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "quick",
+   "translation": "быстрый",
+   "notes": "Акцент на времени (быстро, недолго).",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "rapid",
+   "translation": "стремительный",
+   "notes": "Акцент на сопутствующих изменениях.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "were out",
+   "translation": "не было дома, отсутствовали",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "reach",
+   "translation": "достигать, дотягиваться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "play",
+   "translation": "пьеса; играть",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "swallow",
+   "translation": "ласточка; глотать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "war broke out",
+   "translation": "разразилась война",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "be late for",
+   "translation": "опаздывать (куда-то)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "are you finished?",
+   "translation": "ты закончил?",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "to be ashamed",
+   "translation": "стыдиться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "burst into tears",
+   "translation": "расплакаться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "sorrow",
+   "translation": "печаль",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "recollect",
+   "translation": "вспоминать",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "excellent",
+   "translation": "отличный",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "all day long",
+   "translation": "весь день",
+   "notes": "В отличие от the whole day, здесь нет артикля.",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "the whole day",
+   "translation": "весь день",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "stay",
+   "translation": "гостить; оставаться",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "learn",
+   "translation": "узнавать; учить",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "skating rink",
+   "translation": "каток",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "pebble",
+   "translation": "галька, гладкий камушек у воды",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "at the door",
+   "translation": "у двери",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "come up behind someone",
+   "translation": "подойти к кому-то сзади",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "come over",
+   "translation": "подойти",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "assault",
+   "translation": "нападение",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "knight",
+   "translation": "рыцарь",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "lose one's temper",
+   "translation": "выйти из себя",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "fury",
+   "translation": "ярость",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "monkey on my back",
+   "translation": "вечная проблема, которая не даёт покоя («как банный лист»)",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "he looks serious as he says something",
+   "translation": "он выглядит серьёзным, когда говорит что-то",
+   "notes": "",
+   "tags": "старый словарь"
+  },
+  {
+   "word": "legion",
+   "translation": "легион",
+   "notes": "Произношение: «ли́джэн», мн. ч. legions — «ли́джэнз».",
+   "tags": "старый словарь"
+  }
+ ],
+ "rules": [
+  {
+   "folder": "Времена/Общие правила",
+   "title": "Согласование времён",
+   "content_html": "<p>Если главное предложение стоит в прошедшем времени, то и в придаточном мы продолжаем в прошедшем (сдвигаем время «на шаг назад»).</p>\n<p><i>I could see it was still alive. — Я видел, что она ещё жива.</i></p>\n<p>При согласовании меняются и слова времени:</p>\n<ul>\n<li>tomorrow → the next day</li>\n<li>ago / a long time ago → before</li>\n<li>must → had to</li>\n</ul>\n<p>Если действие остаётся в силе сейчас (не «хотел тогда», а хочу до сих пор), согласование времён не используем.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Времена/Общие правила",
+   "title": "После if, when, until, before, after, once будущее время не ставится",
+   "content_html": "<p>В придаточных времени и условия после if, when, until, before, after, once, as soon as будущее время (will) не ставится, вместо него — настоящее.</p>\n<p><i>I'll call you when he comes. (не when he will come)</i></p>\n<p>Вместо Present Simple можно поставить Present Perfect, чтобы подчеркнуть завершённость действия перед началом другого:</p>\n<p><i>When enough men have died, you will have your freedom. — Лишь после того как погибнет достаточно людей, ты получишь свободу.</i></p>\n<p>В конспекте в этот список было добавлено и hope — проверьте на примерах.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Времена/Общие правила",
+   "title": "Нейтрализация",
+   "content_html": "<p>Нейтрализация — более сложная грамматика заменяется более простой. Например, в разговорной речи Present Perfect может заменяться на Past Simple, Future Perfect — на Future Simple. Смысл не меняется, но предложение становится легче.</p>\n<p>В американском варианте обычно нейтрализуется Present Perfect в значении результата (а не предшествия).</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Времена/Общие правила",
+   "title": "Высокодинамичные и низкодинамичные глаголы",
+   "content_html": "<p>В английском бывают высокодинамичные глаголы (бежать, драться, работать) и низкодинамичные (сидеть, знать). Чётких рамок нет — это нужно чувствовать.</p>\n<p>С высокодинамичными глаголами чаще всего используют Continuous.</p>\n<p>Hear в Continuous не используется, а listen — используется (тоже из-за динамичности).</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Времена/Общие правила",
+   "title": "Время относится к глаголу",
+   "content_html": "<p>Все времена в английском относятся к глаголу: именно глагол показывает, прошедшее это, настоящее или будущее.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Времена/Simple",
+   "title": "Present Simple — привычные действия",
+   "content_html": "<p>Simple передаёт привычные, обычные, регулярные действия.</p>\n<p><i>I go to work by bus.</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Времена/Simple",
+   "title": "Past Simple, если указано время действия",
+   "content_html": "<p>Если в предложении указано, когда было совершено действие (обстоятельство времени), это действие привязано к прошлому и не связано с настоящим — используется только Past Simple, а не Present Perfect.</p>\n<p><i>She lived there LAST YEAR.</i></p>\n<p>Если вопрос начинается с when, Present Perfect не используется.</p>\n<p><i>When did you see him?</i></p>\n<p>Today — неистёкший отрезок времени, поэтому с ним возможен Present Perfect.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Времена/Continuous",
+   "title": "Значение Continuous",
+   "content_html": "<p>Continuous означает, что действие происходит в указанный момент или отрезок времени (в процессе). Также подчёркивает отличие от обычного, привычного действия.</p>\n<p><i>I am reading now. / I usually read, but today I am writing.</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Времена/Continuous",
+   "title": "Continuous для ближайшего будущего",
+   "content_html": "<p>Второе значение Continuous — намерение или действие, запланированное на ближайшее будущее.</p>\n<p><i>I am having an examination tomorrow. — У меня завтра экзамен.</i></p>\n<p><i>I am going to Turkey. — Я еду в Турцию (собираюсь).</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Времена/Continuous",
+   "title": "Глаголы, которые не употребляются в Continuous",
+   "content_html": "<ul>\n<li>look в значении «выглядеть» не употребляется в Continuous: Do I look bad? — Я что, плохо выгляжу?</li>\n<li>hear не употребляется в Continuous, а listen — употребляется.</li>\n<li>Это связано с динамичностью глагола (см. «Высокодинамичные и низкодинамичные глаголы»).</li>\n</ul>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Времена/Perfect",
+   "title": "Present Perfect всегда связан с настоящим",
+   "content_html": "<p>Перфект всегда имеет связь с настоящим. Если ситуация уже не имеет статуса в настоящем (например, человек выступил в сенате и ушёл, и рассказывают о том, что произошло там, в той ситуации), используется Past Simple.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Времена/Perfect",
+   "title": "Present Perfect: с just, since, recently",
+   "content_html": "<p>После just чаще всего ставится Present Perfect. То же самое относится к since и recently.</p>\n<p><i>I have just seen him. / I haven't seen him since Monday. / I have recently moved.</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Времена/Perfect",
+   "title": "Перевод перфекта в значении предшествия",
+   "content_html": "<p>Перфект в значении предшествия (действие уже совершилось к моменту речи) мы часто переводим на русский настоящим временем.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Времена/Perfect",
+   "title": "Present Perfect с предлогом to: been to",
+   "content_html": "<p>С перфектом (have been) используется предлог to.</p>\n<p><i>I had never been to Rome.</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Времена/Perfect",
+   "title": "Past Perfect",
+   "content_html": "<p>Past Perfect означает, что действие завершилось прежде другого действия или какого-то момента в прошлом.</p>\n<p><i>He had left before I came.</i></p>\n<p>Past Perfect может использоваться с when, если when по смыслу похоже на after.</p>\n<p>После hardly употребляется Past Perfect и обратный порядок слов:</p>\n<p><i>Hardly had he come when…</i></p>\n<p>В условных предложениях о прошлом тоже используется Past Perfect: if he had not come (а не if he would not come).</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Времена/Perfect",
+   "title": "Future Perfect",
+   "content_html": "<p>Future Perfect означает, что действие завершится прежде другого действия или к определённому моменту в будущем.</p>\n<p><i>I will have finished by 5 o'clock.</i></p>\n<p>В разговорной речи часто нейтрализуется на Future Simple.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Времена/Perfect",
+   "title": "Perfect Continuous",
+   "content_html": "<p>Perfect Continuous передаёт идею предшествия или результата, но действие передаётся не как факт, а как процесс. Это гибридная форма: от Perfect она берёт предшествие или результат, от Continuous — процесс.</p>\n<p><i>I have been waiting for an hour.</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Модальные глаголы",
+   "title": "После модальных глаголов — инфинитив без to",
+   "content_html": "<p>Модальные глаголы передают идею долженствования и возможности. После них должен идти основной глагол, без него фраза звучит незавершённо (я могу плавать).</p>\n<p>После модальных глаголов используется голый инфинитив (без частицы to):</p>\n<ul>\n<li>can / could, may / might, must, shall / should, will / would</li>\n<li>Исключения с to: ought to, have to, be able to.</li>\n<li>Let — не модальный, но после него тоже нет to: I don't want to let it die. I will let you know.</li>\n</ul>\n<p><i>I can do it.</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Модальные глаголы",
+   "title": "Must",
+   "content_html": "<ul>\n<li>Строгое долженствование: закон, этическая норма.</li>\n<li>Значение вероятности: He must have visited. — Он, должно быть, приходил.</li>\n<li>must not — запрет (нельзя).</li>\n<li>В прошедшем времени must меняется на had to.</li>\n</ul>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Модальные глаголы",
+   "title": "Should и ought to",
+   "content_html": "<p>Should — мягкое долженствование: пожелание, совет, рекомендация (когда нет строгой необходимости).</p>\n<p>Ought to — модальный глагол, после которого идёт to. По стилю более литературный, по смыслу то же, что should.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Модальные глаголы",
+   "title": "Have to",
+   "content_html": "<p>Have to — долженствование.</p>\n<ul>\n<li>Стилистическое различие: может заменять must и быть равносильным по смыслу.</li>\n<li>Смысловое различие: долженствование в силу внешних обстоятельств. Переводится «приходится», «вынужден». Мне пришлось ехать в объезд в силу обстоятельств.</li>\n</ul>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Модальные глаголы",
+   "title": "Be to и be supposed to",
+   "content_html": "<p>Be + инфинитив (is to be) — долженствование в силу распоряжения свыше, по плану.</p>\n<p><i>He is to arrive at 5.</i></p>\n<p>To be supposed to — должен в силу ожиданий или договорённости, «по идее».</p>\n<p><i>You are supposed to be at work.</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Модальные глаголы",
+   "title": "May",
+   "content_html": "<p>Два значения:</p>\n<ul>\n<li>Возможность (о прошлом — через перфектные формы): Warm weather may have triggered something.</li>\n<li>Разрешение: May I ask?</li>\n</ul>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Модальные глаголы",
+   "title": "Can, could, be able to, might",
+   "content_html": "<p>Could может означать прошедшее время в изъявительном наклонении («мог») или настоящее время в условном наклонении («мог бы»). Условное наклонение часто используется для вежливой просьбы: I could not do that — я так не могу.</p>\n<p>В будущем времени, а также в перфектных временах can заменяется на to be able to.</p>\n<p>Might — похоже на could: «мог бы», «возможно».</p>\n<p>Take it с can — выдерживать: I could not take it anymore.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Модальные глаголы",
+   "title": "Will и would",
+   "content_html": "<ul>\n<li>will — будущее время.</li>\n<li>will — предположение в настоящем: That will be all. — Ну, на этом, наверное, всё.</li>\n<li>will — упорное, настойчивое действие в настоящем: It won't eat. — Она упорно отказывается есть.</li>\n<li>will — подчёркивание регулярности или привычности действия в настоящем.</li>\n<li>would — регулярное, привычное, ожидаемое действие в прошлом: it would vanish.</li>\n<li>used to — частое регулярное действие в прошлом, которое уже изменилось: I used to smoke (раньше курил, теперь нет).</li>\n</ul>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Модальные глаголы",
+   "title": "Shall",
+   "content_html": "<ul>\n<li>Сейчас shall используется в вопросах как запрос инструкции: What shall I do? — Что мне делать?</li>\n<li>Раньше shall использовалось с первым лицом, а с остальными — will.</li>\n<li>«Окрашенное будущее» — shall со вторым и третьим лицом придаёт высказыванию оттенок обещания или заверения. Это классическая грамматика, сейчас почти не используется: I assure you that you shall embrace someone dying of plague.</li>\n</ul>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Модальные глаголы",
+   "title": "Need как модальный глагол",
+   "content_html": "<p>Need — немодальный глагол, но может выступать в роли модального. Тогда после него не ставится to и отрицание строится без do.</p>\n<p><i>You needn't do it.</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Условное наклонение",
+   "title": "Что такое условное наклонение",
+   "content_html": "<p>Всё, что по-русски с «бы», — это условное наклонение: I would… — я бы…</p>\n<p>В условном наклонении нет разницы между настоящим и будущим — они сливаются в одно.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Условное наклонение",
+   "title": "Were для всех лиц",
+   "content_html": "<p>В условном наклонении после if говорится were, а не was — для всех лиц.</p>\n<p><i>If she WERE here… / If I were you…</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Условное наклонение",
+   "title": "Условное наклонение о прошлом",
+   "content_html": "<p>Условные предложения, относящиеся к прошедшему времени, содержат перфектные формы. После if — Past Perfect.</p>\n<p><i>If he had not come, … (а не if he would not come)</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Инфинитив, герундий, причастие",
+   "title": "Как переводится инфинитив",
+   "content_html": "<p>Английский инфинитив не всегда переводится как «что делать». Он может переводиться конструкцией будущего времени, с модальным значением (можно сделать) или долженствованием (с кем приходится воевать).</p>\n<p>Инфинитив может быть определением и отвечать на вопрос «какой?»: in years to come — в грядущие годы.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Инфинитив, герундий, причастие",
+   "title": "Сложное дополнение",
+   "content_html": "<p>Сложное дополнение образуется с помощью инфинитива: глагол + объект + инфинитив.</p>\n<p><i>I want you to know.</i></p>\n<p>Have + голый инфинитив — действие выполняется вместо кого-то или по чьему-то поручению: have somebody do something — договориться, чтобы кто-то сделал.</p>\n<p>Let + голый инфинитив: I will let you know.</p>\n<p>В американском варианте после help обычно используется голый инфинитив (help me do). Британцы так обычно не говорят.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Инфинитив, герундий, причастие",
+   "title": "Сложное подлежащее (seem to)",
+   "content_html": "<p><i>They seemed to fight a lot = It seemed they fought a lot. — Казалось, они много ссорились.</i></p>\n<p><em>Дополнено при переносе</em> (пример из разбора Departures).</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Инфинитив, герундий, причастие",
+   "title": "Герундий",
+   "content_html": "<p>Герундий — гибридная форма глагола и существительного, отвечает на вопрос «что делание».</p>\n<p>Герундий может быть пассивным: after being trapped.</p>\n<p>Герундий ставится после предлогов и некоторых глаголов: suspect of + герундий, keep somebody from doing, talk about staying on, try feeding it on fish, spend the summer studying.</p>\n<p>Keep + герундий означает продолжение действия или повтор: kept stealing — постоянно воровали.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Инфинитив, герундий, причастие",
+   "title": "Причастие I и причастие II",
+   "content_html": "<p>Причастие I (активное) — гибридная форма глагола и прилагательного. Отвечает на вопрос «что делающий?», «что делая?»: laughing — смеясь. The father shouted laughing.</p>\n<p>Причастие II (пассивное) отвечает на вопрос «что сделанный?»: washed — вымытый. Машина (что сделанная?) — купленная.</p>\n<p>Параллельные действия и причина:</p>\n<p><i>As it perfects us, it becomes a virtue. — два параллельных действия.</i></p>\n<p><i>Perfecting us, it becomes a virtue. — первое действие является причиной второго.</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Инфинитив, герундий, причастие",
+   "title": "Пассивный залог",
+   "content_html": "<p>В пассивном залоге подлежащее не выполняет действие, а действие выполняют над ним.</p>\n<p><i>The car was bought. — Машина была куплена.</i></p>\n<p>После пассива исполнитель вводится предлогом by.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Инфинитив, герундий, причастие",
+   "title": "To be about to do",
+   "content_html": "<p>To be about to do something — действие вот-вот произойдёт (или кто-то собирается это сделать).</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Предлоги и частицы",
+   "title": "In или at с местами",
+   "content_html": "<p>Если приезжаем в страну или город — предлог in: arrive in London.</p>\n<p>Если приезжаем в место внутри города — at: arrive at the station.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Предлоги и частицы",
+   "title": "Enter без предлога и enter into",
+   "content_html": "<p>С глаголом enter в буквальном смысле предлоги не используются: He enters Rome.</p>\n<p>В переносном смысле используется into:</p>\n<ul>\n<li>enter into details — вдаваться в детали</li>\n<li>enter into an agreement — заключить соглашение</li>\n</ul>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Предлоги и частицы",
+   "title": "Глаголы с особыми предлогами",
+   "content_html": "<ul>\n<li>wait FOR — ждать</li>\n<li>apologize TO — извиняться перед</li>\n<li>compliment ON — хвалить за</li>\n<li>kiss ON (the cheek) — целовать в</li>\n<li>sit AT (the table) — сидеть за</li>\n<li>listen TO — слушать</li>\n<li>send FOR — посылать за</li>\n<li>against — прислониться к чему-то (об что-то)</li>\n<li>in the arena, in the picture — НА арене, НА фото</li>\n<li>walk down the road — идти ПО дороге</li>\n<li>go red WITH anger — покраснеть ОТ гнева (в отличие от русского «от» — with, а не from)</li>\n<li>stand in front of — стоять перед</li>\n</ul>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Предлоги и частицы",
+   "title": "Предлог by после пассива",
+   "content_html": "<p>После пассивного залога используется предлог by, чтобы указать, кем было выполнено действие.</p>\n<p><i>Rome was founded by…</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Предлоги и частицы",
+   "title": "Time в значении «раз» — без предлога",
+   "content_html": "<p>Если time употребляется в значении «раз», а не «время», предлог не используется: this time, next time, one more time.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Предлоги и частицы",
+   "title": "Частицы on, off, up после глагола",
+   "content_html": "<ul>\n<li>on после глагола показывает продолжение действия: walk on, stay on, go on.</li>\n<li>stay после глагола тоже может обозначать продолжение действия.</li>\n<li>off — удаление или отделение: take off, cut off.</li>\n<li>up — оттенок завершения действия: eat up — доедайте.</li>\n<li>one's head off — без конца, до упаду (с физическими действиями): laugh one's head off.</li>\n</ul>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Артикли и существительные",
+   "title": "Артикль a не ставится перед множественным числом",
+   "content_html": "<p>Неопределённый артикль a/an не ставится перед существительными во множественном числе.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Артикли и существительные",
+   "title": "Артикль с именами собственными",
+   "content_html": "<p>Артикль используется с именами собственными, чтобы уточнить, что это конкретный человек: Ты знаешь того самого Васю? — the Vasya.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Артикли и существительные",
+   "title": "Годы: the 1980s",
+   "content_html": "<p>Перед десятилетиями всегда ставится артикль и окончание множественного числа: the 1980s.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Артикли и существительные",
+   "title": "Групповые понятия (family, team)",
+   "content_html": "<p>Слова, передающие групповые понятия (family, team и т. д.), могут употребляться с глаголом во множественном числе, если акцент ставится на множественности членов группы, а не на её единстве.</p>\n<p><i>My family are all doctors.</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Артикли и существительные",
+   "title": "Латинское множественное число",
+   "content_html": "<p>Слова латинского происхождения во множественном числе часто имеют латинское окончание:</p>\n<ul>\n<li>bacterium — bacteria</li>\n<li>millennium — millennia</li>\n</ul>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Артикли и существительные",
+   "title": "All day long или the whole day",
+   "content_html": "<p>Когда говорим «весь», можно сказать the whole evening или all evening long, the whole day или all day long. В первом случае есть артикль, во втором — нет.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Артикли и существительные",
+   "title": "Little и a little",
+   "content_html": "<p>Little — мало, нехватка, нужно больше.</p>\n<p>A little — немного, но в целом хватает.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Артикли и существительные",
+   "title": "No и none of",
+   "content_html": "<p>No перед существительным означает «ни один, никакой»: No Roman army — ни одна римская армия.</p>\n<p>None of используется, когда речь идёт о трёх и более предметах.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Артикли и существительные",
+   "title": "Притяжательный падеж имён на -s",
+   "content_html": "<p>В американском английском — Les', в британском — Les's.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Местоимения",
+   "title": "Число указательного местоимения",
+   "content_html": "<p>Число указательного местоимения зависит от числа существительного. Нельзя сказать this are wishes — только these wishes.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Местоимения",
+   "title": "Возвратные и абсолютные местоимения",
+   "content_html": "<p>Возвратные местоимения (himself, myself…) — действие направлено на самого себя.</p>\n<p>Абсолютные местоимения: mine, yours, his, hers, ours, theirs.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Местоимения",
+   "title": "Any в отрицаниях и двойное отрицание",
+   "content_html": "<p>В отрицательных предложениях используется any, а не some.</p>\n<p><i>She never threw ANYthing away. / I do not know anyone in Greece.</i></p>\n<p>В английском нет двойного отрицания: never… nothing нельзя. Можно never, ever.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Местоимения",
+   "title": "You в безличных предложениях",
+   "content_html": "<p>В английском you может соответствовать русским безличным предложениям.</p>\n<p><i>You could only whisper about it. — Об этом можно было только шептать.</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Местоимения",
+   "title": "Местоимение внутри фразового глагола",
+   "content_html": "<p>При составных (фразовых) глаголах местоимение ставится строго внутрь: pick it up, throw it away (не throw away it).</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Строение предложения",
+   "title": "Отрицание стремится к началу предложения",
+   "content_html": "<p>В английском отрицание смещается ближе к началу предложения.</p>\n<p><i>He DID NOT think it was very funny. — Он подумал, что это не очень смешно.</i></p>\n<p><i>You don't look really fabulous. — Ты выглядишь не очень-то сказочно.</i></p>\n<p><i>You did not stop by just to see me. — Ты ведь зашла не просто чтобы увидеть меня?</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Строение предложения",
+   "title": "Вопрос к подлежащему",
+   "content_html": "<p>В вопросе к подлежащему порядок слов прямой, как в обычном предложении, без do.</p>\n<p><i>Who knows it?</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Строение предложения",
+   "title": "Прямой порядок слов в косвенном вопросе",
+   "content_html": "<p><i>I know what species it is. / You know how things are going.</i></p>\n<p><em>Дополнено при переносе</em> (пример из разбора Departures): после what, how и т. д. внутри предложения — прямой порядок слов.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Строение предложения",
+   "title": "Формальное подлежащее it",
+   "content_html": "<p>It is impossible. It is late. — it здесь формальное подлежащее, оно не переводится.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Строение предложения",
+   "title": "There is / there are",
+   "content_html": "<p>Речевой оборот «есть, имеется»: There is a book on the table.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Строение предложения",
+   "title": "Инверсия",
+   "content_html": "<p>Умышленное изменение порядка слов называется инверсией. Используется, чтобы поставить акцент на отдельные слова: из-за того что слово не на своём месте, оно привлекает больше внимания (Fate of Rome…).</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Строение предложения",
+   "title": "Эллипсис",
+   "content_html": "<p>Эллипсис — умышленное опущение слов, которые понятны по смыслу.</p>\n<p><i>(You) want to be my date? / (It) must be important.</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Строение предложения",
+   "title": "Эмфатические конструкции",
+   "content_html": "<p>Эмфатический — выразительный, подчёркивающий.</p>\n<ul>\n<li>I am the one who… — именно я, а не кто-то другой: Emma, your poem was best, but I was the one who went pony-trekking. — Победила ты, а поехала кататься я.</li>\n<li>You're the one… — это ведь ТЫ…</li>\n<li>It was he who did it. — Именно он, никто иной, сделал это.</li>\n<li>Глагол do перед смысловым глаголом добавляется для усиления: It does seem crazy. They did love each other.</li>\n</ul>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Строение предложения",
+   "title": "Разделительный вопрос (с хвостиком)",
+   "content_html": "<p>Вначале утверждение, потом отрицательный «хвостик».</p>\n<p><i>This is a pleasant fiction, isn't it?</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Строение предложения",
+   "title": "Союз that часто опускается",
+   "content_html": "<p><i>The book (that) I am reading — книга, которую я читаю.</i></p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Строение предложения",
+   "title": "So: следствие и цель",
+   "content_html": "<p>So передаёт идею следствия (поэтому), но может передавать и цель — тогда переводится «чтобы».</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Строение предложения",
+   "title": "Like и as",
+   "content_html": "<p>В разговорном языке like и as могут смешиваться, однако like означает подобие (как будто), а as — «в качестве». As a hero — ты уже герой, а не как будто герой.</p>\n<p>Если like означает «нравится» — в Simple используем do: Do I like him? — Он мне нравится?</p>\n<p>Если like означает «быть похожим» — используем be: Am I like him? — Я похож на него?</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Строение предложения",
+   "title": "Глаголы перехода состояния",
+   "content_html": "<ul>\n<li>become — с существительными: он стал КЕМ? — He became a doctor.</li>\n<li>grow — постепенное изменение (с возрастом и т. п.): grow old.</li>\n<li>go — go blind / deaf — ослепнуть, оглохнуть.</li>\n<li>turn — с цветами и политическими идеологиями: He turned communist.</li>\n<li>get — становиться (самое общее): get angry.</li>\n</ul>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Строение предложения",
+   "title": "Have got и have",
+   "content_html": "<p>I have got — то же самое, что I have, по смыслу, но по стилю они разные: have got — более разговорное и британское.</p>\n<p>Got, have, gotta — разговорные формы: you gotta = you have to.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Словообразование",
+   "title": "Суффиксы -ly, -y, -tion",
+   "content_html": "<ul>\n<li>-ly образует из прилагательного наречие: angry → angrily, silent → silently.</li>\n<li>-y образует из существительного прилагательное: fun → funny.</li>\n<li>-tion образует из глагола существительное: examine → examination.</li>\n</ul>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Словообразование",
+   "title": "Приставки un- и en-",
+   "content_html": "<ul>\n<li>un- означает отрицание или противоположность: pleasant → unpleasant.</li>\n<li>en- означает «ввести в состояние»: courage → encourage (поощрять), danger → endanger (подвергать опасности), endangered species.</li>\n</ul>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Словообразование",
+   "title": "Степени сравнения прилагательных",
+   "content_html": "<ul>\n<li>Положительная (positive), сравнительная (comparative) и превосходная (superlative) степени.</li>\n<li>К односложным прилагательным добавляются окончания -er / -est: bigger, smarter.</li>\n<li>Перед многосложными ставится more / most.</li>\n<li>Двусложные меняются либо по одному, либо по другому правилу; если двусложное оканчивается на -y, к нему добавляется окончание: happy → happier.</li>\n</ul>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Фонетика и произношение",
+   "title": "Монофтонги, дифтонги, трифтонги",
+   "content_html": "<ul>\n<li>Монофтонг — один звук, один слог.</li>\n<li>Дифтонг — двузвучие: два звука как один слог, например «оу».</li>\n<li>Трифтонг — три разных звука в одном слоге.</li>\n</ul>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Фонетика и произношение",
+   "title": "Редуцированный звук",
+   "content_html": "<p>Редуцированный звук — безударный гласный, который произносится механически, «по затуханию»: actress /ˈæktrəs/.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Фонетика и произношение",
+   "title": "Буквосочетания -ur, -ir, -er",
+   "content_html": "<p>-ur, -ir, -er читаются одинаково, как в слове fur /ɜː/.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Фонетика и произношение",
+   "title": "Греческие слова: ph и ch",
+   "content_html": "<p>В словах греческого происхождения звук «ф» передаётся через ph: emphatic.</p>\n<p>Ch в греческих словах произносится как «к»: school.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Фонетика и произношение",
+   "title": "Без придыхания после s",
+   "content_html": "<p>Если перед p, t, k стоит s, придыхание не используется: Stanley — не «стхэнли», а «стэнли».</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Фонетика и произношение",
+   "title": "Омофоны",
+   "content_html": "<p>Омофоны — слова, которые звучат одинаково, но пишутся по-разному: plain / plane.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Фонетика и произношение",
+   "title": "Что такое фонетика",
+   "content_html": "<p>Фонетика — раздел лингвистики, который изучает звуковой строй языка.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Стилистика и лексика",
+   "title": "Стили языка",
+   "content_html": "<p>Стиль языка в общем делится на: нейтральный (средний, разговорный), высокий (литературный, официальный, письменный) и низкий (жаргон и нецензурная речь).</p>\n<p>Английский очень синонимичен, поэтому для разговорного стиля лучше выбирать слова германского происхождения, а слова латинского и греческого происхождения относятся к высокому стилю:</p>\n<ul>\n<li>return — come back</li>\n<li>enter — come in</li>\n</ul>\n<p>Чёткого разделения нет, слова могут переходить из одного стиля в другой.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Стилистика и лексика",
+   "title": "Этимология и интерференция",
+   "content_html": "<p>Этимология — раздел лингвистики, изучающий происхождение слов.</p>\n<p>Интерференция — влияние родного языка на изучаемый иностранный.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Стилистика и лексика",
+   "title": "Further и farther",
+   "content_html": "<p>Farther — буквально о дистанции (дальше по расстоянию). Further — и о расстоянии, и в переносном смысле (дальнейший): further threat.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Стилистика и лексика",
+   "title": "Fast, quick, rapid",
+   "content_html": "<ul>\n<li>fast — акцент на скорости.</li>\n<li>quick — акцент на времени (быстро, недолго).</li>\n<li>rapid — акцент на сопутствующих изменениях (стремительный).</li>\n</ul>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Стилистика и лексика",
+   "title": "Although и though",
+   "content_html": "<p>Although — «хотя» в письменной, литературной речи. Though — разговорный вариант.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Разборы текстов",
+   "title": "Departures — грамматика по слайдам",
+   "content_html": "<ul>\n<li>I could see it was still alive — согласование времён.</li>\n<li>I don't want to let it die; I will let you know — после let инфинитив без to.</li>\n<li>I know what species it is; you know how things are going — прямой порядок слов в косвенном вопросе.</li>\n<li>I do not know anyone in Greece — any в отрицательных предложениях.</li>\n<li>It does seem crazy; they did love each other — do для усиления (эмфаза).</li>\n<li>What shall I do? — shall как запрос инструкции.</li>\n<li>How do I get the food down its throat? — вопрос с do.</li>\n<li>skinny (sticky, runny) — суффикс -y образует прилагательное.</li>\n<li>They seemed to fight a lot = It seemed they fought a lot — сложное подлежащее.</li>\n<li>She talked about staying on; try feeding it on fish — герундий после предлога и глагола, on = продолжение.</li>\n<li>She spent the summer studying Greek architecture — spend + -ing.</li>\n<li>It won't eat — will как упорное действие: «упорно отказывается есть».</li>\n<li>Don't be upset if it doesn't make it — после if будущее время не ставится; make it — выжить, справиться.</li>\n</ul>\n<p>В конспекте пояснения к слайдам были пустыми — краткие пояснения дополнены при переносе по правилам из этого же словаря.</p>",
+   "tags": "старый словарь"
+  },
+  {
+   "folder": "Разборы текстов",
+   "title": "April Fool — грамматика по слайдам",
+   "content_html": "<ul>\n<li>The father shouted laughing — причастие I: «что делая?» — смеясь.</li>\n<li>I have got a French examination — have got = have, но разговорнее и по-британски; местоимение внутри фразового глагола; согласование времён.</li>\n<li>He did not think it was very funny — отрицание смещается к началу.</li>\n<li>I don't know him to know (так записано в конспекте) — сложное дополнение образуется с помощью инфинитива to know.</li>\n<li>(It) must be important — эллипсис.</li>\n<li>angrily, silently — суффикс -ly: из прилагательного наречие.</li>\n<li>funny — суффикс -y: из существительного прилагательное.</li>\n<li>He went red with anger — with, а не from, как в русском «от».</li>\n<li>examination — суффикс -tion: из глагола существительное.</li>\n</ul>",
+   "tags": "старый словарь"
+  }
+ ]
+}
