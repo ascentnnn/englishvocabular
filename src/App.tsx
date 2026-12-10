@@ -1,6 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { BrowserRouter, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { api, type User } from './lib/api'
+import { api, ApiError, type User } from './lib/api'
 import { Icon, ToastProvider } from './components/ui'
 import { WordsProvider } from './components/hover'
 import { SearchPalette } from './components/SearchPalette'
@@ -28,29 +28,60 @@ export default function App() {
 }
 
 function Gate() {
-  const [state, setState] = useState<'loading' | 'setup' | 'login' | 'in'>('loading')
+  const [state, setState] = useState<'loading' | 'setup' | 'login' | 'in' | 'offline'>('loading')
   const [me, setMe] = useState<Me | null>(null)
+  const stateRef = useRef(state)
+  stateRef.current = state
   const check = useCallback(async () => {
-    try {
-      const m = await api<Me>('/auth/me')
-      setMe(m)
-      setState('in')
-    } catch {
+    // Вход сбрасываем только если сервер прямо ответил «нужно войти» (401).
+    // Плохая связь на телефоне (после сворачивания, в метро) — не повод выкидывать: пробуем ещё раз.
+    for (let attempt = 0; ; attempt++) {
       try {
-        const s = await api<{ needsSetup: boolean }>('/setup')
-        setState(s.needsSetup ? 'setup' : 'login')
-      } catch {
-        setState('login')
+        const m = await api<Me>('/auth/me')
+        setMe(m)
+        setState('in')
+        return
+      } catch (e) {
+        if (e instanceof ApiError && e.status === 401) break
+        if (attempt >= 5) {
+          setState((s) => (s === 'in' ? s : 'offline'))
+          return
+        }
+        await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)))
       }
+    }
+    try {
+      const s = await api<{ needsSetup: boolean }>('/setup')
+      setState(s.needsSetup ? 'setup' : 'login')
+    } catch {
+      setState('login')
     }
   }, [])
   useEffect(() => {
     check()
-    const lost = () => setState('login')
+    // какой-то запрос получил 401 — перепроверяем, а не выкидываем сразу
+    const lost = () => check()
     window.addEventListener('auth-lost', lost)
-    return () => window.removeEventListener('auth-lost', lost)
+    const back = () => {
+      if (document.visibilityState === 'visible' && stateRef.current === 'offline') {
+        setState('loading')
+        check()
+      }
+    }
+    document.addEventListener('visibilitychange', back)
+    window.addEventListener('online', back)
+    return () => (window.removeEventListener('auth-lost', lost), document.removeEventListener('visibilitychange', back), window.removeEventListener('online', back))
   }, [check])
 
+  if (state === 'offline')
+    return (
+      <div className="auth muted" style={{ flexDirection: 'column', gap: 12 }}>
+        Нет связи с сайтом. Проверьте интернет.
+        <button className="btn primary" onClick={() => (setState('loading'), check())}>
+          Повторить
+        </button>
+      </div>
+    )
   if (state === 'loading') return <div className="auth muted">Загрузка…</div>
   if (state === 'setup') return <SetupPage onDone={check} />
   if (state === 'login') return <LoginPage onDone={check} />

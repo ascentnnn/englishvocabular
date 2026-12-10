@@ -5,6 +5,8 @@ import { Icon, useToast , PasswordInput } from '../components/ui'
 import { useMe } from '../App'
 import { getPrefs, setPrefs, type Prefs } from '../lib/prefs'
 import { speak } from '../lib/dict'
+import { parseImportFile, runImport, type ImportFile } from '../lib/importer'
+import { plural } from '../lib/api'
 
 export function ProfilePage() {
   const { me } = useMe()
@@ -100,6 +102,7 @@ export function ProfilePage() {
           {progress && <span className="muted small">{progress}</span>}
         </div>
       </section>
+      <ImportBlock />
       <section className="block panel pad">
         <h2>Сменить пароль</h2>
         <form className="stack" onSubmit={change} style={{ maxWidth: 360 }}>
@@ -120,5 +123,70 @@ export function ProfilePage() {
         </form>
       </section>
     </div>
+  )
+}
+
+function ImportBlock() {
+  const toast = useToast()
+  const [data, setData] = useState<ImportFile | null>(null)
+  const [name, setName] = useState('')
+  const [auto, setAuto] = useState(true)
+  const [progress, setProgress] = useState('')
+  const [result, setResult] = useState('')
+  const pick = async (f: File | undefined) => {
+    setResult('')
+    setData(null)
+    if (!f) return
+    try {
+      setData(parseImportFile(await f.text()))
+      setName(f.name)
+    } catch (e: any) {
+      toast(e.message, true)
+    }
+  }
+  const go = async () => {
+    if (!data) return
+    try {
+      const r = await runImport(data, { lookup: auto }, setProgress)
+      const parts = [
+        `Слов добавлено: ${r.wordsAdded}` + (r.wordsSkipped ? ` (уже были: ${r.wordsSkipped})` : ''),
+        `Правил добавлено: ${r.rulesAdded}` + (r.rulesSkipped ? ` (уже были: ${r.rulesSkipped})` : ''),
+        r.foldersCreated ? `Новых папок: ${r.foldersCreated}` : '',
+      ].filter(Boolean)
+      setResult(parts.join('. ') + '.')
+      toast('Загрузка завершена')
+      setData(null)
+    } catch (e: any) {
+      toast(e.message + '. Можно загрузить файл ещё раз: то, что уже сохранилось, не задвоится.', true)
+    }
+    setProgress('')
+  }
+  const nw = data?.words?.length || 0
+  const nr = data?.rules?.length || 0
+  return (
+    <section className="block panel pad">
+      <h2>Загрузить слова и правила из файла</h2>
+      <p className="muted">
+        Готовый файл .json (например, перенесённый старый словарь). Слова попадут в словарь, правила разложатся по папкам. Слова, которые уже есть, и такие же правила второй раз не добавятся.
+      </p>
+      <div className="stack">
+        <input type="file" accept=".json,application/json" onChange={(e) => pick(e.target.files?.[0])} disabled={!!progress} />
+        {data && (
+          <div className="muted small">
+            {data.title || name}: {plural(nw, 'слово', 'слова', 'слов')}, {plural(nr, 'правило', 'правила', 'правил')}
+          </div>
+        )}
+        <label className="row small">
+          <input type="checkbox" className="cbx" checked={auto} onChange={(e) => setAuto(e.target.checked)} disabled={!!progress} /> Подтянуть транскрипцию, звук, определение и уровень (дольше: несколько минут на тысячу слов)
+        </label>
+        <div className="row">
+          <button className="btn primary" onClick={go} disabled={!data || !!progress}>
+            <Icon name="upload" /> Загрузить
+          </button>
+          {progress && <span className="muted small">{progress} — не закрывайте страницу</span>}
+        </div>
+        {result && <div className="small">{result}</div>}
+      </div>
+    </section>
   )
 }
