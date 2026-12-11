@@ -21,7 +21,7 @@ import {
   runBackup,
 } from './lib'
 
-type Vars = { user: User; lang: 'en' | 'de' }
+type Vars = { user: User; lang: 'en' | 'de'; realAdmin?: User }
 type C = Context<{ Bindings: Env; Variables: Vars }>
 
 const app = new Hono<{ Bindings: Env; Variables: Vars }>().basePath('/api')
@@ -160,12 +160,22 @@ app.use('*', async (c, next) => {
   }
   const { exp: _exp, ...user } = u
   c.set('user', user)
+  // Администратор может работать в чужом аккаунте («Войти как»): браузер ставит cookie vs_act с id человека.
+  // Проверяем, что настоящий вошедший — администратор; админка при этом недоступна, пока не вернётся в свой аккаунт.
+  const act = Number(c.req.header('x-act-as') || getCookie(c, 'vs_act') || 0)
+  if (act && user.is_admin && act !== user.id) {
+    const target = await c.env.DB.prepare('SELECT id, login, name, is_admin FROM users WHERE id = ?').bind(act).first<User>()
+    if (target) {
+      c.set('realAdmin', user)
+      c.set('user', { ...target, is_admin: 0 })
+    }
+  }
   // Какой словарь открыт: английский или немецкий. Браузер присылает заголовок X-Lang.
   c.set('lang', c.req.header('x-lang') === 'de' ? 'de' : 'en')
   await next()
 })
 
-app.get('/auth/me', (c) => c.json({ user: c.get('user'), passwordView: !!c.env.PASSWORD_VIEW_KEY, storage: c.env.FILES ? 'r2' : 'd1' }))
+app.get('/auth/me', (c) => c.json({ user: c.get('user'), actingAs: c.get('realAdmin') ? { adminName: c.get('realAdmin')!.name || c.get('realAdmin')!.login } : null, passwordView: !!c.env.PASSWORD_VIEW_KEY, storage: c.env.FILES ? 'r2' : 'd1' }))
 
 app.post('/auth/password', async (c) => {
   const { oldPassword, newPassword } = await c.req.json<{ oldPassword: string; newPassword: string }>()
@@ -194,6 +204,30 @@ admin.get('/users', async (c) => {
      FROM users u ORDER BY u.approved DESC, u.id`,
   ).all()
   return c.json({ users: r.results })
+})
+
+// Отправить слова другому человеку (копии, в текущий язык). Слова, которые у него уже есть, пропускаем.
+admin.post('/users/:id/words', async (c) => {
+  const to = Number(c.req.param('id'))
+  const u = await c.env.DB.prepare('SELECT id FROM users WHERE id = ?').bind(to).first()
+  if (!u) return c.json({ error: 'Пользователь не найден' }, 404)
+  const b = await c.req.json<any>()
+  const items: any[] = (Array.isArray(b.words) ? b.words : []).slice(0, 2000)
+  const lang = c.get('lang')
+  const have = await c.env.DB.prepare('SELECT lower(word) AS w FROM words WHERE user_id = ? AND lang = ?').bind(to, lang).all<{ w: string }>()
+  const seen = new Set(have.results.map((r) => r.w))
+  const t = now()
+  const rows: unknown[][] = []
+  for (const it of items) {
+    const v = wordValues({ ...it, status: 0, starred: 0 })
+    const k = String(v.word).toLowerCase()
+    if (!v.word || seen.has(k)) continue
+    seen.add(k)
+    rows.push([to, lang, ...WORD_FIELDS.map((f) => v[f]), v.search, t + rows.length, t + rows.length])
+  }
+  const stmts = insertStatements(c.env.DB, 'words', ['user_id', 'lang', ...WORD_FIELDS, 'search', 'created_at', 'updated_at'], rows)
+  for (let i = 0; i < stmts.length; i += 40) await c.env.DB.batch(stmts.slice(i, i + 40))
+  return c.json({ added: rows.length, skipped: items.length - rows.length })
 })
 
 admin.post('/users/:id/ban', async (c) => {

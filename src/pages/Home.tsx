@@ -25,9 +25,15 @@ export function HomePage() {
   )
   const [sets, rules, films] = data.data || [{ sets: [] }, { rules: [] }, { films: [] }]
   const [open, setOpen] = useState<Set<number>>(new Set())
-  const learning = words.filter((w) => w.status === 1)
-  const review = (learning.length ? learning : words.filter((w) => w.status === 0)).slice(0, 12)
-  const learned = words.filter((w) => w.status === 2).length
+  // 12 слов на сегодня: каждый день свой набор (перемешиваем по дате), без статусов
+  const day = new Date().toISOString().slice(0, 10)
+  const hash = (n: number) => {
+    let h = 2166136261
+    for (const ch of day + n) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)
+    return h >>> 0
+  }
+  const review = [...words].sort((a, b) => hash(a.id) - hash(b.id)).slice(0, 12)
+  const learning = review
 
   const reviewAsCards = () => {
     sessionStorage.setItem('draft-cards', JSON.stringify(review.map((w) => ({ term: w.word, definition: w.translation || w.definition, word_id: w.id }))))

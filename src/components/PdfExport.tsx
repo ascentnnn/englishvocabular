@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { plural, type Word } from '../lib/api'
 import { getPrefs } from '../lib/prefs'
+import { isDe } from '../lib/lang'
 import { Icon, Modal, useToast } from './ui'
 
 // Экспорт выбранных слов в PDF «для зубрёжки» в стиле сайта.
@@ -19,45 +20,59 @@ function pages<T>(rows: T[], first: number, rest: number): T[][] {
   return out.filter((p, i) => p.length || i === 0)
 }
 
+const ART: Record<string, string> = { m: 'der', f: 'die', n: 'das', pl: 'die' }
+const ART_C: Record<string, string> = { m: '#1f55e0', f: '#c2362f', n: '#0b7a46', pl: '#5f6670' }
+
+function ipaOf(w: Word, o: Opts) {
+  return o.voice === 'us' ? w.transcription_us || w.transcription_uk : w.transcription_uk || w.transcription_us
+}
+
+// Страница: маленькая шапка (название, число слов, дата) и крупная таблица с линиями — удобно повторять и закрывать колонку рукой.
 function Sheet({ words, o, accent, pageNo, total, startIndex, first, count }: { words: Word[]; o: Opts; accent: string; pageNo: number; total: number; startIndex: number; first: boolean; count: number }) {
   const date = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })
   const half = o.cols === 2 ? Math.ceil(words.length / 2) : words.length
   const columns = o.cols === 2 ? [words.slice(0, half), words.slice(half)] : [words]
   return (
-    <div className="pdf-page" style={{ ['--acc' as string]: accent, ['--acc-soft' as string]: accent + 'b3' }}>
-      <div className="pdf-top">
-        <span className="pdf-brand">
-          <i /> Словарик
-        </span>
-        <span className="pdf-pn">
-          {pageNo} / {total}
-        </span>
-      </div>
-      {first && (
-        <div className="pdf-head">
+    <div className="pdf-page" style={{ ['--acc' as string]: accent }}>
+      <div className="pdf-head2">
+        <div>
           <h1>{o.title || 'Слова для повторения'}</h1>
           <p>
-            {plural(count, 'слово', 'слова', 'слов')}, {date}
-            {o.translation === 'hide' ? ', перевод скрыт: впишите его сами' : ''}
+            {plural(count, 'слово', 'слова', 'слов')} · {date}
+            {o.translation === 'hide' ? ' · перевод впишите сами' : ''}
           </p>
         </div>
-      )}
+        <span className="pdf-pn">
+          Словарик · {pageNo}/{total}
+        </span>
+      </div>
       <div className={'pdf-cols c' + o.cols}>
         {columns.map((col, ci) => (
-          <ol key={ci} className="pdf-list" start={startIndex + 1 + (ci ? half : 0)}>
-            {col.map((w, i) => (
-              <li key={w.id}>
-                <span className="pdf-n">{startIndex + 1 + (ci ? half : 0) + i}</span>
-                <span className="pdf-w">
-                  <b>{w.word}</b>
-                  {o.transcription && (o.voice === 'us' ? w.transcription_us || w.transcription_uk : w.transcription_uk || w.transcription_us) && (
-                    <em>{o.voice === 'us' ? w.transcription_us || w.transcription_uk : w.transcription_uk || w.transcription_us}</em>
-                  )}
-                </span>
-                <span className={'pdf-t' + (o.translation === 'hide' ? ' blank' : '')}>{o.translation === 'hide' ? '' : w.translation || w.definition}</span>
-              </li>
-            ))}
-          </ol>
+          <table key={ci} className="pdf-table">
+            <thead>
+              <tr>
+                <th className="n">№</th>
+                <th>Слово</th>
+                <th>Перевод</th>
+              </tr>
+            </thead>
+            <tbody>
+              {col.map((w, i) => (
+                <tr key={w.id}>
+                  <td className="n">{startIndex + 1 + (ci ? half : 0) + i}</td>
+                  <td className="w">
+                    <b>
+                      {w.gender && ART[w.gender] && <span style={{ color: ART_C[w.gender] }}>{ART[w.gender]} </span>}
+                      {w.word}
+                    </b>
+                    {o.transcription && ipaOf(w, o) && <em>{ipaOf(w, o)}</em>}
+                    {w.plural && <em className="pl">{w.plural}</em>}
+                  </td>
+                  <td className={'t' + (o.translation === 'hide' ? ' blank' : '')}>{o.translation === 'hide' ? '' : w.translation || w.definition}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         ))}
       </div>
     </div>
@@ -75,7 +90,7 @@ export function PdfExport({ words, onClose }: { words: Word[]; onClose: () => vo
   const shot = useRef<HTMLDivElement>(null)
 
   const perRow = o.cols === 2 ? 2 : 1
-  const chunks = useMemo(() => pages(words, 17 * perRow, 20 * perRow), [words, perRow])
+  const chunks = useMemo(() => pages(words, 15 * perRow, 15 * perRow), [words, perRow])
   const starts = chunks.map((_, i) => chunks.slice(0, i).reduce((a, c) => a + c.length, 0))
 
   useLayoutEffect(() => {
@@ -163,7 +178,7 @@ export function PdfExport({ words, onClose }: { words: Word[]; onClose: () => vo
             </div>
           </div>
           <label className="row small" style={{ gap: 8 }}>
-            <input type="checkbox" className="cbx" checked={o.transcription} onChange={(e) => setO({ ...o, transcription: e.target.checked })} /> Транскрипция ({o.voice === 'us' ? 'американская' : 'британская'})
+            <input type="checkbox" className="cbx" checked={o.transcription} onChange={(e) => setO({ ...o, transcription: e.target.checked })} /> {isDe() ? 'Произношение' : `Транскрипция (${o.voice === 'us' ? 'американская' : 'британская'})`}
           </label>
         </div>
         <div className="pdf-preview" ref={wrap} aria-label="Предпросмотр PDF">

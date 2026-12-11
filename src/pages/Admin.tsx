@@ -18,6 +18,12 @@ export function AdminPage() {
   const users = useAsync(() => api<{ users: U[] }>('/admin/users'), [])
   const backups = useAsync(() => api<{ backups: any[]; configured: boolean }>('/admin/backups'), [])
   const [shown, setShown] = useState<Record<number, string>>({})
+  // «Войти в аккаунт»: сайт открывается как у этого человека, с полным доступом. Вернуться — кнопкой в жёлтой полосе сверху.
+  const actAs = (u: U) => {
+    document.cookie = `vs_act=${u.id}; path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`
+    sessionStorage.setItem('act-name', u.name || u.login)
+    location.href = '/'
+  }
   const ban = async (u: U, banned: boolean) => {
     if (banned && !confirm(`Заблокировать ${u.login}? Пользователь сразу выйдет и не сможет войти, пока вы не разблокируете. Его данные сохранятся.`)) return
     try {
@@ -143,7 +149,12 @@ export function AdminPage() {
                     {u.words} сл. · {u.sets} наб. · {u.rules} прав. · {u.films} през.
                   </td>
                   <td className="muted small">{u.last_login ? fmtDate(u.last_login) : 'ещё не входил'}</td>
-                  <td style={{ whiteSpace: 'nowrap' }}>
+                  <td className="admin-acts">
+                    {u.id !== me.user.id && (
+                      <button className="btn sm accent" onClick={() => actAs(u)} title="Открыть сайт от имени этого человека: его слова, карточки, правила и файлы">
+                        <Icon name="user" /> Войти в аккаунт
+                      </button>
+                    )}
                     {u.id !== me.user.id && !u.is_admin && (
                       <button className={'btn sm' + (u.approved ? ' ghost danger' : ' primary')} onClick={() => ban(u, !!u.approved)}>
                         {u.approved ? 'Заблокировать' : 'Разблокировать'}
@@ -153,8 +164,8 @@ export function AdminPage() {
                       <Icon name="edit" />
                     </button>
                     {u.id !== me.user.id && (
-                      <button className="btn ghost icon danger" onClick={() => remove(u)} aria-label="Удалить">
-                        <Icon name="trash" />
+                      <button className="btn sm ghost danger" onClick={() => remove(u)}>
+                        <Icon name="trash" /> Удалить профиль
                       </button>
                     )}
                   </td>

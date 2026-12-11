@@ -14,7 +14,7 @@ import { AdminPage } from './pages/Admin'
 import { ProfilePage } from './pages/Profile'
 import { HomePage } from './pages/Home'
 
-type Me = { user: User; passwordView: boolean; storage: string }
+type Me = { user: User; passwordView: boolean; storage: string; actingAs?: { adminName: string } | null }
 const MeCtx = createContext<{ me: Me; refresh: () => void } | null>(null)
 export const useMe = () => useContext(MeCtx)!
 
@@ -185,7 +185,12 @@ function Shell({ children }: { children: ReactNode }) {
     window.addEventListener('keydown', h)
     return () => window.removeEventListener('keydown', h)
   }, [])
+  const stopActing = () => {
+    document.cookie = 'vs_act=; Max-Age=0; path=/'
+    location.href = '/admin'
+  }
   const logout = async () => {
+    if (me.actingAs) return stopActing()
     await api('/auth/logout', { body: {} }).catch(() => {})
     setToken()
     location.href = '/'
@@ -274,6 +279,17 @@ function Shell({ children }: { children: ReactNode }) {
       </header>
 
       <main className="main" id="main">
+        {me.actingAs && (
+          <div className="acting" role="status">
+            <Icon name="user" />
+            <span>
+              Вы в аккаунте <b>{name}</b> с полным доступом: всё, что вы меняете, меняется у него.
+            </span>
+            <button className="btn sm primary" onClick={stopActing}>
+              Вернуться в свой аккаунт
+            </button>
+          </div>
+        )}
         <div className="route" key={loc.pathname.split('/').slice(0, 3).join('/')}>
           {children}
         </div>

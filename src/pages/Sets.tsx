@@ -308,7 +308,6 @@ function PickWords({ exclude, onClose, onAdd }: { exclude: Set<string>; onClose:
   const { words } = useWords()
   const [q, setQ] = useState('')
   const [tag, setTag] = useState('')
-  const [status, setStatus] = useState('')
   const [sel, setSel] = useState<Set<number>>(new Set())
   const [reverse, setReverse] = useState(false)
   const tags = useMemo(() => Array.from(new Set(words.flatMap((w) => w.tags.split(',').map((t) => t.trim()).filter(Boolean)))).sort(), [words])
@@ -317,7 +316,7 @@ function PickWords({ exclude, onClose, onAdd }: { exclude: Set<string>; onClose:
       !exclude.has(w.word.toLowerCase()) &&
       (!q || `${w.word} ${w.translation}`.toLowerCase().includes(q.toLowerCase())) &&
       (!tag || w.tags.split(',').map((t) => t.trim()).includes(tag)) &&
-      (status === '' || String(w.status) === status),
+      true,
   )
   const allOn = list.length > 0 && list.every((w) => sel.has(w.id))
   return (
@@ -363,14 +362,6 @@ function PickWords({ exclude, onClose, onAdd }: { exclude: Set<string>; onClose:
             ))}
           </select>
         )}
-        <select className="select sm" value={status} onChange={(e) => setStatus(e.target.value)}>
-          <option value="">Любой статус</option>
-          {STATUS.map((s, i) => (
-            <option key={i} value={i}>
-              {s}
-            </option>
-          ))}
-        </select>
         <button className="btn sm" onClick={() => setSel(allOn ? new Set() : new Set([...sel, ...list.map((w) => w.id)]))}>
           {allOn ? 'Снять все' : 'Выбрать все'}
         </button>
