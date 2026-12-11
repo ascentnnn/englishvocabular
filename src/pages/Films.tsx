@@ -6,6 +6,7 @@ import { FolderTree, descendants, folderPathName } from '../components/FolderTre
 import { HoverText, useWords } from '../components/hover'
 import { Empty, Icon, Modal, useAsync, useToast } from '../components/ui'
 import { speak, lookup, isEnglish } from '../lib/dict'
+import { langAdj } from '../lib/lang'
 import { emptyWord, fromLookup, saveWordsChunked } from './Dictionary'
 import { DocPreview, canPreviewDoc } from '../components/DocPreview'
 import { PPT_RE, JUNK_RE, viewKind, KIND_LABEL, embedUrl, exportFilmsZip } from '../lib/materials'
@@ -581,7 +582,7 @@ export function FilmViewPage() {
             <div className="slide-stage pairs">
               <div className="row small">
                 <button className={'btn sm' + (enFirst ? ' marker' : '')} onClick={() => (setEnFirst(!enFirst), setRevealed(false))}>
-                  <Icon name="rotate" /> {enFirst ? 'Сначала английский' : 'Сначала русский'}
+                  <Icon name="rotate" /> {enFirst ? 'Сначала ' + langAdj() : 'Сначала русский'}
                 </button>
                 <button className={'btn sm' + (shuffled ? ' marker' : '')} onClick={() => (setShuffled(shuffled ? null : [...pairs.keys()].sort(() => Math.random() - 0.5)), setI(0), setRevealed(false))}>
                   <Icon name="shuffle" /> {shuffled ? 'Вперемешку' : 'По порядку'}

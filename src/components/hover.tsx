@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { api, POS_RU, type Word } from '../lib/api'
-import { cambridgeUrl, lookup, oxfordUrl, speak, translate, type Lookup } from '../lib/dict'
+import { dictLinks, lookup, speak, translate, type Lookup } from '../lib/dict'
+import { isDe } from '../lib/lang'
+import { Article } from './Article'
 import { Icon, useToast } from './ui'
 
 // ---------- общий список слов пользователя ----------
@@ -71,7 +73,8 @@ function HoverLayer() {
   }, [])
 
   if (!pop) return null
-  const own = words.find((w) => w.word.toLowerCase() === pop.word.toLowerCase())
+  const pw = pop.word.toLowerCase().replace(/^(der|die|das)\s+/, '')
+  const own = words.find((w) => w.word.toLowerCase() === pop.word.toLowerCase() || w.word.toLowerCase() === pw)
   return (
     <div
       ref={popRef}
@@ -105,7 +108,9 @@ function PopContent({ word, own, onAdded }: { word: string; own?: Word; onAdded:
     setAdding(true)
     try {
       const body = {
-        word,
+        word: info?.canonical || word,
+        gender: info?.gender || '',
+        plural: info?.plural || '',
         translation: tr,
         transcription_uk: info?.transcription_uk || '',
         transcription_us: info?.transcription_us || '',
@@ -118,7 +123,7 @@ function PopContent({ word, own, onAdded }: { word: string; own?: Word; onAdded:
       }
       const r = await api<{ words: Word[] }>('/words', { body })
       onAdded(r.words[0])
-      toast(`«${word}» добавлено в словарь`)
+      toast(`«${info?.canonical || word}» добавлено в словарь`)
     } catch (e: any) {
       toast(e.message, true)
     } finally {
@@ -129,10 +134,21 @@ function PopContent({ word, own, onAdded }: { word: string; own?: Word; onAdded:
   return (
     <>
       <div className="row" style={{ alignItems: 'baseline' }}>
-        <span className="pw">{word}</span>
+        <span className="pw">
+          <Article g={own?.gender || info?.gender} />
+          {own?.word || info?.canonical || word}
+        </span>
         {(own?.level || info?.level) && <span className={`chip lv lv-${own?.level || info?.level}`}>{own?.level || info?.level}</span>}
         {(own?.pos || info?.pos) && <span className="muted small">{POS_RU[own?.pos || info?.pos || ''] || own?.pos || info?.pos}</span>}
       </div>
+      {isDe() ? (
+        <div className="pron">
+          <button onClick={() => speak(own?.word || info?.canonical || word, own?.audio_uk || info?.audio_uk, 'de')} title="Произношение">
+            <Icon name="sound" /> <span className="ipa">{ipaUk || 'Послушать'}</span>
+          </button>
+          {(own?.plural || info?.plural) && <span className="muted small" style={{ alignSelf: 'center' }}>{own?.plural || info?.plural}</span>}
+        </div>
+      ) : (
       <div className="pron">
         <button onClick={() => speak(word, own?.audio_uk || info?.audio_uk, 'uk')} title="Британское произношение">
           <Icon name="sound" /> UK <span className="ipa">{ipaUk || ''}</span>
@@ -141,9 +157,10 @@ function PopContent({ word, own, onAdded }: { word: string; own?: Word; onAdded:
           <Icon name="sound" /> US <span className="ipa">{ipaUs || ''}</span>
         </button>
       </div>
+      )}
       {(own?.translation || tr) && <div style={{ fontWeight: 600 }}>{own?.translation || tr}</div>}
       {!info && <div className="muted small">Ищу определение…</div>}
-      {info && !info.found && !own?.definition && <div className="muted small">В бесплатном словаре определения нет. Посмотрите в Oxford или Cambridge.</div>}
+      {info && !info.found && !own?.definition && <div className="muted small">В бесплатном словаре определения нет. Посмотрите по ссылкам ниже.</div>}
       {own?.definition && <div className="mean">{own.definition}</div>}
       {!own?.definition &&
         info?.meanings.slice(0, 2).map((m, i) => (
@@ -153,12 +170,11 @@ function PopContent({ word, own, onAdded }: { word: string; own?: Word; onAdded:
           </div>
         ))}
       <div className="links">
-        <a href={oxfordUrl(word)} target="_blank" rel="noreferrer">
-          Oxford
-        </a>
-        <a href={cambridgeUrl(word)} target="_blank" rel="noreferrer">
-          Cambridge
-        </a>
+        {dictLinks(word).map((l) => (
+          <a key={l.name} href={l.url} target="_blank" rel="noreferrer">
+            {l.name}
+          </a>
+        ))}
         <span className="spacer" />
         {own ? (
           <span className="muted">Есть в словаре</span>
@@ -183,7 +199,7 @@ export function HW({ w, children }: { w: string; children?: ReactNode }) {
 
 /** Текст, в котором каждое английское слово получает подсказку */
 export function HoverText({ text }: { text: string }) {
-  const parts = text.split(/([A-Za-z][A-Za-z'’-]*[A-Za-z]|[A-Za-z])/g)
+  const parts = text.split(/([A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß'’-]*[A-Za-zÄÖÜäöüß]|[A-Za-z])/g)
   return (
     <>
       {parts.map((p, i) =>
@@ -207,7 +223,7 @@ export function wrapEnglishInHtml(root: HTMLElement) {
   for (const n of nodes) {
     if (!/[A-Za-z]{2,}/.test(n.data) || n.parentElement?.closest('a,code,.hw')) continue
     const frag = document.createDocumentFragment()
-    const parts = n.data.split(/([A-Za-z][A-Za-z'’-]*[A-Za-z])/g)
+    const parts = n.data.split(/([A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß'’-]*[A-Za-zÄÖÜäöüß])/g)
     parts.forEach((p, i) => {
       if (i % 2 === 1) {
         const s = document.createElement('span')

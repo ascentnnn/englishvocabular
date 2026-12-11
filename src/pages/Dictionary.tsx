@@ -2,7 +2,9 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent as RKeyboardEv
 import { PdfExport } from '../components/PdfExport'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { api, LEVELS, POS_RU, STATUS, plural, type Word } from '../lib/api'
-import { cambridgeUrl, isEnglish, lookup, oxfordUrl, speak, prefAudio, translate, type Lookup } from '../lib/dict'
+import { dictLinks, isEnglish, lookup, speak, prefAudio, translate, type Lookup } from '../lib/dict'
+import { isDe, poLang } from '../lib/lang'
+import { Article } from '../components/Article'
 import { HW, useWords } from '../components/hover'
 import { copyText, Empty, Icon, Modal, useToast } from '../components/ui'
 
@@ -39,7 +41,7 @@ function sortProps(keys: string[]) {
 }
 
 export function emptyWord(): Omit<Word, 'id' | 'created_at' | 'updated_at'> {
-  return { word: '', translation: '', transcription_uk: '', transcription_us: '', audio_uk: '', audio_us: '', pos: '', level: '', definition: '', example: '', tags: '', notes: '', status: 0, starred: 0 }
+  return { word: '', translation: '', transcription_uk: '', transcription_us: '', audio_uk: '', audio_us: '', pos: '', level: '', definition: '', example: '', tags: '', notes: '', status: 0, starred: 0, gender: '', plural: '' }
 }
 
 export function fromLookup(l: Lookup) {
@@ -52,6 +54,8 @@ export function fromLookup(l: Lookup) {
     level: l.level,
     definition: l.definition,
     example: l.example,
+    gender: l.gender || '',
+    plural: l.plural || '',
   }
 }
 
@@ -341,7 +345,7 @@ export function DictionaryPage() {
         {!loaded ? (
           <div className="empty">Загрузка…</div>
         ) : words.length === 0 ? (
-          <Empty title="Здесь будут ваши слова" text="Впишите английское слово в поле выше и нажмите Enter: транскрипция, звук, перевод и уровень подтянутся сами." />
+          <Empty title="Здесь будут ваши слова" text={isDe() ? 'Впишите немецкое слово в поле выше, можно с артиклем (der Hund), и нажмите Enter: артикль, множественное число, произношение, звук и перевод подтянутся сами.' : 'Впишите английское слово в поле выше и нажмите Enter: транскрипция, звук, перевод и уровень подтянутся сами.'} />
         ) : list.length === 0 ? (
           <Empty title="Ничего не подходит" text="Измените фильтр или сбросьте его." />
         ) : (
@@ -359,7 +363,7 @@ export function DictionaryPage() {
                 <th className="hide-m sortable" {...sortProps(['pos'])} onClick={() => setSort('pos')}>
                   Часть речи
                 </th>
-                <th className="sortable" {...sortProps(['level'])} onClick={() => setSort('level')}>
+                <th className="sortable lv-col" {...sortProps(['level'])} onClick={() => setSort('level')}>
                   Уровень
                 </th>
                 <th className="hide-m">Определение</th>
@@ -383,11 +387,13 @@ export function DictionaryPage() {
                     </button>
                   </td>
                   <td className="w">
+                    <Article g={w.gender} />
                     <HW w={w.word} />{' '}
                     <button className="speak" onClick={() => speak(w.word, prefAudio(w))} aria-label="Произнести">
                       <Icon name="sound" />
                     </button>
                     {(w.transcription_uk || w.transcription_us) && <div className="ipa small" style={{ fontWeight: 400 }}>{w.transcription_uk || w.transcription_us}</div>}
+                    {w.plural && <div className="muted small" style={{ fontWeight: 400, fontFamily: 'var(--ui)', letterSpacing: 0 }}>{w.plural}</div>}
                     {w.tags && (
                       <div className="row" style={{ gap: 4, marginTop: 4 }}>
                         {w.tags
@@ -404,7 +410,7 @@ export function DictionaryPage() {
                   </td>
                   <td className="tr">{w.translation}</td>
                   <td className="hide-m muted small">{POS_RU[w.pos] || w.pos}</td>
-                  <td>{w.level && <span className={`chip lv lv-${w.level}`}>{w.level}</span>}</td>
+                  <td className="lv-col">{w.level && <span className={`chip lv lv-${w.level}`}>{w.level}</span>}</td>
                   <td className="hide-m">
                     <div className="def">{w.definition}</div>
                   </td>
@@ -492,7 +498,7 @@ function QuickAdd({ onAdded, onPasteList }: { onAdded: (w: Word) => void; onPast
     try {
       const l = info && info.word === w.toLowerCase() ? info : await lookup(w)
       const translation = tr.trim() || trSuggest || (await translate(w))
-      const r = await api<{ words: Word[] }>('/words', { body: { ...emptyWord(), ...fromLookup(l), word: w, translation } })
+      const r = await api<{ words: Word[] }>('/words', { body: { ...emptyWord(), ...fromLookup(l), word: l.canonical || w, translation } })
       onAdded(r.words[0])
       setWord('')
       setTr('')
@@ -517,7 +523,7 @@ function QuickAdd({ onAdded, onPasteList }: { onAdded: (w: Word) => void; onPast
         <input
           ref={ref}
           className="input en"
-          placeholder="Новое слово или фраза по-английски" aria-label="Английское слово"
+          placeholder={isDe() ? 'Слово по-немецки, напр. der Hund' : 'Новое слово или фраза по-английски'} aria-label={'Слово ' + poLang()}
           value={word}
           onChange={(e) => setWord(e.target.value)}
           onPaste={(e) => {
@@ -542,8 +548,23 @@ function QuickAdd({ onAdded, onPasteList }: { onAdded: (w: Word) => void; onPast
               <button type="button" className="speak" onClick={() => speak(word, prefAudio(info))} aria-label="Произнести">
                 <Icon name="sound" />
               </button>
-              {info.transcription_uk && <span className="ipa">UK {info.transcription_uk}</span>}
-              {info.transcription_us && <span className="ipa">US {info.transcription_us}</span>}
+              {isDe() ? (
+                <>
+                  {info.canonical && (
+                    <b className="en">
+                      <Article g={info.gender} />
+                      {info.canonical}
+                    </b>
+                  )}
+                  {info.transcription_uk && <span className="ipa">{info.transcription_uk}</span>}
+                  {info.plural && <span className="muted">{info.plural}</span>}
+                </>
+              ) : (
+                <>
+                  {info.transcription_uk && <span className="ipa">UK {info.transcription_uk}</span>}
+                  {info.transcription_us && <span className="ipa">US {info.transcription_us}</span>}
+                </>
+              )}
               {info.pos && <span className="muted">{POS_RU[info.pos] || info.pos}</span>}
               {info.level && <span className={`chip lv lv-${info.level}`}>{info.level}</span>}
               {info.definition && <span style={{ flex: '1 1 300px' }}>{info.definition}</span>}
@@ -563,13 +584,14 @@ export function WordEditor({ word, onClose, onSaved }: { word: Word; onClose: ()
   const toast = useToast()
   const set = (k: keyof Word) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setW({ ...w, [k]: k === 'status' ? Number(e.target.value) : e.target.value })
   const autofill = async () => {
-    if (!w.word.trim()) return toast('Сначала впишите английское слово', true)
+    if (!w.word.trim()) return toast('Сначала впишите слово ' + poLang(), true)
     setBusy(true)
     try {
       const [l, t] = await Promise.all([lookup(w.word), translate(w.word)])
       const f = fromLookup(l)
       const filled: string[] = []
       const next: any = { ...w }
+      if (l.canonical && l.canonical !== w.word && l.canonical.toLowerCase() === w.word.replace(/^(der|die|das)\s+/i, '').toLowerCase()) next.word = l.canonical
       for (const [k, v] of Object.entries(f)) if (v && !next[k]) { next[k] = v; filled.push(k) }
       if (t && !next.translation) { next.translation = t; filled.push('translation') }
       setW(next)
@@ -620,14 +642,41 @@ export function WordEditor({ word, onClose, onSaved }: { word: Word; onClose: ()
             Перевод
             <input className="input" value={w.translation} onChange={set('translation')} />
           </label>
-          <label className="field">
-            Транскрипция (брит.)
-            <input className="input ipa" value={w.transcription_uk} onChange={set('transcription_uk')} />
-          </label>
-          <label className="field">
-            Транскрипция (амер.)
-            <input className="input ipa" value={w.transcription_us} onChange={set('transcription_us')} />
-          </label>
+          {isDe() ? (
+            <>
+              <label className="field">
+                Произношение (IPA)
+                <input className="input ipa" value={w.transcription_uk} onChange={set('transcription_uk')} />
+              </label>
+              <div className="grid2">
+                <label className="field">
+                  Род (артикль)
+                  <select className="select" value={w.gender || ''} onChange={set('gender')}>
+                    <option value="">—</option>
+                    <option value="m">der (мужской)</option>
+                    <option value="f">die (женский)</option>
+                    <option value="n">das (средний)</option>
+                    <option value="pl">die (только мн. ч.)</option>
+                  </select>
+                </label>
+                <label className="field">
+                  {w.pos === 'verb' ? 'Формы глагола' : w.pos === 'adjective' ? 'Степени сравнения' : 'Множественное число'}
+                  <input className="input en" value={w.plural || ''} onChange={set('plural')} placeholder={w.pos === 'verb' ? 'ging, ist gegangen' : 'die Hunde'} />
+                </label>
+              </div>
+            </>
+          ) : (
+            <>
+              <label className="field">
+                Транскрипция (брит.)
+                <input className="input ipa" value={w.transcription_uk} onChange={set('transcription_uk')} />
+              </label>
+              <label className="field">
+                Транскрипция (амер.)
+                <input className="input ipa" value={w.transcription_us} onChange={set('transcription_us')} />
+              </label>
+            </>
+          )}
           <label className="field">
             Часть речи
             <select className="select" value={w.pos} onChange={set('pos')}>
@@ -681,18 +730,25 @@ export function WordEditor({ word, onClose, onSaved }: { word: Word; onClose: ()
           </label>
         </div>
         <div className="row small">
-          <button className="btn sm" onClick={() => speak(w.word, w.audio_uk, 'uk')}>
-            <Icon name="sound" /> UK
-          </button>
-          <button className="btn sm" onClick={() => speak(w.word, w.audio_us, 'us')}>
-            <Icon name="sound" /> US
-          </button>
-          <a href={oxfordUrl(w.word)} target="_blank" rel="noreferrer">
-            Oxford Learner's
-          </a>
-          <a href={cambridgeUrl(w.word)} target="_blank" rel="noreferrer">
-            Cambridge
-          </a>
+          {isDe() ? (
+            <button className="btn sm" onClick={() => speak(w.word, w.audio_uk, 'de')}>
+              <Icon name="sound" /> Послушать
+            </button>
+          ) : (
+            <>
+              <button className="btn sm" onClick={() => speak(w.word, w.audio_uk, 'uk')}>
+                <Icon name="sound" /> UK
+              </button>
+              <button className="btn sm" onClick={() => speak(w.word, w.audio_us, 'us')}>
+                <Icon name="sound" /> US
+              </button>
+            </>
+          )}
+          {dictLinks(w.word).map((l) => (
+            <a key={l.name} href={l.url} target="_blank" rel="noreferrer">
+              {l.name}
+            </a>
+          ))}
         </div>
       </div>
     </Modal>
@@ -720,10 +776,10 @@ function ImportModal({ initial, onClose, onDone }: { initial: string; onClose: (
       if (auto) {
         setProgress(`Ищу транскрипцию и определения: ${i} из ${fresh.length}`)
         const [l, t] = await Promise.all([lookup(p.word), translation ? Promise.resolve(translation) : translate(p.word)])
-        extra = fromLookup(l)
+        extra = { ...fromLookup(l), canonical: l.canonical }
         translation = t
       }
-      items.push({ ...emptyWord(), ...extra, word: p.word, translation, tags: tag })
+      items.push({ ...emptyWord(), ...extra, word: (extra as any).canonical || p.word, translation, tags: tag })
     }
     setProgress('Сохраняю…')
     try {

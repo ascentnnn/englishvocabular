@@ -912,3 +912,30 @@ html[data-theme='dark'] .modes .btn.on { color: #0d1014; }
 .home-hero.soft .hello-sub { color: var(--muted); }
 .home-hero.soft .hero-acts .btn { min-height: 48px; padding: 0 22px; font-size: 16px; }
 @media (max-width: 760px) { .home-hero.soft { padding: 24px 20px; } }
+/* немецкий: артикль цветом */
+.art { font-weight: 600; margin-right: 0.18em; }
+.art-m { color: #1f55e0; }
+.art-f { color: #c2362f; }
+.art-n { color: #0b7a46; }
+.art-pl { color: var(--muted); }
+html[data-theme='dark'] .art-m { color: #7ea2ff; }
+html[data-theme='dark'] .art-f { color: #ff8f86; }
+html[data-theme='dark'] .art-n { color: #5fd39a; }
+/* переключатель языка: EN / DE */
+.lang-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--surface); border-radius: 14px; }
+.lang-switch button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 4px 8px; border: none; border-radius: 10px; background: transparent; color: var(--muted); font: 600 14px var(--ui); cursor: pointer; }
+.lang-switch button:hover { color: var(--ink); }
+.lang-switch button.on { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(13, 16, 20, 0.06); }
+.lang-badge { display: inline-grid; place-items: center; min-width: 28px; height: 22px; padding: 0 5px; border-radius: 6px; font: 700 11px/1 var(--ui); letter-spacing: 0.04em; color: #fff; }
+.lang-en { background: #1f3f8f; }
+.lang-de { background: #9a6700; }
+.lang-switch button:not(.on) .lang-badge { opacity: 0.55; }
+.lang-switch.compact { display: inline-grid; padding: 3px; border-radius: 12px; }
+.lang-switch.compact button { min-height: 38px; min-width: 44px; padding: 2px 6px; }
+@media (max-width: 1100px) {
+  .side .lang-switch { grid-template-columns: 1fr; }
+  .side .lang-switch span { display: none; }
+}
+html[data-lang='de'] .lv-col { display: none; }
+@media (max-width: 760px) { .mtop .brand span { display: none; } }
+@media (max-width: 340px) { .mtop-search span { display: none; } }

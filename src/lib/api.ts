@@ -1,3 +1,4 @@
+import { getLang } from './lang'
 export class ApiError extends Error {
   status: number
   constructor(msg: string, status: number) {
@@ -31,7 +32,7 @@ export async function api<T = any>(path: string, opts: { method?: string; body?:
     init.headers = { 'content-type': 'application/json' }
   }
   const tok = getToken()
-  if (tok) init.headers = { ...(init.headers as Record<string, string>), 'x-session': tok }
+  init.headers = { ...(init.headers as Record<string, string>), 'x-lang': getLang(), ...(tok ? { 'x-session': tok } : {}) }
   const res = await fetch('/api' + path, init)
   const ct = res.headers.get('content-type') || ''
   const data: any = ct.includes('json') ? await res.json() : null
@@ -51,6 +52,8 @@ export type Word = {
   translation: string
   transcription_uk: string
   transcription_us: string
+  gender?: '' | 'm' | 'f' | 'n' | 'pl'
+  plural?: string
   audio_uk: string
   audio_us: string
   pos: string

@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { BrowserRouter, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { api, ApiError, setToken, type User } from './lib/api'
 import { Icon, ToastProvider } from './components/ui'
+import { getLang, setLang, LANGS, type Lang } from './lib/lang'
 import { WordsProvider } from './components/hover'
 import { SearchPalette } from './components/SearchPalette'
 import { LoginPage, SetupPage } from './pages/Auth'
@@ -90,7 +91,21 @@ function Gate() {
   if (state === 'login') return <LoginPage onDone={check} />
   return (
     <MeCtx.Provider value={{ me: me!, refresh: check }}>
-      <WordsProvider>
+      <LangKeyed me={me!} />
+    </MeCtx.Provider>
+  )
+}
+
+// При смене языка всё содержимое пересоздаётся и заново загружает слова, правила, файлы и карточки этого языка.
+function LangKeyed({ me }: { me: Me }) {
+  const [lang, setL] = useState<Lang>(getLang())
+  useEffect(() => {
+    const h = () => setL(getLang())
+    window.addEventListener('lang', h)
+    return () => window.removeEventListener('lang', h)
+  }, [])
+  return (
+      <WordsProvider key={lang}>
         <Shell>
           <Routes>
             <Route path="/" element={<HomePage />} />
@@ -110,7 +125,29 @@ function Gate() {
           </Routes>
         </Shell>
       </WordsProvider>
-    </MeCtx.Provider>
+  )
+}
+
+function LangSwitch({ compact }: { compact?: boolean }) {
+  const nav = useNavigate()
+  const loc = useLocation()
+  const cur = getLang()
+  const go = (l: Lang) => {
+    if (l === cur) return
+    setLang(l)
+    // открытая карточка или правило принадлежат другому языку — возвращаемся к списку раздела
+    const root = '/' + (loc.pathname.split('/')[1] || '')
+    if (root !== loc.pathname) nav(root === '/' ? '/' : root)
+  }
+  return (
+    <div className={'lang-switch' + (compact ? ' compact' : '')} role="group" aria-label="Язык словаря">
+      {LANGS.map((l) => (
+        <button key={l.code} className={l.code === cur ? 'on' : ''} aria-pressed={l.code === cur} onClick={() => go(l.code)} title={l.code === 'de' ? 'Немецкий словарь' : 'Английский словарь'}>
+          <b className={'lang-badge lang-' + l.code}>{l.short}</b>
+          {!compact && <span>{l.name}</span>}
+        </button>
+      ))}
+    </div>
   )
 }
 
@@ -164,6 +201,7 @@ function Shell({ children }: { children: ReactNode }) {
         <NavLink to="/" className="brand" aria-label="Словарик, на главную">
           <i /> <span>Словарик</span>
         </NavLink>
+        <LangSwitch />
         <button className="side-search" onClick={() => setSearch(true)} aria-label="Поиск по всем разделам">
           <Icon name="search" /> <span>Поиск</span> <kbd>Ctrl K</kbd>
         </button>
@@ -208,6 +246,7 @@ function Shell({ children }: { children: ReactNode }) {
         <NavLink to="/" className="brand" aria-label="Словарик, на главную">
           <i /> <span>Словарик</span>
         </NavLink>
+        <LangSwitch compact />
         <button className="btn mtop-search" onClick={() => setSearch(true)} aria-label="Поиск по всем разделам">
           <Icon name="search" /> <span>Поиск</span>
         </button>

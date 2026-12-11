@@ -21,7 +21,7 @@ import {
   runBackup,
 } from './lib'
 
-type Vars = { user: User }
+type Vars = { user: User; lang: 'en' | 'de' }
 type C = Context<{ Bindings: Env; Variables: Vars }>
 
 const app = new Hono<{ Bindings: Env; Variables: Vars }>().basePath('/api')
@@ -160,6 +160,8 @@ app.use('*', async (c, next) => {
   }
   const { exp: _exp, ...user } = u
   c.set('user', user)
+  // Какой словарь открыт: английский или немецкий. Браузер присылает заголовок X-Lang.
+  c.set('lang', c.req.header('x-lang') === 'de' ? 'de' : 'en')
   await next()
 })
 
@@ -368,7 +370,7 @@ app.route('/admin', admin)
 app.get('/export/me', async (c) => c.json(await dumpAll(c.env.DB, c.get('user').id)))
 
 // ---------------- words ----------------
-const WORD_FIELDS = ['word', 'translation', 'transcription_uk', 'transcription_us', 'audio_uk', 'audio_us', 'pos', 'level', 'definition', 'example', 'tags', 'notes', 'status', 'starred'] as const
+const WORD_FIELDS = ['word', 'translation', 'transcription_uk', 'transcription_us', 'audio_uk', 'audio_us', 'pos', 'level', 'definition', 'example', 'tags', 'notes', 'status', 'starred', 'gender', 'plural'] as const
 
 function wordValues(b: any) {
   const v: Record<string, unknown> = {}
@@ -377,12 +379,14 @@ function wordValues(b: any) {
     else v[f] = String(b[f] ?? '').slice(0, 5000)
   }
   v.word = String(v.word).trim()
-  v.search = norm(v.word, v.translation, v.definition, v.example, v.tags, v.notes, v.pos, v.level)
+  v.gender = ['m', 'f', 'n', 'pl'].includes(String(b.gender)) ? String(b.gender) : ''
+  v.plural = String(b.plural ?? '').slice(0, 200)
+  v.search = norm(v.word, v.translation, v.definition, v.example, v.tags, v.notes, v.pos, v.level, v.plural)
   return v
 }
 
 app.get('/words', async (c) => {
-  const r = await c.env.DB.prepare('SELECT * FROM words WHERE user_id = ? ORDER BY created_at DESC').bind(c.get('user').id).all()
+  const r = await c.env.DB.prepare('SELECT * FROM words WHERE user_id = ? AND lang = ? ORDER BY created_at DESC').bind(c.get('user').id, c.get('lang')).all()
   return c.json({ words: r.results })
 })
 
@@ -395,9 +399,9 @@ app.post('/words', async (c) => {
   const rows = items
     .map(wordValues)
     .filter((v) => v.word)
-    .map((v, i) => [uid, ...WORD_FIELDS.map((f) => v[f]), v.search, t + i, t + i])
+    .map((v, i) => [uid, c.get('lang'), ...WORD_FIELDS.map((f) => v[f]), v.search, t + i, t + i])
   if (!rows.length) return bad(c as C, 'Пустое слово')
-  const stmts = insertStatements(c.env.DB, 'words', ['user_id', ...WORD_FIELDS, 'search', 'created_at', 'updated_at'], rows, true)
+  const stmts = insertStatements(c.env.DB, 'words', ['user_id', 'lang', ...WORD_FIELDS, 'search', 'created_at', 'updated_at'], rows, true)
   const out: unknown[] = []
   for (let i = 0; i < stmts.length; i += 40) {
     const res = await c.env.DB.batch(stmts.slice(i, i + 40))
@@ -452,9 +456,9 @@ app.post('/words/bulk', async (c) => {
 // ---------------- card sets ----------------
 app.get('/sets', async (c) => {
   const r = await c.env.DB.prepare(
-    'SELECT s.*, (SELECT COUNT(*) FROM cards k WHERE k.set_id = s.id) AS count, (SELECT COUNT(*) FROM cards k WHERE k.set_id = s.id AND k.progress >= 2) AS learned FROM sets s WHERE s.user_id = ? ORDER BY s.updated_at DESC',
+    'SELECT s.*, (SELECT COUNT(*) FROM cards k WHERE k.set_id = s.id) AS count, (SELECT COUNT(*) FROM cards k WHERE k.set_id = s.id AND k.progress >= 2) AS learned FROM sets s WHERE s.user_id = ? AND s.lang = ? ORDER BY s.updated_at DESC',
   )
-    .bind(c.get('user').id)
+    .bind(c.get('user').id, c.get('lang'))
     .all()
   return c.json({ sets: r.results })
 })
@@ -485,8 +489,8 @@ app.post('/sets', async (c) => {
   const t = now()
   const cards = Array.isArray(b.cards) ? b.cards : []
   const search = norm(title, b.description, ...cards.map((k: any) => `${k.term} ${k.definition}`))
-  const s = await c.env.DB.prepare('INSERT INTO sets (user_id, title, description, search, created_at, updated_at) VALUES (?,?,?,?,?,?) RETURNING id')
-    .bind(c.get('user').id, title, String(b.description || ''), search, t, t)
+  const s = await c.env.DB.prepare('INSERT INTO sets (user_id, lang, title, description, search, created_at, updated_at) VALUES (?,?,?,?,?,?,?) RETURNING id')
+    .bind(c.get('user').id, c.get('lang'), title, String(b.description || ''), search, t, t)
     .first<{ id: number }>()
   await saveCards(c as C, s!.id, cards)
   return c.json({ id: s!.id })
@@ -533,7 +537,7 @@ app.post('/cards/progress', async (c) => {
 // ---------------- folders ----------------
 app.get('/folders', async (c) => {
   const kind = c.req.query('kind') || 'rules'
-  const r = await c.env.DB.prepare('SELECT * FROM folders WHERE user_id = ? AND kind = ? ORDER BY position, name').bind(c.get('user').id, kind).all()
+  const r = await c.env.DB.prepare('SELECT * FROM folders WHERE user_id = ? AND kind = ? AND lang = ? ORDER BY position, name').bind(c.get('user').id, kind, c.get('lang')).all()
   return c.json({ folders: r.results })
 })
 
@@ -544,10 +548,10 @@ app.post('/folders', async (c) => {
   const uid = c.get('user').id
   const parent = b.parent_id ? Number(b.parent_id) : null
   // если такая папка уже есть — возвращаем её (удобно при загрузке папок)
-  const ex = await c.env.DB.prepare('SELECT * FROM folders WHERE user_id = ? AND kind = ? AND name = ? AND parent_id IS ?').bind(uid, kind, name, parent).first()
+  const ex = await c.env.DB.prepare('SELECT * FROM folders WHERE user_id = ? AND kind = ? AND lang = ? AND name = ? AND parent_id IS ?').bind(uid, kind, c.get('lang'), name, parent).first()
   if (ex && b.reuse) return c.json({ folder: ex })
-  const f = await c.env.DB.prepare('INSERT INTO folders (user_id, kind, parent_id, name, position, created_at) VALUES (?,?,?,?,?,?) RETURNING *')
-    .bind(uid, kind, parent, name, Number(b.position || 0), now())
+  const f = await c.env.DB.prepare('INSERT INTO folders (user_id, lang, kind, parent_id, name, position, created_at) VALUES (?,?,?,?,?,?,?) RETURNING *')
+    .bind(uid, c.get('lang'), kind, parent, name, Number(b.position || 0), now())
     .first()
   return c.json({ folder: f })
 })
@@ -579,7 +583,7 @@ app.delete('/folders/:id', async (c) => {
 
 // ---------------- rules ----------------
 app.get('/rules', async (c) => {
-  const r = await c.env.DB.prepare('SELECT id, folder_id, title, tags, created_at, updated_at, substr(search, 1, 300) AS preview FROM rules WHERE user_id = ? ORDER BY updated_at DESC').bind(c.get('user').id).all()
+  const r = await c.env.DB.prepare('SELECT id, folder_id, title, tags, created_at, updated_at, substr(search, 1, 300) AS preview FROM rules WHERE user_id = ? AND lang = ? ORDER BY updated_at DESC').bind(c.get('user').id, c.get('lang')).all()
   return c.json({ rules: r.results })
 })
 
@@ -599,8 +603,8 @@ function ruleValues(b: any) {
 app.post('/rules', async (c) => {
   const v = ruleValues(await c.req.json())
   const t = now()
-  const r = await c.env.DB.prepare('INSERT INTO rules (user_id, folder_id, title, content_html, tags, search, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?) RETURNING *')
-    .bind(c.get('user').id, v.folder, v.title, v.html, v.tags, v.search, t, t)
+  const r = await c.env.DB.prepare('INSERT INTO rules (user_id, lang, folder_id, title, content_html, tags, search, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?) RETURNING *')
+    .bind(c.get('user').id, c.get('lang'), v.folder, v.title, v.html, v.tags, v.search, t, t)
     .first()
   return c.json({ rule: r })
 })
@@ -629,9 +633,9 @@ app.delete('/rules/:id', async (c) => {
 app.get('/films', async (c) => {
   const r = await c.env.DB.prepare(
     `SELECT f.id, f.folder_id, f.title, f.file_id, f.file_name, f.pair_offset, f.kind, f.url, f.pinned, f.created_at, f.updated_at, json_array_length(f.slides) AS slide_count, fi.size, fi.mime
-     FROM films f LEFT JOIN files fi ON fi.id = f.file_id WHERE f.user_id = ? ORDER BY f.pinned DESC, f.title COLLATE NOCASE`,
+     FROM films f LEFT JOIN files fi ON fi.id = f.file_id WHERE f.user_id = ? AND f.lang = ? ORDER BY f.pinned DESC, f.title COLLATE NOCASE`,
   )
-    .bind(c.get('user').id)
+    .bind(c.get('user').id, c.get('lang'))
     .all()
   return c.json({ films: r.results })
 })
@@ -713,9 +717,9 @@ app.post('/films', async (c) => {
     if (!/^https:\/\//i.test(url)) return bad(c as C, 'Ссылка должна начинаться с https://')
   }
   const r = await c.env.DB.prepare(
-    'INSERT INTO films (user_id, folder_id, title, file_id, file_name, slides, pair_offset, kind, url, search, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id',
+    'INSERT INTO films (user_id, lang, folder_id, title, file_id, file_name, slides, pair_offset, kind, url, search, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id',
   )
-    .bind(uid, meta.folder_id ? Number(meta.folder_id) : null, title, fileId, fileName, JSON.stringify(slides), Number(meta.pair_offset ?? 2), kind, url, norm(title, fileName, ...slides), t, t)
+    .bind(uid, c.get('lang'), meta.folder_id ? Number(meta.folder_id) : null, title, fileId, fileName, JSON.stringify(slides), Number(meta.pair_offset ?? 2), kind, url, norm(title, fileName, ...slides), t, t)
     .first<{ id: number }>()
   return c.json({ id: r!.id })
 })
@@ -788,7 +792,8 @@ app.get('/files/:id', (c) => sendFile(c as C, c.req.param('id')))
 // Идёт через наш сервер, чтобы браузер не зависел от системных «роботных» голосов; ответы кэшируются.
 app.get('/tts', async (c) => {
   const q = (c.req.query('q') || '').trim().slice(0, 200)
-  const lang = c.req.query('lang') === 'us' ? 'en-US' : 'en-GB'
+  const ql = c.req.query('lang')
+  const lang = ql === 'de' ? 'de-DE' : ql === 'us' ? 'en-US' : 'en-GB'
   if (!q) return c.text('empty', 400)
   const src = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=${lang}&q=${encodeURIComponent(q)}`
   const cache = (caches as any).default as Cache
@@ -811,15 +816,16 @@ app.get('/search', async (c) => {
   const uid = c.get('user').id
   const like = '%' + q.replace(/[%_\\]/g, (m) => '\\' + m) + '%'
   const L = 30
+  const lg = c.get('lang')
   const [words, sets, cards, rules, films, folders] = await c.env.DB.batch([
-    c.env.DB.prepare(`SELECT id, word, translation, transcription_uk, pos, level FROM words WHERE user_id = ? AND search LIKE ? ESCAPE '\\' ORDER BY (lower(word) = ?) DESC, length(word) LIMIT ${L}`).bind(uid, like, q),
-    c.env.DB.prepare(`SELECT id, title, description FROM sets WHERE user_id = ? AND lower(title) LIKE ? ESCAPE '\\' LIMIT ${L}`).bind(uid, like),
+    c.env.DB.prepare(`SELECT id, word, translation, transcription_uk, pos, level FROM words WHERE user_id = ? AND lang = ? AND search LIKE ? ESCAPE '\\' ORDER BY (lower(word) = ?) DESC, length(word) LIMIT ${L}`).bind(uid, lg, like, q),
+    c.env.DB.prepare(`SELECT id, title, description FROM sets WHERE user_id = ? AND lang = ? AND lower(title) LIKE ? ESCAPE '\\' LIMIT ${L}`).bind(uid, lg, like),
     c.env.DB.prepare(
-      `SELECT k.id, k.set_id, k.term, k.definition, s.title AS set_title FROM cards k JOIN sets s ON s.id = k.set_id WHERE k.user_id = ? AND (lower(k.term) LIKE ? ESCAPE '\\' OR lower(k.definition) LIKE ? ESCAPE '\\') LIMIT ${L}`,
-    ).bind(uid, like, like),
-    c.env.DB.prepare(`SELECT id, title, folder_id, search FROM rules WHERE user_id = ? AND search LIKE ? ESCAPE '\\' LIMIT ${L}`).bind(uid, like),
-    c.env.DB.prepare(`SELECT id, title, folder_id, search FROM films WHERE user_id = ? AND search LIKE ? ESCAPE '\\' LIMIT ${L}`).bind(uid, like),
-    c.env.DB.prepare(`SELECT id, name, kind FROM folders WHERE user_id = ? AND lower(name) LIKE ? ESCAPE '\\' LIMIT ${L}`).bind(uid, like),
+      `SELECT k.id, k.set_id, k.term, k.definition, s.title AS set_title FROM cards k JOIN sets s ON s.id = k.set_id WHERE k.user_id = ? AND s.lang = ? AND (lower(k.term) LIKE ? ESCAPE '\\' OR lower(k.definition) LIKE ? ESCAPE '\\') LIMIT ${L}`,
+    ).bind(uid, lg, like, like),
+    c.env.DB.prepare(`SELECT id, title, folder_id, search FROM rules WHERE user_id = ? AND lang = ? AND search LIKE ? ESCAPE '\\' LIMIT ${L}`).bind(uid, lg, like),
+    c.env.DB.prepare(`SELECT id, title, folder_id, search FROM films WHERE user_id = ? AND lang = ? AND search LIKE ? ESCAPE '\\' LIMIT ${L}`).bind(uid, lg, like),
+    c.env.DB.prepare(`SELECT id, name, kind FROM folders WHERE user_id = ? AND lang = ? AND lower(name) LIKE ? ESCAPE '\\' LIMIT ${L}`).bind(uid, lg, like),
   ])
   const snippet = (s: string) => {
     const i = s.indexOf(q)

@@ -75,7 +75,23 @@ export function ProfilePage() {
         </div>
       </section>
       <section className="block panel pad settings">
-        <h2>Произношение</h2>
+        <h2>Язык</h2>
+        <div className="set-row">
+          <div>
+            <b>Открывать по умолчанию</b>
+            <p className="muted small">С этого словаря сайт открывается на этом устройстве. Переключиться можно в любой момент кнопками EN / DE в меню.</p>
+          </div>
+          <div className="seg" role="group" aria-label="Язык по умолчанию">
+            {(['en', 'de'] as const).map((v) => (
+              <button key={v} className={prefs.defaultLang === v ? 'on' : ''} aria-pressed={prefs.defaultLang === v} onClick={() => upd({ defaultLang: v })}>
+                {v === 'en' ? 'Английский' : 'Немецкий'}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="block panel pad settings">
+        <h2>Английское произношение</h2>
         <div className="set-row">
           <div>
             <b>Вариант по умолчанию</b>
@@ -83,7 +99,7 @@ export function ProfilePage() {
           </div>
           <div className="seg" role="group" aria-label="Произношение">
             {(['uk', 'us'] as const).map((v) => (
-              <button key={v} className={prefs.voice === v ? 'on' : ''} aria-pressed={prefs.voice === v} onClick={() => (upd({ voice: v }), speak('water', undefined, v))}>
+              <button key={v} className={prefs.voice === v ? 'on' : ''} aria-pressed={prefs.voice === v} onClick={() => (upd({ voice: v }), speak('water', undefined, v === 'uk' ? 'uk' : 'us'))}>
                 {v === 'uk' ? 'Британский' : 'Американский'}
               </button>
             ))}

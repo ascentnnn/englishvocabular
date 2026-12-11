@@ -5,6 +5,7 @@ import { speak, prefAudio } from '../lib/dict'
 import { useWords } from '../components/hover'
 import { Icon, useAsync } from '../components/ui'
 import { NAV, useMe } from '../App'
+import { isDe } from '../lib/lang'
 
 function greeting() {
   const h = new Date().getHours()
@@ -42,7 +43,7 @@ export function HomePage() {
             {greeting()}, {name}.
             <span>Что учим сегодня?</span>
           </h1>
-          <p className="hello-sub">Слова, правила, файлы и карточки вашей семьи в одном месте.</p>
+          <p className="hello-sub">{isDe() ? 'Открыт немецкий словарь. Английский — кнопкой EN в меню.' : 'Открыт английский словарь. Немецкий — кнопкой DE в меню.'}</p>
         </div>
         <div className="hero-acts">
           <Link className="btn accent" to="/words">

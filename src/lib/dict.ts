@@ -1,4 +1,6 @@
 import { defaultVoice } from './prefs'
+import { getLang } from './lang'
+import { lookupDe, dudenUrl, dwdsUrl, ponsUrl, leoUrl, splitArticle } from './dict-de'
 // Автоматическое заполнение слова из бесплатных источников:
 //  • Free Dictionary API (dictionaryapi.dev) — транскрипция, аудио, часть речи, определения
 //  • MyMemory — перевод на русский
@@ -17,6 +19,10 @@ export type Lookup = {
   levelApprox: boolean
   meanings: { pos: string; defs: { definition: string; example?: string }[] }[]
   found: boolean
+  /** немецкий: род, мн. число или формы глагола, слово с правильной заглавной буквой */
+  gender?: '' | 'm' | 'f' | 'n' | 'pl'
+  plural?: string
+  canonical?: string
 }
 
 const mem = new Map<string, Promise<Lookup>>()
@@ -69,11 +75,46 @@ export function isEnglish(s: string) {
 }
 
 export function lookup(raw: string): Promise<Lookup> {
+  if (getLang() === 'de') return lookupGerman(raw)
   const key = raw.trim().toLowerCase()
   if (!mem.has(key)) {
     const cached = lsGet()[key]
     if (cached) mem.set(key, Promise.resolve(cached))
     else mem.set(key, doLookup(key))
+  }
+  return mem.get(key)!
+}
+
+function lookupGerman(raw: string): Promise<Lookup> {
+  const key = 'de:' + raw.trim().toLowerCase()
+  if (!mem.has(key)) {
+    const cached = lsGet()[key]
+    if (cached) mem.set(key, Promise.resolve(cached))
+    else
+      mem.set(
+        key,
+        lookupDe(raw).then((d) => {
+          const out: Lookup = {
+            word: raw.trim().toLowerCase(),
+            canonical: d.word,
+            transcription_uk: d.ipa,
+            transcription_us: '',
+            audio_uk: d.audio,
+            audio_us: '',
+            pos: d.pos,
+            definition: d.definition,
+            example: d.example,
+            level: '',
+            levelApprox: false,
+            meanings: d.meanings,
+            found: d.found,
+            gender: d.gender,
+            plural: d.plural,
+          }
+          if (d.found) lsPut(key, out)
+          return out
+        }),
+      )
   }
   return mem.get(key)!
 }
@@ -198,7 +239,7 @@ async function myMemory(text: string, from: string, to: string): Promise<string>
   return t
 }
 
-export function translate(text: string, from = 'en', to = 'ru'): Promise<string> {
+export function translate(text: string, from: string = getLang(), to = 'ru'): Promise<string> {
   const q = text.trim()
   const k = `${from}|${to}|${q.toLowerCase()}`
   if (!trMem.has(k)) {
@@ -260,10 +301,13 @@ function playUrl(url: string, onFail: () => void, token: number, onEnd?: () => v
   a.play().catch((e) => { if (e?.name !== 'AbortError') fail() })
 }
 
-export function speak(text: string, url?: string, accentArg?: 'uk' | 'us') {
-  const accent = accentArg || defaultVoice()
+const canOgg = typeof Audio !== 'undefined' && !!new Audio().canPlayType?.('audio/ogg; codecs="vorbis"')
+
+export function speak(text: string, url?: string, accentArg?: 'uk' | 'us' | 'de') {
   const t = (text || '').trim()
   if (!t) return
+  if (accentArg === 'de' || (!accentArg && getLang() === 'de')) return speakDe(t, url)
+  const accent = (accentArg as 'uk' | 'us') || defaultVoice()
   stopAll()
   const token = ++playToken
   // Порядок: живая запись из словаря в нужном варианте → естественный голос Google
@@ -279,6 +323,16 @@ export function speak(text: string, url?: string, accentArg?: 'uk' | 'us') {
   natural()
 }
 
+/** Немецкий: запись носителя из Викисловаря (если браузер умеет её играть) → голос Google de-DE → голос браузера. */
+function speakDe(t: string, url?: string) {
+  stopAll()
+  const token = ++playToken
+  const browser = () => tts(t, 'de')
+  const natural = () => playChunks(chunks(t), 'de', browser, token)
+  if (url && (canOgg || !/\.og[ga]$/i.test(url))) return playUrl(url, natural, token)
+  natural()
+}
+
 function chunks(t: string): string[] {
   const out: string[] = []
   let cur = ''
@@ -290,7 +344,7 @@ function chunks(t: string): string[] {
   if (cur.trim()) out.push(cur.trim())
   return out
 }
-function playChunks(list: string[], accent: 'uk' | 'us', onFail: () => void, token: number) {
+function playChunks(list: string[], accent: 'uk' | 'us' | 'de', onFail: () => void, token: number) {
   if (!list.length || token !== playToken) return
   playUrl(ttsUrl(list[0], accent), onFail, token, () => playChunks(list.slice(1), accent, () => {}, token))
 }
@@ -301,15 +355,15 @@ function urlAccent(url: string): 'uk' | 'us' | '' {
   if (/-us\b/.test(url)) return 'us'
   return ''
 }
-export function ttsUrl(text: string, accent: 'uk' | 'us') {
+export function ttsUrl(text: string, accent: 'uk' | 'us' | 'de') {
   return `/api/tts?lang=${accent}&q=${encodeURIComponent(text.slice(0, 200))}`
 }
 
-function tts(text: string, accent: 'uk' | 'us') {
+function tts(text: string, accent: 'uk' | 'us' | 'de') {
   if (!('speechSynthesis' in window)) return
   speechSynthesis.cancel()
   if (!voices.length) loadVoices()
-  const lang = accent === 'uk' ? 'en-GB' : 'en-US'
+  const lang = accent === 'de' ? 'de-DE' : accent === 'uk' ? 'en-GB' : 'en-US'
   const u = new SpeechSynthesisUtterance(text)
   u.lang = lang
   const norm = (l: string) => l.replace('_', '-').toLowerCase()
@@ -317,7 +371,7 @@ function tts(text: string, accent: 'uk' | 'us') {
   const v =
     exact.find((v) => /google|natural|online/i.test(v.name)) ||
     exact[0] ||
-    voices.find((v) => norm(v.lang).startsWith('en'))
+    voices.find((v) => norm(v.lang).startsWith(accent === 'de' ? 'de' : 'en'))
   if (v) u.voice = v
   u.rate = 0.92
   // Chrome иногда «залипает» после cancel(): небольшая пауза помогает
@@ -330,6 +384,23 @@ export function oxfordUrl(w: string) {
 export function cambridgeUrl(w: string) {
   return 'https://dictionary.cambridge.org/dictionary/english-russian/' + encodeURIComponent(w.trim().toLowerCase().replace(/\s+/g, '-'))
 }
+
+/** Ссылки на онлайн-словари для текущего языка (как Oxford и Cambridge для английского). */
+export function dictLinks(w: string): { name: string; url: string }[] {
+  if (getLang() === 'de')
+    return [
+      { name: 'Duden', url: dudenUrl(w) },
+      { name: 'DWDS', url: dwdsUrl(w) },
+      { name: 'PONS', url: ponsUrl(w) },
+      { name: 'LEO', url: leoUrl(w) },
+    ]
+  return [
+    { name: 'Oxford', url: oxfordUrl(w) },
+    { name: 'Cambridge', url: cambridgeUrl(w) },
+  ]
+}
+
+export { splitArticle }
 
 /** Запись в выбранном в настройках варианте (британский или американский), если она есть */
 export function prefAudio(w: { audio_uk?: string; audio_us?: string }) {

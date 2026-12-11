@@ -73,8 +73,8 @@ export function buildReadable(data, opts = {}) {
 
     const words = mine('words').sort((a, b) => a.word.localeCompare(b.word))
     texts[uniquePath(used, root + 'Словарь.csv')] = csv([
-      ['Слово', 'Перевод', 'Транскрипция (брит.)', 'Транскрипция (амер.)', 'Часть речи', 'Уровень', 'Определение', 'Пример', 'Теги', 'Заметки', 'Статус', 'Добавлено'],
-      ...words.map((w) => [w.word, w.translation, w.transcription_uk, w.transcription_us, w.pos, w.level, w.definition, w.example, w.tags, w.notes, STATUS[w.status] || '', date(w.created_at)]),
+      ['Язык', 'Слово', 'Артикль', 'Мн. число / формы', 'Перевод', 'Транскрипция (брит.)', 'Транскрипция (амер.)', 'Часть речи', 'Уровень', 'Определение', 'Пример', 'Теги', 'Заметки', 'Статус', 'Добавлено'],
+      ...words.map((w) => [w.lang === 'de' ? 'немецкий' : 'английский', w.word, { m: 'der', f: 'die', n: 'das', pl: 'die' }[w.gender] || '', w.plural || '', w.translation, w.transcription_uk, w.transcription_us, w.pos, w.level, w.definition, w.example, w.tags, w.notes, STATUS[w.status] || '', date(w.created_at)]),
     ])
 
     const cards = mine('cards')
