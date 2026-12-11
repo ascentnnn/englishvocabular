@@ -896,3 +896,8 @@ html[data-theme='dark'] .side-nav a.active .sec-ico { color: #0d1014; }
 html[data-theme='dark'] .modes .btn.on { color: #0d1014; }
 .mtop-search { min-height: 44px; }
 @media (max-width: 359px) { .mtop-search span { display: none; } }
+@media (max-width: 760px) {
+  .filters .tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+  .filters .tabs button { white-space: nowrap; flex: none; }
+}
+@media (min-width: 761px) { .dock { left: calc(50% + var(--side-w) / 2); } }

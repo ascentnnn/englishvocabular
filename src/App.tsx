@@ -115,9 +115,9 @@ function Gate() {
 // и он одинаковый в боковом меню, на главной и в нижнем меню телефона.
 export const NAV = [
   { to: '/words', label: 'Словарь', hint: 'Все слова с переводом и звуком', icon: 'book', sec: 'words' },
-  { to: '/cards', label: 'Карточки', hint: 'Наборы для заучивания', icon: 'cards', sec: 'cards' },
   { to: '/rules', label: 'Правила', hint: 'Грамматика по папкам', icon: 'rule', sec: 'rules' },
   { to: '/films', label: 'Файлы', hint: 'Презентации, PDF, аудио, ссылки', icon: 'folder', sec: 'films' },
+  { to: '/cards', label: 'Карточки', hint: 'Наборы для заучивания', icon: 'cards', sec: 'cards' },
 ]
 
 function sectionOf(path: string) {
