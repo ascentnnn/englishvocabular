@@ -6,7 +6,7 @@ import { lookup } from './dict'
 import { emptyWord, fromLookup, saveWordsChunked } from '../pages/Dictionary'
 
 export type ImportRule = { folder?: string; title: string; content_html: string; tags?: string }
-export type ImportFile = { format: string; version?: number; title?: string; words?: Partial<Word>[]; rules?: ImportRule[] }
+export type ImportFile = { format: string; version?: number; title?: string; lang?: 'en' | 'de'; words?: Partial<Word>[]; rules?: ImportRule[] }
 export type ImportResult = { wordsAdded: number; wordsSkipped: number; rulesAdded: number; rulesSkipped: number; foldersCreated: number }
 
 export function parseImportFile(text: string): ImportFile {

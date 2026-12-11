@@ -7,6 +7,7 @@ import { getPrefs, setPrefs, type Prefs } from '../lib/prefs'
 import { speak } from '../lib/dict'
 import { parseImportFile, runImport, type ImportFile } from '../lib/importer'
 import { plural } from '../lib/api'
+import { getLang, setLang, LANGS } from '../lib/lang'
 
 export function ProfilePage() {
   const { me } = useMe()
@@ -163,7 +164,11 @@ function ImportBlock() {
   const go = async () => {
     if (!data) return
     try {
+      // Файл знает свой язык (lang: 'de'): слова попадут в нужный словарь, даже если сейчас открыт другой
+      const target = data.lang === 'de' || data.lang === 'en' ? data.lang : null
+      if (target && target !== getLang()) sessionStorage.setItem('cur-lang', target)
       const r = await runImport(data, { lookup: auto }, setProgress)
+      if (target) setLang(target)
       const parts = [
         `Слов добавлено: ${r.wordsAdded}` + (r.wordsSkipped ? ` (уже были: ${r.wordsSkipped})` : ''),
         `Правил добавлено: ${r.rulesAdded}` + (r.rulesSkipped ? ` (уже были: ${r.rulesSkipped})` : ''),
@@ -190,6 +195,7 @@ function ImportBlock() {
         {data && (
           <div className="muted small">
             {data.title || name}: {plural(nw, 'слово', 'слова', 'слов')}, {plural(nr, 'правило', 'правила', 'правил')}
+            {data.lang && <> · в {LANGS.find((l) => l.code === data.lang)?.adj} словарь</>}
           </div>
         )}
         <label className="row small">
