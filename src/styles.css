@@ -905,3 +905,10 @@ html[data-theme='dark'] .modes .btn.on { color: #0d1014; }
 .home-greet { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
 .home-greet h1 { flex: 1; margin: 0; font: 600 clamp(28px, 3.2vw, 40px)/1.1 var(--display); letter-spacing: -0.03em; }
 @media (max-width: 760px) { .home-greet { margin-bottom: 18px; } .home-greet .btn { display: none; } }
+/* Мягкий баннер: светлый, с лёгким синим свечением, без чёрного фона */
+.home-hero.soft { background: linear-gradient(135deg, var(--paper) 0%, color-mix(in srgb, var(--blue) 7%, var(--paper)) 100%); color: var(--ink); box-shadow: var(--shadow); padding: 36px 40px; }
+.home-hero.soft::after { background: radial-gradient(45% 80% at 85% 120%, color-mix(in srgb, var(--blue) 22%, transparent) 0%, transparent 70%); animation: none; }
+.home-hero.soft .hello span { color: var(--muted); }
+.home-hero.soft .hello-sub { color: var(--muted); }
+.home-hero.soft .hero-acts .btn { min-height: 48px; padding: 0 22px; font-size: 16px; }
+@media (max-width: 760px) { .home-hero.soft { padding: 24px 20px; } }

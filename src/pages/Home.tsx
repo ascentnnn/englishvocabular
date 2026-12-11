@@ -36,14 +36,20 @@ export function HomePage() {
   const name = me.user.name || me.user.login
   return (
     <div className="page">
-      <div className="home-greet">
-        <h1>
-          {greeting()}, {name}.
-        </h1>
-        <Link className="btn" to="/words">
-          <Icon name="plus" /> Добавить слово
-        </Link>
-      </div>
+      <section className="home-hero soft">
+        <div className="hello-wrap">
+          <h1 className="hello">
+            {greeting()}, {name}.
+            <span>Что учим сегодня?</span>
+          </h1>
+          <p className="hello-sub">Слова, правила, файлы и карточки вашей семьи в одном месте.</p>
+        </div>
+        <div className="hero-acts">
+          <Link className="btn accent" to="/words">
+            <Icon name="plus" /> Добавить слово
+          </Link>
+        </div>
+      </section>
 
       <h2 className="home-label">Разделы</h2>
       <div className="secs">
