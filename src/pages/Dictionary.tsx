@@ -146,6 +146,24 @@ export function DictionaryPage() {
   }, [words, filter, sort, fStatus, fLevel, fPos, fTag, fStar])
 
   const selected = useMemo(() => list.filter((w) => sel.has(w.id)), [list, sel])
+  // Большой словарь рисуем порциями: сначала 120 строк, остальные — по мере прокрутки.
+  const PAGE = 120
+  const [limit, setLimit] = useState(PAGE)
+  useEffect(() => setLimit(PAGE), [list.length === 0, fStatus, filter])
+  useEffect(() => {
+    if (!focusId) return
+    const i = list.findIndex((w) => w.id === focusId)
+    if (i >= limit) setLimit(i + PAGE)
+  }, [focusId]) // eslint-disable-line react-hooks/exhaustive-deps
+  const more = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = more.current
+    if (!el || limit >= list.length) return
+    const io = new IntersectionObserver((e) => e[0].isIntersecting && setLimit((n) => n + PAGE * 2), { rootMargin: '800px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [limit, list.length])
+  const shown = useMemo(() => list.slice(0, limit), [list, limit])
 
   const toggle = (id: number, e: React.MouseEvent | React.ChangeEvent) => {
     const shift = (e as React.MouseEvent).shiftKey || ((e.nativeEvent as MouseEvent)?.shiftKey ?? false)
@@ -352,7 +370,7 @@ export function DictionaryPage() {
               </tr>
             </thead>
             <tbody>
-              {list.map((w) => (
+              {shown.map((w) => (
                 <tr key={w.id} id={'w' + w.id} className={sel.has(w.id) || focusId === w.id ? 'sel' : ''}>
                   <td className="cb">
                     <input type="checkbox" className="cbx" checked={sel.has(w.id)} onClick={(e) => toggle(w.id, e)} onChange={() => {}} aria-label={'Выбрать ' + w.word} />
@@ -406,7 +424,15 @@ export function DictionaryPage() {
                 </tr>
               ))}
             </tbody>
-          </table></div>
+          </table>
+          {limit < list.length && (
+            <div ref={more} className="more-rows">
+              <button className="btn" onClick={() => setLimit((n) => n + PAGE * 4)}>
+                Показать ещё ({list.length - limit})
+              </button>
+            </div>
+          )}
+          </div>
         )}
       </div>
       {list.length > 0 && <p className="muted small">Подсказка: Shift+клик выделяет диапазон, Ctrl+A — все показанные слова, Ctrl+C — скопировать выбранные.</p>}
@@ -501,7 +527,8 @@ function QuickAdd({ onAdded, onPasteList }: { onAdded: (w: Word) => void; onPast
               onPasteList(t)
             }
           }}
-          autoFocus
+          // на телефоне не открываем клавиатуру сразу при входе в словарь
+          autoFocus={typeof window !== 'undefined' && !!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches}
         />
         <input className="input" placeholder={trSuggest ? `Перевод: ${trSuggest}` : 'Перевод подставится сам'} aria-label="Перевод" value={tr} onChange={(e) => setTr(e.target.value)} />
         <button className="btn primary" disabled={!word.trim() || busy}>

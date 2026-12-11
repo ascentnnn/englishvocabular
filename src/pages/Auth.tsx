@@ -26,19 +26,27 @@ function Brand({ lead }: { lead: string }) {
 
 export function LoginPage({ onDone }: { onDone: () => void }) {
   const [mode, setMode] = useState<'login' | 'register'>('login')
-  const [login, setLogin] = useState('')
+  const [loginState, setLogin] = useState('')
   const [name, setName] = useState('')
-  const [password, setPassword] = useState('')
-  const [password2, setPassword2] = useState('')
+  const [passwordState, setPassword] = useState('')
+  const [password2State, setPassword2] = useState('')
   const [remember, setRemember] = useState(true)
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
 
   const switchTo = (m: 'login' | 'register') => (setMode(m), setErr(''))
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setErr('')
+    // Автозаполнение паролей (Chrome и Safari на iPhone) вписывает логин и пароль, не сообщая об этом странице.
+    // Поэтому берём значения прямо из полей формы, а не только из состояния.
+    const f = new FormData(e.currentTarget)
+    const login = String(f.get('username') ?? '').trim() || loginState
+    const password = String(f.get('password') ?? '') || passwordState
+    const password2 = String(f.get('password2') ?? '') || password2State
+    if (!login || !password) return setErr('Введите логин и пароль.')
+    if (mode === 'register' && !password2) return setErr('Введите пароль ещё раз.')
     if (mode === 'register' && password !== password2) return setErr('Пароли не совпадают. Введите одинаковый пароль в оба поля.')
     setBusy(true)
     try {
@@ -78,16 +86,16 @@ export function LoginPage({ onDone }: { onDone: () => void }) {
           )}
           <label className="field">
             Логин
-            <input className="input" autoFocus autoComplete="username" value={login} onChange={(e) => setLogin(e.target.value)} />
+            <input className="input" name="username" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={loginState} onChange={(e) => setLogin(e.target.value)} onInput={(e) => setLogin(e.currentTarget.value)} />
           </label>
           <label className="field">
             Пароль
-            <PasswordInput autoComplete={mode === 'login' ? 'current-password' : 'new-password'} value={password} onChange={(e) => setPassword(e.target.value)} />
+            <PasswordInput name="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} value={passwordState} onChange={(e) => setPassword(e.target.value)} />
           </label>
           {mode === 'register' && (
             <label className="field">
               Пароль ещё раз
-              <PasswordInput autoComplete="new-password" value={password2} onChange={(e) => setPassword2(e.target.value)} />
+              <PasswordInput name="password2" autoComplete="new-password" value={password2State} onChange={(e) => setPassword2(e.target.value)} />
             </label>
           )}
           {mode === 'login' && (
@@ -101,7 +109,7 @@ export function LoginPage({ onDone }: { onDone: () => void }) {
               {err}
             </div>
           )}
-          <button className="btn primary" style={{ minHeight: 48 }} disabled={busy || !login || !password || (mode === 'register' && !password2)}>
+          <button type="submit" className="btn primary" style={{ minHeight: 48 }} disabled={busy}>
             {mode === 'login' ? (busy ? 'Вхожу…' : 'Войти') : busy ? 'Создаю…' : 'Зарегистрироваться'}
           </button>
           <p className="muted small">

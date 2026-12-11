@@ -901,3 +901,7 @@ html[data-theme='dark'] .modes .btn.on { color: #0d1014; }
   .filters .tabs button { white-space: nowrap; flex: none; }
 }
 @media (min-width: 761px) { .dock { left: calc(50% + var(--side-w) / 2); } }
+.more-rows { display: flex; justify-content: center; padding: 16px; border-top: 1px solid var(--line); }
+.home-greet { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
+.home-greet h1 { flex: 1; margin: 0; font: 600 clamp(28px, 3.2vw, 40px)/1.1 var(--display); letter-spacing: -0.03em; }
+@media (max-width: 760px) { .home-greet { margin-bottom: 18px; } .home-greet .btn { display: none; } }

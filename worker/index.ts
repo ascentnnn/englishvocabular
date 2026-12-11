@@ -37,7 +37,7 @@ app.onError((err, c) => {
 
 // ---------------- auth ----------------
 // remember = «Запомнить меня»: 60 дней. Иначе вход живёт до закрытия браузера (максимум 12 часов).
-async function createSession(c: C, userId: number, remember = true) {
+async function createSession(c: C, userId: number, remember = true): Promise<string> {
   const token = randomHex(32)
   const ttl = remember ? SESSION_DAYS * 864e5 : 12 * 3600e3
   await c.env.DB.prepare('INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?,?,?)')
@@ -50,6 +50,13 @@ async function createSession(c: C, userId: number, remember = true) {
     path: '/',
     ...(remember ? { maxAge: SESSION_DAYS * 86400 } : {}),
   })
+  return token
+}
+
+// Телефоны (Chrome на iPhone, ярлык на экране «Домой», режим экономии) иногда теряют cookie.
+// Поэтому браузер хранит копию токена у себя и присылает её заголовком X-Session.
+function sessionToken(c: C) {
+  return getCookie(c, SESSION_COOKIE) || c.req.header('x-session') || ''
 }
 
 async function makeUserRow(env: Env, password: string) {
@@ -76,8 +83,8 @@ app.post('/setup', async (c) => {
   const u = await c.env.DB.prepare('INSERT INTO users (login, name, pass_hash, pass_salt, pass_enc, is_admin, created_at) VALUES (?,?,?,?,?,1,?) RETURNING id')
     .bind(login.trim(), name || login, p.hash, p.salt, p.enc, now())
     .first<{ id: number }>()
-  await createSession(c as C, u!.id)
-  return c.json({ ok: true })
+  const token = await createSession(c as C, u!.id)
+  return c.json({ ok: true, token })
 })
 
 app.post('/auth/login', async (c) => {
@@ -88,8 +95,8 @@ app.post('/auth/login', async (c) => {
   // если включили показ паролей позже — сохраняем зашифрованную копию при входе
   const extra = !u.pass_enc && c.env.PASSWORD_VIEW_KEY ? await encryptPassword(password, c.env.PASSWORD_VIEW_KEY) : u.pass_enc
   await c.env.DB.prepare('UPDATE users SET last_login = ?, pass_enc = ? WHERE id = ?').bind(now(), extra, u.id).run()
-  await createSession(c as C, u.id, remember !== false)
-  return c.json({ ok: true })
+  const token = await createSession(c as C, u.id, remember !== false)
+  return c.json({ ok: true, token: remember !== false ? token : undefined })
 })
 
 // Регистрация открытая: аккаунт создаётся и сразу входит. Администратор может заблокировать (approved = 0).
@@ -105,12 +112,12 @@ app.post('/auth/register', async (c) => {
   const u = await c.env.DB.prepare('INSERT INTO users (login, name, pass_hash, pass_salt, pass_enc, is_admin, approved, created_at, last_login) VALUES (?,?,?,?,?,0,1,?,?) RETURNING id')
     .bind(l, (name || '').trim().slice(0, 60) || l, p.hash, p.salt, p.enc, t, t)
     .first<{ id: number }>()
-  await createSession(c as C, u!.id, true)
-  return c.json({ ok: true })
+  const token = await createSession(c as C, u!.id, true)
+  return c.json({ ok: true, token })
 })
 
 app.post('/auth/logout', async (c) => {
-  const t = getCookie(c, SESSION_COOKIE)
+  const t = sessionToken(c as C)
   if (t) await c.env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(await sha256(t)).run()
   deleteCookie(c, SESSION_COOKIE, { path: '/' })
   return c.json({ ok: true })
@@ -134,7 +141,8 @@ app.get('/backup/file/:id', async (c) => {
 
 // Все остальные маршруты требуют входа
 app.use('*', async (c, next) => {
-  const t = getCookie(c, SESSION_COOKIE)
+  const fromCookie = getCookie(c, SESSION_COOKIE)
+  const t = fromCookie || c.req.header('x-session') || ''
   if (!t) return bad(c as C, 'Нужно войти', 401)
   const th = await sha256(t)
   const u = await c.env.DB.prepare(
@@ -146,7 +154,7 @@ app.use('*', async (c, next) => {
   // Скользящий вход: пока человек пользуется сайтом, «Запомнить меня» продлевается ещё на 60 дней
   // (не чаще раза в сутки). Короткие входы без галочки (до 12 часов) не трогаем.
   const left = u.exp - now()
-  if (left > 864e5 && left < SESSION_DAYS * 864e5 - 864e5) {
+  if (left > 864e5 && (left < SESSION_DAYS * 864e5 - 864e5 || !fromCookie)) {
     await c.env.DB.prepare('UPDATE sessions SET expires_at = ? WHERE token_hash = ?').bind(now() + SESSION_DAYS * 864e5, th).run()
     setCookie(c, SESSION_COOKIE, t, { httpOnly: true, secure: new URL(c.req.url).protocol === 'https:', sameSite: 'Lax', path: '/', maxAge: SESSION_DAYS * 86400 })
   }

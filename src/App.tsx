@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { BrowserRouter, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { api, ApiError, type User } from './lib/api'
+import { api, ApiError, setToken, type User } from './lib/api'
 import { Icon, ToastProvider } from './components/ui'
 import { WordsProvider } from './components/hover'
 import { SearchPalette } from './components/SearchPalette'
@@ -42,7 +42,10 @@ function Gate() {
         setState('in')
         return
       } catch (e) {
-        if (e instanceof ApiError && e.status === 401) break
+        if (e instanceof ApiError && e.status === 401) {
+          setToken()
+          break
+        }
         if (attempt >= 5) {
           setState((s) => (s === 'in' ? s : 'offline'))
           return
@@ -146,7 +149,8 @@ function Shell({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('keydown', h)
   }, [])
   const logout = async () => {
-    await api('/auth/logout', { body: {} })
+    await api('/auth/logout', { body: {} }).catch(() => {})
+    setToken()
     location.href = '/'
   }
   const name = me.user.name || me.user.login

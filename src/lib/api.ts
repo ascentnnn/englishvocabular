@@ -6,6 +6,22 @@ export class ApiError extends Error {
   }
 }
 
+// Запасная копия входа: если телефон потерял cookie, сервер узнает человека по этому токену.
+const TOKEN_KEY = 'vs-token'
+export function getToken() {
+  try {
+    return localStorage.getItem(TOKEN_KEY) || ''
+  } catch {
+    return ''
+  }
+}
+export function setToken(t?: string) {
+  try {
+    if (t) localStorage.setItem(TOKEN_KEY, t)
+    else localStorage.removeItem(TOKEN_KEY)
+  } catch {}
+}
+
 export async function api<T = any>(path: string, opts: { method?: string; body?: unknown; form?: FormData; raw?: BodyInit } = {}): Promise<T> {
   const init: RequestInit = { method: opts.method || (opts.body || opts.form || opts.raw ? 'POST' : 'GET'), credentials: 'same-origin' }
   if (opts.form) init.body = opts.form
@@ -14,6 +30,8 @@ export async function api<T = any>(path: string, opts: { method?: string; body?:
     init.body = JSON.stringify(opts.body)
     init.headers = { 'content-type': 'application/json' }
   }
+  const tok = getToken()
+  if (tok) init.headers = { ...(init.headers as Record<string, string>), 'x-session': tok }
   const res = await fetch('/api' + path, init)
   const ct = res.headers.get('content-type') || ''
   const data: any = ct.includes('json') ? await res.json() : null
@@ -21,6 +39,7 @@ export async function api<T = any>(path: string, opts: { method?: string; body?:
     if (res.status === 401 && path !== '/auth/login' && path !== '/auth/me') window.dispatchEvent(new Event('auth-lost'))
     throw new ApiError((data && data.error) || `Ошибка ${res.status}`, res.status)
   }
+  if (data && /^\/(auth\/login|auth\/register|setup)$/.test(path)) setToken(typeof data.token === 'string' ? data.token : undefined)
   return data as T
 }
 
