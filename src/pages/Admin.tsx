@@ -18,6 +18,12 @@ export function AdminPage() {
   const users = useAsync(() => api<{ users: U[] }>('/admin/users'), [])
   const backups = useAsync(() => api<{ backups: any[]; configured: boolean }>('/admin/backups'), [])
   const [shown, setShown] = useState<Record<number, string>>({})
+  // «Войти в аккаунт»: сайт открывается как у этого человека, с полным доступом. Вернуться — кнопкой в жёлтой полосе сверху.
+  const actAs = (u: U) => {
+    document.cookie = `vs_act=${u.id}; path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`
+    sessionStorage.setItem('act-name', u.name || u.login)
+    location.href = '/'
+  }
   const ban = async (u: U, banned: boolean) => {
     if (banned && !confirm(`Заблокировать ${u.login}? Пользователь сразу выйдет и не сможет войти, пока вы не разблокируете. Его данные сохранятся.`)) return
     try {
@@ -55,11 +61,22 @@ export function AdminPage() {
       toast(e.message, true)
     }
   }
-  const remove = async (u: U) => {
-    if (prompt(`Удалить «${u.login}» и ВСЕ его данные (слова, карточки, правила, презентации)? Сначала лучше скачать полную копию. Для подтверждения введите логин:`) !== u.login) return
-    await api('/admin/users/' + u.id, { method: 'DELETE' })
-    users.reload()
-    toast('Пользователь удалён')
+  const [deleting, setDeleting] = useState<U | null>(null)
+  const [delBusy, setDelBusy] = useState(false)
+  const remove = (u: U) => setDeleting(u)
+  const doRemove = async () => {
+    if (!deleting) return
+    setDelBusy(true)
+    try {
+      await api('/admin/users/' + deleting.id, { method: 'DELETE' })
+      toast(`Профиль «${deleting.login}» удалён`)
+      setDeleting(null)
+      users.reload()
+    } catch (e: any) {
+      toast(e.message, true)
+    } finally {
+      setDelBusy(false)
+    }
   }
   const backupNow = async () => {
     try {
@@ -84,7 +101,30 @@ export function AdminPage() {
   }
 
   return (
-    <div className="page" style={{ maxWidth: 1100 }}>
+    <div className="page" style={{ maxWidth: 1240 }}>
+      {deleting && (
+        <Modal
+          title="Удалить профиль?"
+          onClose={() => !delBusy && setDeleting(null)}
+          footer={
+            <>
+              <button className="btn ghost" onClick={() => setDeleting(null)} disabled={delBusy}>
+                Не удалять
+              </button>
+              <button className="btn danger-solid" onClick={doRemove} disabled={delBusy}>
+                <Icon name="trash" /> {delBusy ? 'Удаляю…' : `Удалить «${deleting.login}»`}
+              </button>
+            </>
+          }
+        >
+          <p style={{ marginTop: 0 }}>
+            Удалятся профиль <b>{deleting.name || deleting.login}</b> и все его данные: {deleting.words} слов, {deleting.sets} наборов, {deleting.rules} правил, {deleting.films} файлов.
+          </p>
+          <p className="muted small" style={{ marginBottom: 0 }}>
+            Вернуть можно только из резервной копии (ниже на этой странице).
+          </p>
+        </Modal>
+      )}
       <div className="page-head">
         <h1>Админка</h1>
         <span className="grow" />
@@ -139,11 +179,17 @@ export function AdminPage() {
                       </button>
                     </div>
                   </td>
-                  <td className="muted small">
-                    {u.words} сл. · {u.sets} наб. · {u.rules} прав. · {u.films} през.
+                  <td className="muted small admin-data">
+                    <div>{u.words} слов</div>
+                    <div>{u.rules} правил, {u.films} файлов</div>
                   </td>
                   <td className="muted small">{u.last_login ? fmtDate(u.last_login) : 'ещё не входил'}</td>
-                  <td style={{ whiteSpace: 'nowrap' }}>
+                  <td><div className="admin-acts">
+                    {u.id !== me.user.id && (
+                      <button className="btn sm accent" onClick={() => actAs(u)} title="Открыть сайт от имени этого человека: его слова, карточки, правила и файлы">
+                        <Icon name="user" /> Войти в аккаунт
+                      </button>
+                    )}
                     {u.id !== me.user.id && !u.is_admin && (
                       <button className={'btn sm' + (u.approved ? ' ghost danger' : ' primary')} onClick={() => ban(u, !!u.approved)}>
                         {u.approved ? 'Заблокировать' : 'Разблокировать'}
@@ -153,11 +199,11 @@ export function AdminPage() {
                       <Icon name="edit" />
                     </button>
                     {u.id !== me.user.id && (
-                      <button className="btn ghost icon danger" onClick={() => remove(u)} aria-label="Удалить">
-                        <Icon name="trash" />
+                      <button className="btn sm ghost danger" onClick={() => remove(u)}>
+                        <Icon name="trash" /> Удалить профиль
                       </button>
                     )}
-                  </td>
+                  </div></td>
                 </tr>
               ))}
             </tbody>

@@ -4,7 +4,8 @@ import { api, plural, type CardSet, type FilmMeta, type RuleMeta } from '../lib/
 import { speak, prefAudio } from '../lib/dict'
 import { useWords } from '../components/hover'
 import { Icon, useAsync } from '../components/ui'
-import { useMe } from '../App'
+import { NAV, useMe } from '../App'
+import { isDe } from '../lib/lang'
 
 function greeting() {
   const h = new Date().getHours()
@@ -24,9 +25,15 @@ export function HomePage() {
   )
   const [sets, rules, films] = data.data || [{ sets: [] }, { rules: [] }, { films: [] }]
   const [open, setOpen] = useState<Set<number>>(new Set())
-  const learning = words.filter((w) => w.status === 1)
-  const review = (learning.length ? learning : words.filter((w) => w.status === 0)).slice(0, 12)
-  const learned = words.filter((w) => w.status === 2).length
+  // 12 слов на сегодня: каждый день свой набор (перемешиваем по дате), без статусов
+  const day = new Date().toISOString().slice(0, 10)
+  const hash = (n: number) => {
+    let h = 2166136261
+    for (const ch of day + n) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)
+    return h >>> 0
+  }
+  const review = [...words].sort((a, b) => hash(a.id) - hash(b.id)).slice(0, 12)
+  const learning = review
 
   const reviewAsCards = () => {
     sessionStorage.setItem('draft-cards', JSON.stringify(review.map((w) => ({ term: w.word, definition: w.translation || w.definition, word_id: w.id }))))
@@ -36,43 +43,49 @@ export function HomePage() {
   const name = me.user.name || me.user.login
   return (
     <div className="page">
-      <section className="home-hero">
-        <h1 className="hello">
-          {greeting()}, {name}.
-          <span>Что учим сегодня?</span>
-        </h1>
-        <p className="hello-sub">Слова, карточки, правила и файлы вашей семьи в одном месте.</p>
+      <section className="home-hero soft">
+        <div className="hello-wrap">
+          <h1 className="hello">
+            {greeting()}, {name}.
+            <span>Что учим сегодня?</span>
+          </h1>
+          <p className="hello-sub">{isDe() ? 'Открыт немецкий словарь. Английский — кнопкой EN в меню.' : 'Открыт английский словарь. Немецкий — кнопкой DE в меню.'}</p>
+        </div>
+        <div className="hero-acts">
+          <Link className="btn accent" to="/words">
+            <Icon name="plus" /> Добавить слово
+          </Link>
+        </div>
       </section>
 
-      <div className="tiles">
-        <Link to="/words" className="tile" style={{ ['--tc' as any]: 'var(--c-words)' }}>
-          <span className="t-name">
-            <Icon name="book" /> Словарь
-          </span>
-          <span className="t-num">{words.length}</span>
-          <span className="t-sub">{words.length ? `выучено ${learned}, учу ${learning.length}` : 'Добавьте первое слово'}</span>
-        </Link>
-        <Link to="/cards" className="tile" style={{ ['--tc' as any]: 'var(--c-cards)' }}>
-          <span className="t-name">
-            <Icon name="cards" /> Карточки
-          </span>
-          <span className="t-num">{sets.sets.length}</span>
-          <span className="t-sub">{sets.sets.length ? plural(sets.sets.reduce((a, s) => a + s.count, 0), 'карточка', 'карточки', 'карточек') + ' в наборах' : 'Создайте первый набор'}</span>
-        </Link>
-        <Link to="/rules" className="tile" style={{ ['--tc' as any]: 'var(--c-rules)' }}>
-          <span className="t-name">
-            <Icon name="rule" /> Правила
-          </span>
-          <span className="t-num">{rules.rules.length}</span>
-          <span className="t-sub">{rules.rules.length ? 'записанных правил' : 'Запишите первое правило'}</span>
-        </Link>
-        <Link to="/films" className="tile films" style={{ ['--tc' as any]: 'var(--c-films)' }}>
-          <span className="t-name">
-            <Icon name="file" /> Файлы
-          </span>
-          <span className="t-num">{films.films.length}</span>
-          <span className="t-sub">{films.films.length ? 'файлов и ссылок' : 'Загрузите первые файлы'}</span>
-        </Link>
+      <h2 className="home-label">Разделы</h2>
+      <div className="secs">
+        {NAV.map((n) => {
+          const meta =
+            n.sec === 'words'
+              ? { num: words.length, unit: plural(words.length, 'слово', 'слова', 'слов').replace(/^\d+ /, ''), go: 'Открыть словарь' }
+              : n.sec === 'cards'
+                ? { num: sets.sets.length, unit: plural(sets.sets.length, 'набор', 'набора', 'наборов').replace(/^\d+ /, ''), go: 'Учить' }
+                : n.sec === 'rules'
+                  ? { num: rules.rules.length, unit: plural(rules.rules.length, 'правило', 'правила', 'правил').replace(/^\d+ /, ''), go: 'Читать' }
+                  : { num: films.films.length, unit: plural(films.films.length, 'файл', 'файла', 'файлов').replace(/^\d+ /, ''), go: 'Открыть' }
+          return (
+            <Link key={n.to} to={n.to} className={'sec-card sec-' + n.sec}>
+              <span className="sec-ico">
+                <Icon name={n.icon} />
+              </span>
+              <h3>{n.label}</h3>
+              <p>{n.hint}</p>
+              <span className="sec-meta">
+                <span>
+                  <b>{meta.num}</b>
+                  {meta.unit}
+                </span>
+                <span className="sec-go">{meta.go}</span>
+              </span>
+            </Link>
+          )
+        })}
       </div>
 
       <div className="home-cols">
@@ -122,19 +135,21 @@ export function HomePage() {
               .map((x) => (
                 <Link key={x.k} to={x.to} className="doc-item">
                   {x.film ? (
-                    <span className="doc-badge film">PPT</span>
+                    <span className="doc-badge sec-films" style={{ background: 'color-mix(in srgb, var(--sc) 13%, var(--paper))', color: 'var(--sc)' }}>
+                      <Icon name="folder" />
+                    </span>
                   ) : (
-                    <span className="doc-badge" style={{ ['--sec' as any]: 'var(--c-rules)', ['--sec-soft' as any]: 'color-mix(in srgb, var(--c-rules) 10%, var(--paper))' }}>
+                    <span className="doc-badge sec-rules" style={{ background: 'color-mix(in srgb, var(--sc) 13%, var(--paper))', color: 'var(--sc)' }}>
                       <Icon name="rule" />
                     </span>
                   )}
                   <div style={{ minWidth: 0 }}>
                     <h4>{x.t}</h4>
-                    <p className="small">{x.film ? 'Презентация' : 'Правило'}</p>
+                    <p className="small">{x.film ? 'Файл' : 'Правило'}</p>
                   </div>
                 </Link>
               ))}
-            {!films.films.length && !rules.rules.length && <div className="empty" style={{ padding: 32 }}>Здесь появятся последние презентации и правила.</div>}
+            {!films.films.length && !rules.rules.length && <div className="empty" style={{ padding: 32 }}>Здесь появятся последние файлы и правила.</div>}
           </div>
         </section>
       </div>

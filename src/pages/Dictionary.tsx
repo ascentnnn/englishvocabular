@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as RKeyboardEvent } from 'react'
 import { PdfExport } from '../components/PdfExport'
+import { useMe } from '../App'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { api, LEVELS, POS_RU, STATUS, plural, type Word } from '../lib/api'
-import { cambridgeUrl, isEnglish, lookup, oxfordUrl, speak, prefAudio, translate, type Lookup } from '../lib/dict'
+import { dictLinks, isEnglish, lookup, speak, prefAudio, translate, type Lookup } from '../lib/dict'
+import { getLang, isDe, poLang } from '../lib/lang'
+import { Article } from '../components/Article'
 import { HW, useWords } from '../components/hover'
-import { copyText, Empty, Icon, Modal, useToast } from '../components/ui'
+import { copyText, Empty, Icon, Modal, useAsync, useToast } from '../components/ui'
 
 type SortKey = 'new' | 'old' | 'az' | 'za' | 'level' | 'pos' | 'status'
 const SORTS: [SortKey, string][] = [
@@ -14,7 +17,6 @@ const SORTS: [SortKey, string][] = [
   ['za', 'По алфавиту Я→А'],
   ['level', 'По уровню'],
   ['pos', 'По части речи'],
-  ['status', 'По статусу'],
 ]
 
 /** Сохранение многих слов порциями (лимит запросов D1 на бесплатном тарифе) */
@@ -39,7 +41,7 @@ function sortProps(keys: string[]) {
 }
 
 export function emptyWord(): Omit<Word, 'id' | 'created_at' | 'updated_at'> {
-  return { word: '', translation: '', transcription_uk: '', transcription_us: '', audio_uk: '', audio_us: '', pos: '', level: '', definition: '', example: '', tags: '', notes: '', status: 0, starred: 0 }
+  return { word: '', translation: '', transcription_uk: '', transcription_us: '', audio_uk: '', audio_us: '', pos: '', level: '', definition: '', example: '', tags: '', notes: '', status: 0, starred: 0, gender: '', plural: '' }
 }
 
 export function fromLookup(l: Lookup) {
@@ -52,6 +54,8 @@ export function fromLookup(l: Lookup) {
     level: l.level,
     definition: l.definition,
     example: l.example,
+    gender: l.gender || '',
+    plural: l.plural || '',
   }
 }
 
@@ -146,6 +150,24 @@ export function DictionaryPage() {
   }, [words, filter, sort, fStatus, fLevel, fPos, fTag, fStar])
 
   const selected = useMemo(() => list.filter((w) => sel.has(w.id)), [list, sel])
+  // Большой словарь рисуем порциями: сначала 120 строк, остальные — по мере прокрутки.
+  const PAGE = 120
+  const [limit, setLimit] = useState(PAGE)
+  useEffect(() => setLimit(PAGE), [list.length === 0, fStatus, filter])
+  useEffect(() => {
+    if (!focusId) return
+    const i = list.findIndex((w) => w.id === focusId)
+    if (i >= limit) setLimit(i + PAGE)
+  }, [focusId]) // eslint-disable-line react-hooks/exhaustive-deps
+  const more = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = more.current
+    if (!el || limit >= list.length) return
+    const io = new IntersectionObserver((e) => e[0].isIntersecting && setLimit((n) => n + PAGE * 2), { rootMargin: '800px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [limit, list.length])
+  const shown = useMemo(() => list.slice(0, limit), [list, limit])
 
   const toggle = (id: number, e: React.MouseEvent | React.ChangeEvent) => {
     const shift = (e as React.MouseEvent).shiftKey || ((e.nativeEvent as MouseEvent)?.shiftKey ?? false)
@@ -211,6 +233,8 @@ export function DictionaryPage() {
   }
 
   const [pdfOpen, setPdfOpen] = useState(false)
+  const [sendOpen, setSendOpen] = useState(false)
+  const { me } = useMe()
   const toCards = () => {
     sessionStorage.setItem('draft-cards', JSON.stringify(selected.map((w) => ({ term: w.word, definition: w.translation || w.definition, word_id: w.id }))))
     nav('/cards/new')
@@ -248,16 +272,7 @@ export function DictionaryPage() {
       <QuickAdd onAdded={(w) => setWords((l) => [w, ...l])} onPasteList={(t) => setImportText(t)} />
 
       <div className="filters">
-        <div className="tabs" role="tablist" aria-label="Статус">
-          {[['', 'Все', words.length], ...STATUS.map((st, i) => [String(i), st, words.filter((w) => w.status === i).length])].map(([v, l, n]) => (
-            <button key={String(v)} role="tab" aria-selected={fStatus === v} className={fStatus === v ? 'on' : ''} onClick={() => setFStatus(String(v))}>
-              {l}
-              <b>{n}</b>
-            </button>
-          ))}
-        </div>
-        <span className="spacer" />
-        <input className="input sm" style={{ minWidth: 180 }} placeholder="Найти в словаре…" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Найти в словаре" />
+        <input className="input sm" style={{ minWidth: 220, flex: '1 1 220px', maxWidth: 420 }} placeholder="Найти в словаре…" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Найти в словаре" />
         <select className="select sm" value={sort} onChange={(e) => setSort(e.target.value as SortKey)} aria-label="Сортировка">
           {SORTS.map(([k, l]) => (
             <option key={k} value={k}>
@@ -311,19 +326,20 @@ export function DictionaryPage() {
           onCopy={copySel}
           onPdf={() => setPdfOpen(true)}
           addToSet={<AddToSet words={selected} onNew={toCards} />}
-          onStatus={(v) => bulk('status', v)}
+          onSend={me.user.is_admin ? () => setSendOpen(true) : undefined}
           onTag={(t) => bulk('addTag', t)}
           onStar={() => bulk('starred', 1)}
           onDelete={() => bulk('delete')}
         />
       )}
       {pdfOpen && <PdfExport words={selected} onClose={() => setPdfOpen(false)} />}
+      {sendOpen && <SendToUser words={selected} onClose={() => setSendOpen(false)} />}
 
       <div className="panel" style={{ overflowX: 'auto' }}>
         {!loaded ? (
           <div className="empty">Загрузка…</div>
         ) : words.length === 0 ? (
-          <Empty title="Здесь будут ваши слова" text="Впишите английское слово в поле выше и нажмите Enter: транскрипция, звук, перевод и уровень подтянутся сами." />
+          <Empty title="Здесь будут ваши слова" text={isDe() ? 'Впишите немецкое слово в поле выше, можно с артиклем (der Hund), и нажмите Enter: артикль, множественное число, произношение, звук и перевод подтянутся сами.' : 'Впишите английское слово в поле выше и нажмите Enter: транскрипция, звук, перевод и уровень подтянутся сами.'} />
         ) : list.length === 0 ? (
           <Empty title="Ничего не подходит" text="Измените фильтр или сбросьте его." />
         ) : (
@@ -341,18 +357,15 @@ export function DictionaryPage() {
                 <th className="hide-m sortable" {...sortProps(['pos'])} onClick={() => setSort('pos')}>
                   Часть речи
                 </th>
-                <th className="sortable" {...sortProps(['level'])} onClick={() => setSort('level')}>
+                <th className="sortable lv-col" {...sortProps(['level'])} onClick={() => setSort('level')}>
                   Уровень
                 </th>
                 <th className="hide-m">Определение</th>
-                <th className="sortable hide-m" {...sortProps(['status'])} onClick={() => setSort('status')}>
-                  Статус
-                </th>
                 <th />
               </tr>
             </thead>
             <tbody>
-              {list.map((w) => (
+              {shown.map((w) => (
                 <tr key={w.id} id={'w' + w.id} className={sel.has(w.id) || focusId === w.id ? 'sel' : ''}>
                   <td className="cb">
                     <input type="checkbox" className="cbx" checked={sel.has(w.id)} onClick={(e) => toggle(w.id, e)} onChange={() => {}} aria-label={'Выбрать ' + w.word} />
@@ -365,11 +378,13 @@ export function DictionaryPage() {
                     </button>
                   </td>
                   <td className="w">
+                    <Article g={w.gender} />
                     <HW w={w.word} />{' '}
                     <button className="speak" onClick={() => speak(w.word, prefAudio(w))} aria-label="Произнести">
                       <Icon name="sound" />
                     </button>
                     {(w.transcription_uk || w.transcription_us) && <div className="ipa small" style={{ fontWeight: 400 }}>{w.transcription_uk || w.transcription_us}</div>}
+                    {w.plural && <div className="muted small" style={{ fontWeight: 400, fontFamily: 'var(--ui)', letterSpacing: 0 }}>{w.plural}</div>}
                     {w.tags && (
                       <div className="row" style={{ gap: 4, marginTop: 4 }}>
                         {w.tags
@@ -386,14 +401,9 @@ export function DictionaryPage() {
                   </td>
                   <td className="tr">{w.translation}</td>
                   <td className="hide-m muted small">{POS_RU[w.pos] || w.pos}</td>
-                  <td>{w.level && <span className={`chip lv lv-${w.level}`}>{w.level}</span>}</td>
+                  <td className="lv-col">{w.level && <span className={`chip lv lv-${w.level}`}>{w.level}</span>}</td>
                   <td className="hide-m">
                     <div className="def">{w.definition}</div>
-                  </td>
-                  <td className="hide-m">
-                    <button className={`chip st${w.status}`} style={{ cursor: 'pointer' }} onClick={() => patchWord(w, { status: (w.status + 1) % 3 })} title="Нажмите, чтобы сменить статус">
-                      {STATUS[w.status]}
-                    </button>
                   </td>
                   <td className="wrow-actions">
                     <button className="btn ghost icon" onClick={() => setEditing(w)} aria-label="Изменить">
@@ -406,7 +416,15 @@ export function DictionaryPage() {
                 </tr>
               ))}
             </tbody>
-          </table></div>
+          </table>
+          {limit < list.length && (
+            <div ref={more} className="more-rows">
+              <button className="btn" onClick={() => setLimit((n) => n + PAGE * 4)}>
+                Показать ещё ({list.length - limit})
+              </button>
+            </div>
+          )}
+          </div>
         )}
       </div>
       {list.length > 0 && <p className="muted small">Подсказка: Shift+клик выделяет диапазон, Ctrl+A — все показанные слова, Ctrl+C — скопировать выбранные.</p>}
@@ -443,12 +461,26 @@ function QuickAdd({ onAdded, onPasteList }: { onAdded: (w: Word) => void; onPast
   const [trSuggest, setTrSuggest] = useState('')
   const [info, setInfo] = useState<Lookup | null>(null)
   const [busy, setBusy] = useState(false)
+  // Можно писать по-русски: сайт переведёт на немецкий (или английский) и добавит слово как обычно.
+  const [fromRu, setFromRu] = useState('')
   const ref = useRef<HTMLInputElement>(null)
+  const isRu = /[а-яё]/i.test(word)
 
   useEffect(() => {
     const w = word.trim()
     setInfo(null)
     setTrSuggest('')
+    setFromRu('')
+    if (w.length >= 2 && /[а-яё]/i.test(w)) {
+      const t = setTimeout(async () => {
+        const res = await translate(w, 'ru', getLang())
+        const first = (res || '').split(',')[0].trim()
+        if (!first) return
+        setFromRu(first)
+        lookup(first).then(setInfo)
+      }, 450)
+      return () => clearTimeout(t)
+    }
     if (w.length < 2 || !isEnglish(w)) return
     const t = setTimeout(() => {
       lookup(w).then((r) => r.word === w.toLowerCase() && setInfo(r))
@@ -457,20 +489,28 @@ function QuickAdd({ onAdded, onPasteList }: { onAdded: (w: Word) => void; onPast
     return () => clearTimeout(t)
   }, [word])
 
-  const dup = words.find((x) => x.word.toLowerCase() === word.trim().toLowerCase())
+  const dup = words.find((x) => x.word.toLowerCase() === (info?.canonical || fromRu || word).trim().toLowerCase())
 
   const add = async () => {
     const w = word.trim()
     if (!w) return
     setBusy(true)
     try {
-      const l = info && info.word === w.toLowerCase() ? info : await lookup(w)
-      const translation = tr.trim() || trSuggest || (await translate(w))
-      const r = await api<{ words: Word[] }>('/words', { body: { ...emptyWord(), ...fromLookup(l), word: w, translation } })
+      let target = w
+      let translation = tr.trim()
+      if (/[а-яё]/i.test(w)) {
+        target = fromRu || (await translate(w, 'ru', getLang())).split(',')[0].trim()
+        if (!target) throw new Error('Не получилось перевести. Проверьте интернет или впишите слово ' + poLang() + '.')
+        translation = translation || w
+      }
+      const l = info && info.word === target.toLowerCase() ? info : await lookup(target)
+      translation = translation || trSuggest || (await translate(target))
+      const r = await api<{ words: Word[] }>('/words', { body: { ...emptyWord(), ...fromLookup(l), word: l.canonical || target, translation } })
       onAdded(r.words[0])
       setWord('')
       setTr('')
       setInfo(null)
+      setFromRu('')
       ref.current?.focus()
     } catch (e: any) {
       toast(e.message, true)
@@ -491,7 +531,7 @@ function QuickAdd({ onAdded, onPasteList }: { onAdded: (w: Word) => void; onPast
         <input
           ref={ref}
           className="input en"
-          placeholder="Новое слово или фраза по-английски" aria-label="Английское слово"
+          placeholder={isDe() ? 'Слово по-немецки или по-русски' : 'Слово по-английски или по-русски'} aria-label={'Слово ' + poLang()}
           value={word}
           onChange={(e) => setWord(e.target.value)}
           onPaste={(e) => {
@@ -501,22 +541,43 @@ function QuickAdd({ onAdded, onPasteList }: { onAdded: (w: Word) => void; onPast
               onPasteList(t)
             }
           }}
-          autoFocus
+          // на телефоне не открываем клавиатуру сразу при входе в словарь
+          autoFocus={typeof window !== 'undefined' && !!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches}
         />
-        <input className="input" placeholder={trSuggest ? `Перевод: ${trSuggest}` : 'Перевод подставится сам'} aria-label="Перевод" value={tr} onChange={(e) => setTr(e.target.value)} />
+        <input className="input" placeholder={isRu ? 'Перевод: ' + word.trim() : trSuggest ? `Перевод: ${trSuggest}` : 'Перевод подставится сам'} aria-label="Перевод" value={tr} onChange={(e) => setTr(e.target.value)} />
         <button className="btn primary" disabled={!word.trim() || busy}>
           <Icon name="plus" /> {busy ? 'Добавляю…' : 'Добавить слово'}
         </button>
-      {(info || dup) && word.trim() && (
+      {(info || dup || fromRu) && word.trim() && (
         <div className="qa-info">
+          {fromRu && (
+            <span>
+              Добавится как <b className="en">{info?.canonical && info.gender ? <Article g={info.gender} /> : null}{info?.canonical || fromRu}</b> — {word.trim()}
+            </span>
+          )}
           {dup && <span className="chip st1">Уже есть в словаре</span>}
           {info && (
             <>
-              <button type="button" className="speak" onClick={() => speak(word, prefAudio(info))} aria-label="Произнести">
+              <button type="button" className="speak" onClick={() => speak(fromRu || word, prefAudio(info))} aria-label="Произнести">
                 <Icon name="sound" />
               </button>
-              {info.transcription_uk && <span className="ipa">UK {info.transcription_uk}</span>}
-              {info.transcription_us && <span className="ipa">US {info.transcription_us}</span>}
+              {isDe() ? (
+                <>
+                  {info.canonical && !fromRu && (
+                    <b className="en">
+                      <Article g={info.gender} />
+                      {info.canonical}
+                    </b>
+                  )}
+                  {info.transcription_uk && <span className="ipa">{info.transcription_uk}</span>}
+                  {info.plural && <span className="muted">{info.plural}</span>}
+                </>
+              ) : (
+                <>
+                  {info.transcription_uk && <span className="ipa">UK {info.transcription_uk}</span>}
+                  {info.transcription_us && <span className="ipa">US {info.transcription_us}</span>}
+                </>
+              )}
               {info.pos && <span className="muted">{POS_RU[info.pos] || info.pos}</span>}
               {info.level && <span className={`chip lv lv-${info.level}`}>{info.level}</span>}
               {info.definition && <span style={{ flex: '1 1 300px' }}>{info.definition}</span>}
@@ -536,13 +597,14 @@ export function WordEditor({ word, onClose, onSaved }: { word: Word; onClose: ()
   const toast = useToast()
   const set = (k: keyof Word) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setW({ ...w, [k]: k === 'status' ? Number(e.target.value) : e.target.value })
   const autofill = async () => {
-    if (!w.word.trim()) return toast('Сначала впишите английское слово', true)
+    if (!w.word.trim()) return toast('Сначала впишите слово ' + poLang(), true)
     setBusy(true)
     try {
       const [l, t] = await Promise.all([lookup(w.word), translate(w.word)])
       const f = fromLookup(l)
       const filled: string[] = []
       const next: any = { ...w }
+      if (l.canonical && l.canonical !== w.word && l.canonical.toLowerCase() === w.word.replace(/^(der|die|das)\s+/i, '').toLowerCase()) next.word = l.canonical
       for (const [k, v] of Object.entries(f)) if (v && !next[k]) { next[k] = v; filled.push(k) }
       if (t && !next.translation) { next.translation = t; filled.push('translation') }
       setW(next)
@@ -593,14 +655,41 @@ export function WordEditor({ word, onClose, onSaved }: { word: Word; onClose: ()
             Перевод
             <input className="input" value={w.translation} onChange={set('translation')} />
           </label>
-          <label className="field">
-            Транскрипция (брит.)
-            <input className="input ipa" value={w.transcription_uk} onChange={set('transcription_uk')} />
-          </label>
-          <label className="field">
-            Транскрипция (амер.)
-            <input className="input ipa" value={w.transcription_us} onChange={set('transcription_us')} />
-          </label>
+          {isDe() ? (
+            <>
+              <label className="field">
+                Произношение (IPA)
+                <input className="input ipa" value={w.transcription_uk} onChange={set('transcription_uk')} />
+              </label>
+              <div className="grid2">
+                <label className="field">
+                  Род (артикль)
+                  <select className="select" value={w.gender || ''} onChange={set('gender')}>
+                    <option value="">—</option>
+                    <option value="m">der (мужской)</option>
+                    <option value="f">die (женский)</option>
+                    <option value="n">das (средний)</option>
+                    <option value="pl">die (только мн. ч.)</option>
+                  </select>
+                </label>
+                <label className="field">
+                  {w.pos === 'verb' ? 'Формы глагола' : w.pos === 'adjective' ? 'Степени сравнения' : 'Множественное число'}
+                  <input className="input en" value={w.plural || ''} onChange={set('plural')} placeholder={w.pos === 'verb' ? 'ging, ist gegangen' : 'die Hunde'} />
+                </label>
+              </div>
+            </>
+          ) : (
+            <>
+              <label className="field">
+                Транскрипция (брит.)
+                <input className="input ipa" value={w.transcription_uk} onChange={set('transcription_uk')} />
+              </label>
+              <label className="field">
+                Транскрипция (амер.)
+                <input className="input ipa" value={w.transcription_us} onChange={set('transcription_us')} />
+              </label>
+            </>
+          )}
           <label className="field">
             Часть речи
             <select className="select" value={w.pos} onChange={set('pos')}>
@@ -620,16 +709,6 @@ export function WordEditor({ word, onClose, onSaved }: { word: Word; onClose: ()
                 <option value="">—</option>
                 {LEVELS.map((l) => (
                   <option key={l}>{l}</option>
-                ))}
-              </select>
-            </label>
-            <label className="field">
-              Статус
-              <select className="select" value={w.status} onChange={set('status')}>
-                {STATUS.map((s, i) => (
-                  <option key={i} value={i}>
-                    {s}
-                  </option>
                 ))}
               </select>
             </label>
@@ -654,18 +733,25 @@ export function WordEditor({ word, onClose, onSaved }: { word: Word; onClose: ()
           </label>
         </div>
         <div className="row small">
-          <button className="btn sm" onClick={() => speak(w.word, w.audio_uk, 'uk')}>
-            <Icon name="sound" /> UK
-          </button>
-          <button className="btn sm" onClick={() => speak(w.word, w.audio_us, 'us')}>
-            <Icon name="sound" /> US
-          </button>
-          <a href={oxfordUrl(w.word)} target="_blank" rel="noreferrer">
-            Oxford Learner's
-          </a>
-          <a href={cambridgeUrl(w.word)} target="_blank" rel="noreferrer">
-            Cambridge
-          </a>
+          {isDe() ? (
+            <button className="btn sm" onClick={() => speak(w.word, w.audio_uk, 'de')}>
+              <Icon name="sound" /> Послушать
+            </button>
+          ) : (
+            <>
+              <button className="btn sm" onClick={() => speak(w.word, w.audio_uk, 'uk')}>
+                <Icon name="sound" /> UK
+              </button>
+              <button className="btn sm" onClick={() => speak(w.word, w.audio_us, 'us')}>
+                <Icon name="sound" /> US
+              </button>
+            </>
+          )}
+          {dictLinks(w.word).map((l) => (
+            <a key={l.name} href={l.url} target="_blank" rel="noreferrer">
+              {l.name}
+            </a>
+          ))}
         </div>
       </div>
     </Modal>
@@ -693,10 +779,10 @@ function ImportModal({ initial, onClose, onDone }: { initial: string; onClose: (
       if (auto) {
         setProgress(`Ищу транскрипцию и определения: ${i} из ${fresh.length}`)
         const [l, t] = await Promise.all([lookup(p.word), translation ? Promise.resolve(translation) : translate(p.word)])
-        extra = fromLookup(l)
+        extra = { ...fromLookup(l), canonical: l.canonical }
         translation = t
       }
-      items.push({ ...emptyWord(), ...extra, word: p.word, translation, tags: tag })
+      items.push({ ...emptyWord(), ...extra, word: (extra as any).canonical || p.word, translation, tags: tag })
     }
     setProgress('Сохраняю…')
     try {
@@ -824,7 +910,7 @@ function SelectionDock(p: {
   onCopy: () => void
   onPdf: () => void
   addToSet: React.ReactNode
-  onStatus: (v: number) => void
+  onSend?: () => void
   onTag: (t: string) => void
   onStar: () => void
   onDelete: () => void
@@ -864,13 +950,14 @@ function SelectionDock(p: {
           </button>
           {more && (
             <div className="dock-menu" role="menu">
-              <div className="dock-menu-title">Отметить как</div>
-              {STATUS.map((st, i) => (
-                <button key={i} role="menuitem" onClick={() => (p.onStatus(i), close())}>
-                  <span className={'dot st' + i} /> {st}
-                </button>
-              ))}
-              <hr />
+              {p.onSend && (
+                <>
+                  <button role="menuitem" onClick={() => (p.onSend!(), close())}>
+                    <Icon name="user" /> Отправить пользователю
+                  </button>
+                  <hr />
+                </>
+              )}
               <button role="menuitem" className="only-m" onClick={() => (p.onCopy(), close())}>
                 <Icon name="copy" /> Копировать
               </button>
@@ -913,5 +1000,58 @@ function SelectionDock(p: {
         </Modal>
       )}
     </>
+  )
+}
+
+
+/** Админ: отправить выбранные слова в словарь другого человека (в тот же язык). Копии, со всеми полями. */
+function SendToUser({ words, onClose }: { words: Word[]; onClose: () => void }) {
+  const toast = useToast()
+  const users = useAsync(() => api<{ users: { id: number; login: string; name: string }[] }>('/admin/users'), [])
+  const { me } = useMe()
+  const [to, setTo] = useState<number | null>(null)
+  const [busy, setBusy] = useState(false)
+  const list = (users.data?.users || []).filter((u) => u.id !== me.user.id)
+  const send = async () => {
+    if (!to) return
+    setBusy(true)
+    try {
+      const r = await api<{ added: number; skipped: number }>(`/admin/users/${to}/words`, { body: { words } })
+      const u = list.find((x) => x.id === to)
+      toast(`${u?.name || u?.login}: добавлено ${plural(r.added, 'слово', 'слова', 'слов')}` + (r.skipped ? `, уже были: ${r.skipped}` : ''))
+      onClose()
+    } catch (e: any) {
+      toast(e.message, true)
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <Modal
+      title={`Отправить ${plural(words.length, 'слово', 'слова', 'слов')}`}
+      onClose={onClose}
+      footer={
+        <>
+          <button className="btn" onClick={onClose}>
+            Отмена
+          </button>
+          <button className="btn primary" disabled={!to || busy} onClick={send}>
+            {busy ? 'Отправляю…' : 'Отправить'}
+          </button>
+        </>
+      }
+    >
+      <p className="muted" style={{ marginTop: 0 }}>
+        Слова появятся в {isDe() ? 'немецком' : 'английском'} словаре выбранного человека. Слова, которые у него уже есть, пропустятся.
+      </p>
+      <div className="stack" style={{ gap: 6 }}>
+        {users.loading && <div className="muted">Загрузка…</div>}
+        {list.map((u) => (
+          <label key={u.id} className="check" style={{ padding: '6px 4px' }}>
+            <input type="radio" name="to" checked={to === u.id} onChange={() => setTo(u.id)} /> <b>{u.name || u.login}</b> <span className="muted small">{u.login}</span>
+          </label>
+        ))}
+      </div>
+    </Modal>
   )
 }

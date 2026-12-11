@@ -1,7 +1,7 @@
 // Настройки внешнего вида и звука. Хранятся в браузере (на каждом устройстве свои).
-export type Prefs = { theme: 'light' | 'dark' | 'auto'; accent: 'blue' | 'green' | 'orange' | 'violet' | 'pink'; voice: 'uk' | 'us' }
+export type Prefs = { theme: 'light' | 'dark' | 'auto'; accent: 'blue' | 'green' | 'orange' | 'violet' | 'pink'; voice: 'uk' | 'us'; defaultLang: 'en' | 'de' }
 const KEY = 'prefs-v1'
-const DEF: Prefs = { theme: 'light', accent: 'blue', voice: 'uk' }
+const DEF: Prefs = { theme: 'light', accent: 'blue', voice: 'uk', defaultLang: 'en' }
 
 export function getPrefs(): Prefs {
   try {

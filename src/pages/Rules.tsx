@@ -5,6 +5,7 @@ import { api, fmtDate, type Folder, type Rule, type RuleMeta } from '../lib/api'
 import { FolderTree, descendants, folderPathName } from '../components/FolderTree'
 import { Empty, Icon, useAsync, useToast } from '../components/ui'
 import { wrapEnglishInHtml } from '../components/hover'
+import { langAdj } from '../lib/lang'
 import { RichEditor } from '../components/RichEditor'
 
 export function RulesPage() {
@@ -258,7 +259,7 @@ export function RuleEditPage() {
           </>
         )}
       </div>
-      {!editing && <p className="muted small">Наведите на любое английское слово в тексте, чтобы услышать произношение и увидеть перевод.</p>}
+      {!editing && <p className="muted small">Наведите на любое {langAdj() === 'немецкий' ? 'немецкое' : 'английское'} слово в тексте, чтобы услышать произношение и увидеть перевод.</p>}
     </div>
   )
 }

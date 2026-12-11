@@ -308,7 +308,6 @@ function PickWords({ exclude, onClose, onAdd }: { exclude: Set<string>; onClose:
   const { words } = useWords()
   const [q, setQ] = useState('')
   const [tag, setTag] = useState('')
-  const [status, setStatus] = useState('')
   const [sel, setSel] = useState<Set<number>>(new Set())
   const [reverse, setReverse] = useState(false)
   const tags = useMemo(() => Array.from(new Set(words.flatMap((w) => w.tags.split(',').map((t) => t.trim()).filter(Boolean)))).sort(), [words])
@@ -317,7 +316,7 @@ function PickWords({ exclude, onClose, onAdd }: { exclude: Set<string>; onClose:
       !exclude.has(w.word.toLowerCase()) &&
       (!q || `${w.word} ${w.translation}`.toLowerCase().includes(q.toLowerCase())) &&
       (!tag || w.tags.split(',').map((t) => t.trim()).includes(tag)) &&
-      (status === '' || String(w.status) === status),
+      true,
   )
   const allOn = list.length > 0 && list.every((w) => sel.has(w.id))
   return (
@@ -363,14 +362,6 @@ function PickWords({ exclude, onClose, onAdd }: { exclude: Set<string>; onClose:
             ))}
           </select>
         )}
-        <select className="select sm" value={status} onChange={(e) => setStatus(e.target.value)}>
-          <option value="">Любой статус</option>
-          {STATUS.map((s, i) => (
-            <option key={i} value={i}>
-              {s}
-            </option>
-          ))}
-        </select>
         <button className="btn sm" onClick={() => setSel(allOn ? new Set() : new Set([...sel, ...list.map((w) => w.id)]))}>
           {allOn ? 'Снять все' : 'Выбрать все'}
         </button>
@@ -401,7 +392,7 @@ function PickWords({ exclude, onClose, onAdd }: { exclude: Set<string>; onClose:
 // ---------------- изучение ----------------
 type Mode = 'flash' | 'learn' | 'test' | 'match'
 const MODES: [Mode, string][] = [
-  ['flash', 'Карточки'],
+  ['flash', 'Листать'],
   ['learn', 'Заучивание'],
   ['test', 'Тест'],
   ['match', 'Подбор'],
@@ -456,24 +447,28 @@ export function SetStudyPage() {
 
   return (
     <div className="page">
+      <Link to="/cards" className="crumb">
+        <Icon name="left" /> Все наборы
+      </Link>
       <div className="page-head">
         <h1>{data.set.title}</h1>
         <span className="muted">
           {plural(data.cards.length, 'карточка', 'карточки', 'карточек')}, выучено {learned}
         </span>
         <span className="grow" />
-        <button className="btn ghost" onClick={async () => (await copyText(data.cards.map((c) => `${c.term}\t${c.definition}`).join('\n'))) && toast('Набор скопирован: можно вставить в Quizlet или Excel')} title="Копировать весь набор">
-          <Icon name="copy" />
+        <button className="btn ghost" onClick={async () => (await copyText(data.cards.map((c) => `${c.term}\t${c.definition}`).join('\n'))) && toast('Набор скопирован: можно вставить в Quizlet или Excel')} title="Скопировать весь набор, чтобы вставить в Quizlet или Excel">
+          <Icon name="copy" /> Скопировать
         </button>
         <Link className="btn" to={`/cards/${id}/edit`}>
           <Icon name="edit" /> Изменить
         </Link>
-        <button className="btn ghost danger" onClick={del} aria-label="Удалить набор">
-          <Icon name="trash" />
+        <button className="btn ghost danger" onClick={del}>
+          <Icon name="trash" /> Удалить
         </button>
       </div>
       {mode === 'flash' && data.cards.length > 0 && <SetOverview setId={id!} cards={data.cards} />}
       <div className="modes">
+        <span className="modes-label">Как учить:</span>
         {MODES.map(([m, l]) => (
           <Link key={m} to={`/cards/${id}/${m}`}>
             <span className={'btn' + (mode === m ? ' on' : '')}>{l}</span>
