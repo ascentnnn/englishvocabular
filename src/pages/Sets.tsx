@@ -401,7 +401,7 @@ function PickWords({ exclude, onClose, onAdd }: { exclude: Set<string>; onClose:
 // ---------------- изучение ----------------
 type Mode = 'flash' | 'learn' | 'test' | 'match'
 const MODES: [Mode, string][] = [
-  ['flash', 'Карточки'],
+  ['flash', 'Листать'],
   ['learn', 'Заучивание'],
   ['test', 'Тест'],
   ['match', 'Подбор'],
@@ -456,24 +456,28 @@ export function SetStudyPage() {
 
   return (
     <div className="page">
+      <Link to="/cards" className="crumb">
+        <Icon name="left" /> Все наборы
+      </Link>
       <div className="page-head">
         <h1>{data.set.title}</h1>
         <span className="muted">
           {plural(data.cards.length, 'карточка', 'карточки', 'карточек')}, выучено {learned}
         </span>
         <span className="grow" />
-        <button className="btn ghost" onClick={async () => (await copyText(data.cards.map((c) => `${c.term}\t${c.definition}`).join('\n'))) && toast('Набор скопирован: можно вставить в Quizlet или Excel')} title="Копировать весь набор">
-          <Icon name="copy" />
+        <button className="btn ghost" onClick={async () => (await copyText(data.cards.map((c) => `${c.term}\t${c.definition}`).join('\n'))) && toast('Набор скопирован: можно вставить в Quizlet или Excel')} title="Скопировать весь набор, чтобы вставить в Quizlet или Excel">
+          <Icon name="copy" /> Скопировать
         </button>
         <Link className="btn" to={`/cards/${id}/edit`}>
           <Icon name="edit" /> Изменить
         </Link>
-        <button className="btn ghost danger" onClick={del} aria-label="Удалить набор">
-          <Icon name="trash" />
+        <button className="btn ghost danger" onClick={del}>
+          <Icon name="trash" /> Удалить
         </button>
       </div>
       {mode === 'flash' && data.cards.length > 0 && <SetOverview setId={id!} cards={data.cards} />}
       <div className="modes">
+        <span className="modes-label">Как учить:</span>
         {MODES.map(([m, l]) => (
           <Link key={m} to={`/cards/${id}/${m}`}>
             <span className={'btn' + (mode === m ? ' on' : '')}>{l}</span>

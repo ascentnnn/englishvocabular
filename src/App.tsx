@@ -111,17 +111,17 @@ function Gate() {
   )
 }
 
-const NAV = [
-  { to: '/words', label: 'Словарь', icon: 'book', color: 'var(--c-words)', cls: '' },
-  { to: '/cards', label: 'Карточки', icon: 'cards', color: 'var(--c-cards)', cls: '' },
-  { to: '/rules', label: 'Правила', icon: 'rule', color: 'var(--c-rules)', cls: '' },
-  { to: '/films', label: 'Файлы', icon: 'file', color: 'var(--c-films)', cls: 'films' },
+// Разделы сайта. У каждого свой цвет значка — по нему раздел узнаётся сразу,
+// и он одинаковый в боковом меню, на главной и в нижнем меню телефона.
+export const NAV = [
+  { to: '/words', label: 'Словарь', hint: 'Все слова с переводом и звуком', icon: 'book', sec: 'words' },
+  { to: '/cards', label: 'Карточки', hint: 'Наборы для заучивания', icon: 'cards', sec: 'cards' },
+  { to: '/rules', label: 'Правила', hint: 'Грамматика по папкам', icon: 'rule', sec: 'rules' },
+  { to: '/films', label: 'Файлы', hint: 'Презентации, PDF, аудио, ссылки', icon: 'folder', sec: 'films' },
 ]
 
-function sectionColor(path: string) {
-  const n = NAV.find((x) => path.startsWith(x.to))
-  if (!n) return 'var(--c-words)'
-  return n.color
+function sectionOf(path: string) {
+  return NAV.find((x) => path.startsWith(x.to))?.sec || 'home'
 }
 
 function Shell({ children }: { children: ReactNode }) {
@@ -150,59 +150,103 @@ function Shell({ children }: { children: ReactNode }) {
     location.href = '/'
   }
   const name = me.user.name || me.user.login
+  const sec = sectionOf(loc.pathname)
   return (
-    <div className="shell" style={{ ['--sec' as any]: sectionColor(loc.pathname) }}>
-      <header className="topbar">
-        <div className="topbar-in">
-          <NavLink to="/" className="brand" aria-label="Словарик, на главную">
-            <i /> Словарик
+    <div className="shell" data-sec={sec}>
+      <a className="skip" href="#main">
+        Перейти к содержимому
+      </a>
+      <aside className="side" aria-label="Меню сайта">
+        <NavLink to="/" className="brand" aria-label="Словарик, на главную">
+          <i /> <span>Словарик</span>
+        </NavLink>
+        <button className="side-search" onClick={() => setSearch(true)} aria-label="Поиск по всем разделам">
+          <Icon name="search" /> <span>Поиск</span> <kbd>Ctrl K</kbd>
+        </button>
+        <nav className="side-nav" aria-label="Разделы">
+          <NavLink to="/" end className="sec-home">
+            <b className="sec-ico">
+              <Icon name="home" />
+            </b>
+            <span>Главная</span>
           </NavLink>
-          <nav className="nav" aria-label="Разделы">
-            {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} className={n.cls} style={{ ['--navc' as any]: n.color }} title={n.label}>
-                <Icon name={n.icon} /> <span>{n.label}</span>
-              </NavLink>
-            ))}
-          </nav>
-          <button className="searchbox" onClick={() => setSearch(true)} aria-label="Поиск по всем разделам">
-            <Icon name="search" /> <span>Искать везде…</span> <kbd>Ctrl K</kbd>
-          </button>
-          <div className="usermenu">
-            <button className="avatar" onClick={() => setMenu(!menu)} aria-label="Меню профиля" aria-expanded={menu}>
+          {NAV.map((n) => (
+            <NavLink key={n.to} to={n.to} className={'sec-' + n.sec}>
+              <b className="sec-ico">
+                <Icon name={n.icon} />
+              </b>
+              <span>{n.label}</span>
+            </NavLink>
+          ))}
+        </nav>
+        <div className="side-foot">
+          <NavLink to="/profile" className="side-link">
+            <Icon name="settings" /> <span>Настройки</span>
+          </NavLink>
+          {me.user.is_admin ? (
+            <NavLink to="/admin" className="side-link">
+              <Icon name="shield" /> <span>Админка</span>
+            </NavLink>
+          ) : null}
+          <div className="side-user">
+            <span className="avatar" aria-hidden="true">
               {name.slice(0, 1).toUpperCase()}
+            </span>
+            <span className="side-name">{name}</span>
+            <button className="btn ghost sm icon" onClick={logout} aria-label="Выйти" title="Выйти">
+              <Icon name="logout" />
             </button>
-            {menu && (
-              <div className="menu" role="menu">
-                <div className="who">{name}</div>
-                <NavLink to="/profile">
-                  <Icon name="settings" /> Настройки и профиль
-                </NavLink>
-                {me.user.is_admin ? (
-                  <NavLink to="/admin">
-                    <Icon name="shield" /> Админка
-                  </NavLink>
-                ) : null}
-                <button onClick={logout}>
-                  <Icon name="logout" /> Выйти
-                </button>
-              </div>
-            )}
           </div>
         </div>
+      </aside>
+
+      <header className="mtop">
+        <NavLink to="/" className="brand" aria-label="Словарик, на главную">
+          <i /> <span>Словарик</span>
+        </NavLink>
+        <button className="btn mtop-search" onClick={() => setSearch(true)} aria-label="Поиск по всем разделам">
+          <Icon name="search" /> <span>Поиск</span>
+        </button>
+        <div className="usermenu">
+          <button className="avatar" onClick={() => setMenu(!menu)} aria-label="Меню профиля" aria-expanded={menu}>
+            {name.slice(0, 1).toUpperCase()}
+          </button>
+          {menu && (
+            <div className="menu" role="menu">
+              <div className="who">{name}</div>
+              <NavLink to="/profile">
+                <Icon name="settings" /> Настройки и профиль
+              </NavLink>
+              {me.user.is_admin ? (
+                <NavLink to="/admin">
+                  <Icon name="shield" /> Админка
+                </NavLink>
+              ) : null}
+              <button onClick={logout}>
+                <Icon name="logout" /> Выйти
+              </button>
+            </div>
+          )}
+        </div>
       </header>
-      <main className="main">
+
+      <main className="main" id="main">
         <div className="route" key={loc.pathname.split('/').slice(0, 3).join('/')}>
           {children}
         </div>
       </main>
       <nav className="mobile-nav" aria-label="Разделы">
-        <NavLink to="/" end>
-          <Icon name="home" />
+        <NavLink to="/" end className="sec-home">
+          <b className="sec-ico">
+            <Icon name="home" />
+          </b>
           Главная
         </NavLink>
         {NAV.map((n) => (
-          <NavLink key={n.to} to={n.to} className={n.cls} style={{ ['--navc' as any]: n.color }}>
-            <Icon name={n.icon} />
+          <NavLink key={n.to} to={n.to} className={'sec-' + n.sec}>
+            <b className="sec-ico">
+              <Icon name={n.icon} />
+            </b>
             {n.label}
           </NavLink>
         ))}
