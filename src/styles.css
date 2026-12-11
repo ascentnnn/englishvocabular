@@ -967,3 +967,9 @@ html[data-lang='de'] .lv-col { display: none; }
 .acting span { flex: 1; min-width: 200px; }
 html[data-theme='dark'] .acting { background: #3a2e10; color: #f3d58a; border-color: #5a4718; }
 @media (max-width: 760px) { .acting { top: 65px; padding: 10px 14px; } }
+/* Админка: действия переносятся, таблица помещается без прокрутки */
+.admin-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; white-space: normal; min-width: 230px; max-width: 330px; }
+.admin-acts > * { margin: 0; }
+.admin-data { white-space: nowrap; }
+.btn.danger-solid { background: #c4302b; color: #fff; border-color: #c4302b; }
+.btn.danger-solid:hover { background: #a82722; }
