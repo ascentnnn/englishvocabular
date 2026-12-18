@@ -1,7 +1,7 @@
 {
  "app": "english-vocab",
  "version": 1,
- "created_at": "2026-12-17T04:12:37.484Z",
+ "created_at": "2026-12-18T04:17:16.988Z",
  "scope": "full",
  "tables": {
   "users": [
@@ -35958,6 +35958,54 @@
     "search": "what is your map like? • какая у тебя карта? •  •  •  •  • phrase • a1 • ",
     "created_at": 1797439408433,
     "updated_at": 1797439408433
+   },
+   {
+    "id": 1511,
+    "user_id": 11,
+    "word": "bow",
+    "translation": "лук, поклон, бант, кланяться",
+    "transcription_uk": "/bəʊ/",
+    "transcription_us": "/boʊ/",
+    "audio_uk": "https://api.dictionaryapi.dev/media/pronunciations/en/bow-1-uk.mp3",
+    "audio_us": "https://api.dictionaryapi.dev/media/pronunciations/en/bow-1-us.mp3",
+    "pos": "noun",
+    "level": "B1",
+    "definition": "A weapon made of a curved piece of wood or other flexible material whose ends are connected by a string, used for shooting arrows.",
+    "example": "The musician bowed his violin expertly.",
+    "tags": "",
+    "notes": "",
+    "status": 0,
+    "starred": 0,
+    "lang": "en",
+    "gender": "",
+    "plural": "",
+    "search": "bow • лук, поклон, бант, кланяться • a weapon made of a curved piece of wood or other flexible material whose ends are connected by a string, used for shooting arrows. • the musician bowed his violin expertly. •  •  • noun • b1 • ",
+    "created_at": 1797519109939,
+    "updated_at": 1797519109939
+   },
+   {
+    "id": 1512,
+    "user_id": 11,
+    "word": "waiter",
+    "translation": "официант, подавальщик, поднос",
+    "transcription_uk": "",
+    "transcription_us": "/ˈweɪtɚ/",
+    "audio_uk": "",
+    "audio_us": "https://api.dictionaryapi.dev/media/pronunciations/en/waiter-us.mp3",
+    "pos": "noun",
+    "level": "A1",
+    "definition": "A male or female attendant who serves customers at their tables in a restaurant, café or similar.",
+    "example": "Waiter! There's a fly in my soup.",
+    "tags": "",
+    "notes": "",
+    "status": 0,
+    "starred": 0,
+    "lang": "en",
+    "gender": "",
+    "plural": "",
+    "search": "waiter • официант, подавальщик, поднос • a male or female attendant who serves customers at their tables in a restaurant, café or similar. • waiter! there's a fly in my soup. •  •  • noun • a1 • ",
+    "created_at": 1797519295397,
+    "updated_at": 1797519295397
    }
   ],
   "sets": [
