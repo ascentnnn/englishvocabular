@@ -1,7 +1,7 @@
 {
  "app": "english-vocab",
  "version": 1,
- "created_at": "2026-12-20T04:12:38.342Z",
+ "created_at": "2026-12-21T04:28:18.450Z",
  "scope": "full",
  "tables": {
   "users": [
@@ -36150,6 +36150,30 @@
     "search": "disputes • споры, спор, разногласия, диспут • an argument or disagreement, a failure to agree. • some residents disputed the proposal, saying it was based more on emotion than fact. •  •  • noun •  • ",
     "created_at": 1797596558239,
     "updated_at": 1797596558239
+   },
+   {
+    "id": 1519,
+    "user_id": 1,
+    "word": "sun",
+    "translation": "солнце",
+    "transcription_uk": "/sʌn/",
+    "transcription_us": "/sʌn/",
+    "audio_uk": "https://api.dictionaryapi.dev/media/pronunciations/en/sun-uk.mp3",
+    "audio_us": "https://api.dictionaryapi.dev/media/pronunciations/en/sun-us.mp3",
+    "pos": "noun",
+    "level": "A1",
+    "definition": "A star, especially when seen as the centre of any single solar system.",
+    "example": "Beautiful bodies lying on the beach, sunning their bronzed limbs.",
+    "tags": "",
+    "notes": "",
+    "status": 0,
+    "starred": 0,
+    "lang": "en",
+    "gender": "",
+    "plural": "",
+    "search": "sun • солнце • a star, especially when seen as the centre of any single solar system. • beautiful bodies lying on the beach, sunning their bronzed limbs. •  •  • noun • a1 • ",
+    "created_at": 1797763213737,
+    "updated_at": 1797763213737
    }
   ],
   "sets": [
@@ -36162,6 +36186,16 @@
     "search": "новый набор •  • here здесь, вот • hostess хозяйка • during в течение, во время • examine осматривать, обследовать • take брать, принимать • host хозяин • hairdresser парикмахер (женский) • shout кричать • take a shower принять душ • be in somebody's way мешать кому-то • barber мужской парикмахер • woman – women женщина – женщины",
     "created_at": 1796996271163,
     "updated_at": 1796996271163
+   },
+   {
+    "id": 6,
+    "user_id": 1,
+    "lang": "en",
+    "title": "Новый набор",
+    "description": "",
+    "search": "новый набор •  • disputes споры, спор, разногласия, диспут • all-pervasive всепроникающий • and so forth и так далее, и тому подобное • determine определять, устанавливать, решать • convicted осужден, осужденный, изобличенный • sentencing вынесение приговора, приговорить, приговаривать, осуждать • violate нарушать",
+    "created_at": 1797763248775,
+    "updated_at": 1797763248775
    }
   ],
   "cards": [
@@ -36294,6 +36328,83 @@
     "definition": "женщина – женщины",
     "word_id": 1261,
     "position": 11,
+    "starred": 0,
+    "progress": 0
+   },
+   {
+    "id": 26,
+    "set_id": 6,
+    "user_id": 1,
+    "term": "disputes",
+    "definition": "споры, спор, разногласия, диспут",
+    "word_id": 1518,
+    "position": 0,
+    "starred": 0,
+    "progress": 0
+   },
+   {
+    "id": 27,
+    "set_id": 6,
+    "user_id": 1,
+    "term": "all-pervasive",
+    "definition": "всепроникающий",
+    "word_id": 1517,
+    "position": 1,
+    "starred": 0,
+    "progress": 0
+   },
+   {
+    "id": 28,
+    "set_id": 6,
+    "user_id": 1,
+    "term": "and so forth",
+    "definition": "и так далее, и тому подобное",
+    "word_id": 1516,
+    "position": 2,
+    "starred": 0,
+    "progress": 2
+   },
+   {
+    "id": 29,
+    "set_id": 6,
+    "user_id": 1,
+    "term": "determine",
+    "definition": "определять, устанавливать, решать",
+    "word_id": 1515,
+    "position": 3,
+    "starred": 0,
+    "progress": 0
+   },
+   {
+    "id": 30,
+    "set_id": 6,
+    "user_id": 1,
+    "term": "convicted",
+    "definition": "осужден, осужденный, изобличенный",
+    "word_id": 1514,
+    "position": 4,
+    "starred": 0,
+    "progress": 0
+   },
+   {
+    "id": 31,
+    "set_id": 6,
+    "user_id": 1,
+    "term": "sentencing",
+    "definition": "вынесение приговора, приговорить, приговаривать, осуждать",
+    "word_id": 1513,
+    "position": 5,
+    "starred": 0,
+    "progress": 0
+   },
+   {
+    "id": 32,
+    "set_id": 6,
+    "user_id": 1,
+    "term": "violate",
+    "definition": "нарушать",
+    "word_id": 1509,
+    "position": 6,
     "starred": 0,
     "progress": 0
    }
