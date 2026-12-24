@@ -1,7 +1,7 @@
 {
  "app": "english-vocab",
  "version": 1,
- "created_at": "2026-12-23T04:22:41.820Z",
+ "created_at": "2026-12-24T04:23:28.583Z",
  "scope": "full",
  "tables": {
   "users": [
@@ -36174,6 +36174,30 @@
     "search": "sun • солнце • a star, especially when seen as the centre of any single solar system. • beautiful bodies lying on the beach, sunning their bronzed limbs. •  •  • noun • a1 • ",
     "created_at": 1797763213737,
     "updated_at": 1797763213737
+   },
+   {
+    "id": 1520,
+    "user_id": 11,
+    "word": "came up",
+    "translation": "подшел",
+    "transcription_uk": "/keɪm ap/",
+    "transcription_us": "",
+    "audio_uk": "",
+    "audio_us": "",
+    "pos": "phrasal verb",
+    "level": "",
+    "definition": "",
+    "example": "",
+    "tags": "",
+    "notes": "",
+    "status": 0,
+    "starred": 0,
+    "lang": "en",
+    "gender": "",
+    "plural": "",
+    "search": "came up • подшел •  •  •  •  • phrasal verb •  • ",
+    "created_at": 1798043520403,
+    "updated_at": 1798043520403
    }
   ],
   "sets": [
@@ -38279,6 +38303,18 @@
     "search": "отделяемые приставки • er ist wieder da • у многих глаголов приставка отделяется и уходит в конец предложения.\n umkippen: damit sie nicht noch mal umkippen. / er kippt um. \n auftragen: sie trug mir auf, ... \n feststellen: wie ich jetzt feststelle / ich stelle fest. \n losschießen: schießen sie mal los!",
     "created_at": 1797004901385,
     "updated_at": 1797004901385
+   },
+   {
+    "id": 133,
+    "user_id": 11,
+    "lang": "en",
+    "folder_id": null,
+    "title": "предлог с днями",
+    "content_html": "<p>с днями мы используем предлог on</p><p></p>",
+    "tags": "",
+    "search": "предлог с днями •  • с днями мы используем предлог on",
+    "created_at": 1798043406058,
+    "updated_at": 1798043449011
    }
   ],
   "films": [],
